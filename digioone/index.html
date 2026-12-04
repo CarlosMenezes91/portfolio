@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>
-try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+try{var t=localStorage.getItem('cm-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(e){}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Case Digio One · Carlos Menezes</title>
@@ -24,15 +24,15 @@ try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/fonts/Anton-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/assets/fonts/Archivo-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Archivo-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Medium.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-SemiBold.woff) format('woff');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Bold.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Italic.woff) format('woff');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Anton';src:url(/assets/fonts/Anton-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Medium.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-SemiBold.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Bold.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Anton';src:url(/assets/fonts/Anton-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 </style>
 <style id="ds">
 /* CM Design System · base comum (fonte: Figma, coleções CM / Primitives e CM / Portfolio) */
@@ -40,10 +40,12 @@ try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset
 --night:#101216;--paper:#f4f1db;--ink:#090909;--white:#faf9f4;--pink:#ff4eae;--lime:#dcff00;--blue:#8ca6ff;
 --bg:var(--night);--fg:var(--paper);--raised:#1c2027;--muted:#b9bdc6;--line:#8c8c8c;--btn-edge:#858585;
 --focus:#a9bcff;--accent-text:#ff7bc2;--hl:var(--lime);--ms:160ms;
+--pink-text:var(--pink);--lime-text:var(--lime);--blue-text:var(--blue);
 --max:1136px;--gutter:max(5vw,16px)}
 :root[data-theme=light]{color-scheme:light;
 --bg:var(--paper);--fg:var(--night);--raised:var(--white);--muted:#494e59;--line:#666b74;--btn-edge:var(--ink);
---focus:#284bc2;--accent-text:#990a52;--hl:var(--pink)}
+--focus:#284bc2;--accent-text:#990a52;--hl:var(--pink);
+--pink-text:#b3005c;--lime-text:#556400;--blue-text:#2d4fc4}
 /* Botão: cápsula com volume; foco indicado pelo volume na cor de foco */
 .btn{--v:6px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:3px solid var(--btn-edge);background:var(--raised);color:var(--fg);font:600 16px/1.4 Archivo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 var(--v) 0 var(--btn-edge);transform:translateY(calc(6px - var(--v)));transition:box-shadow var(--ms),transform var(--ms)}
 .btn.primary{background:var(--lime);color:var(--ink)}
@@ -77,8 +79,9 @@ try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset
 .cm-contact{--bg:#101216;--fg:#f4f1db;--raised:#1c2027;--muted:#b9bdc6;--line:#8c8c8c;--btn-edge:#858585;--focus:#a9bcff;--hl:#dcff00;--accent-text:#ff7bc2;color-scheme:dark;background:var(--bg);color:var(--fg);padding-top:clamp(64px,8vw,112px)}
 .cm-contact__in{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);box-sizing:content-box}
 .cm-label{display:block;font:700 14px/1.4 Archivo,sans-serif;color:var(--accent-text)}
-.cm-display{font:400 clamp(52px,8vw,88px)/1.05 Anton,Impact,sans-serif;margin:12px 0 0;max-width:none;text-wrap:balance;color:var(--fg)}
-.cm-mark{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0}
+.cm-display{font:400 clamp(52px,8vw,88px)/1.12 Anton,Impact,sans-serif;margin:12px 0 0;max-width:none;text-wrap:balance;color:var(--fg)}
+.cm-mark{position:relative;display:inline-block;padding:0 .12em;color:var(--fg);z-index:0;transition:color .15s linear .6s}
+.is-in .cm-mark{color:var(--ink)}
 .cm-mark::before{content:"";position:absolute;inset:.08em 0 .02em;background:var(--hl);z-index:-1;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .2s}
 .is-in .cm-mark::before{transform:scaleX(1)}
 .cm-acts{display:flex;flex-wrap:wrap;gap:16px;margin:32px 0 24px}
@@ -86,8 +89,21 @@ try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset
 .cm-copied{margin:8px 0 0;min-height:1.6em;max-width:none;color:var(--hl);font:600 14px/1.6 Archivo,sans-serif}
 .cm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:32px;padding:8px 0 16px;border-top:1px solid var(--line);color:var(--muted);font:400 13px/1.4 Archivo,sans-serif}
 .cm-foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-@media(prefers-reduced-motion:reduce){.cm-mark::before{transform:scaleX(1);transition:none}}
+@media(prefers-reduced-motion:reduce){.cm-mark::before{transform:scaleX(1);transition:none}.cm-mark{color:var(--ink);transition:none}}
 
+/* Correções da auditoria de 03/12/2026 */
+:where(img[width][height]){height:auto}
+.skip{position:absolute;left:16px;top:-80px;padding:12px 16px;background:var(--fg);color:var(--bg);font:700 16px/1.4 Archivo,sans-serif;border-radius:8px;z-index:40;text-decoration:none}
+.skip:focus{top:16px;outline:3px solid var(--focus);outline-offset:2px}
+main[tabindex="-1"]:focus{outline:none}
+.swipe-hint{display:none;margin:0 0 8px}
+@media(max-width:1100px){.swipe-hint{display:block}}
+[role=region][tabindex="0"]:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.phone.sc{scroll-behavior:auto}}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cm-menu a{white-space:nowrap;flex:none}
+@media(max-width:390px){.cm-top__in{gap:8px}.cm-menu{gap:10px}}
+@media(max-width:359px){.cm-top__in{flex-wrap:wrap;row-gap:0;min-height:0;padding-block:4px}.cm-menu{flex:1 1 100%;justify-content:space-between}}
 .ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em}
 .btn .ic{width:20px;height:20px}
 </style>
@@ -103,7 +119,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 Archivo,system
 img{display:block;max-width:100%}
 .wrap{max-width:var(--max);margin:0 auto}
 .band{padding:clamp(56px,8vw,112px) var(--gutter);border-top:1px solid var(--line)}
-h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.12;text-wrap:balance;margin:0}
 h1{font-size:clamp(44px,7vw,88px);max-width:18ch}
 h2{font-size:clamp(32px,4.2vw,48px);max-width:22ch}
 h3{font:700 22px/1.3 Archivo,sans-serif;margin:0}
@@ -199,7 +215,7 @@ p{margin:0;max-width:68ch}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 
-:root{--case:var(--pink);--rec-ast:var(--ink)}
+:root{--case:var(--pink);--case-text:var(--pink-text);--rec-ast:var(--ink)}
 
 /* Padrões de case: cor principal, título, recomendação em placa, placas com pictograma, próximo case */
 h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
@@ -218,7 +234,7 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 .case-next__in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 32px;color:inherit;text-decoration:none}
 .case-next__lbl{grid-column:1/-1;font:700 14px/1.4 Archivo,sans-serif}
 .case-next__brand{grid-column:1;font:700 18px/1.3 Archivo,sans-serif}
-.case-next__t{grid-column:1;font:400 clamp(36px,5vw,64px)/1.05 Anton,Impact,sans-serif;text-wrap:balance}
+.case-next__t{grid-column:1;font:400 clamp(36px,5vw,64px)/1.12 Anton,Impact,sans-serif;text-wrap:balance}
 .case-next__btn{grid-column:2;grid-row:2/span 2;align-self:end;--btn-edge:#090909;background:#090909;color:#f4f1db;border-color:#090909;box-shadow:0 var(--v) 0 rgba(9,9,9,.4)}
 .case-next__in:hover .case-next__btn{--v:4px}
 .case-next__in:focus-visible{outline:3px solid #090909;outline-offset:8px;border-radius:8px}
@@ -238,20 +254,20 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 /* 01 */
 .qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 48px}
 .q{padding:24px;display:grid;gap:14px;align-content:start}
-.q .n{font:400 56px/1 Anton,Impact,sans-serif;color:var(--case)}
+.q .n{font:400 56px/1 Anton,Impact,sans-serif;color:var(--case-text)}
 .why2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
 .why{background:var(--fg);color:var(--bg);border-radius:8px;padding:28px;display:grid;gap:12px;align-content:start}
 .why .k{font:700 12px/1 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
 .why p{margin:0;color:inherit}
 .prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:48px}
-.prof .num{font:400 clamp(72px,9vw,112px)/.9 Anton,Impact,sans-serif;color:var(--case)}
+.prof .num{font:400 clamp(72px,9vw,112px)/.9 Anton,Impact,sans-serif;color:var(--case-text)}
 .prof p{margin:0}
 .bk{font-weight:700;color:var(--fg);background:linear-gradient(transparent 58%,color-mix(in srgb,var(--case) 45%,transparent) 58%);padding:0 2px}
 /* 02 */
 .moms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .mom{margin:0;padding:24px;display:grid;gap:16px;align-content:start}
 .mom .hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
-.mom .n{font:400 48px/1 Anton,Impact,sans-serif;color:var(--case)}
+.mom .n{font:400 48px/1 Anton,Impact,sans-serif;color:var(--case-text)}
 .mom .kick{margin:0 0 4px}
 .mom h3{margin:0}
 .mom .frame{position:relative;height:260px;border-radius:8px;overflow:hidden;background:#fff}
@@ -305,8 +321,8 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 .carw{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:96px}
 .app{background:#fff;color:#1f2153;border-radius:16px;padding:24px 0 24px 24px;overflow:hidden;font-family:system-ui,sans-serif;border:3px solid var(--btn-edge);box-shadow:0 6px 0 var(--btn-edge)}
 .app .ttl{font-size:17px;margin:0 0 14px}
-.app .rw{display:flex;gap:12px;width:max-content;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
-.app .cd{width:200px;border:1px solid #dcdde6;border-radius:12px;padding:16px 14px;display:grid;gap:8px;align-content:start;font-size:13px;line-height:1.45;color:#5b5e7a}
+.app .rw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 10px 4px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+.app .cd{flex:none;scroll-snap-align:start;width:200px;border:1px solid #dcdde6;border-radius:12px;padding:16px 14px;display:grid;gap:8px;align-content:start;font-size:13px;line-height:1.45;color:#5b5e7a}
 .app .cd b{font-size:15px;color:#1f2153}
 .app .cd.on{border:2px solid var(--case);box-shadow:0 0 0 3px color-mix(in srgb,var(--case) 30%,transparent)}
 .app mark{background:color-mix(in srgb,var(--lime) 75%,transparent);color:inherit;border-radius:3px;padding:0 2px}
@@ -348,8 +364,10 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 </head>
 <body>
 <div id="app">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="cm-top"><div class="cm-top__in"><a class="cm-sig" href="/" data-go="home" aria-label="Carlos Menezes, início">carlos<br>menezes<b>*</b></a><nav class="cm-menu" aria-label="Site"><a href="/#cases" data-go="home#cases" data-nav="cases">Cases</a><a href="/curriculo/" data-go="curriculo" data-nav="curriculo">Currículo</a><a href="#contato">Contato</a><button class="theme" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro"></button></nav></div></header>
 
+<main id="conteudo" tabindex="-1">
 <header class="hero" id="topo"><div class="wrap">
 <div class="kick" style="margin:0">Digio · ago/2022</div>
 <h1>O valor precisa ser compreendido.</h1>
@@ -361,7 +379,7 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 <div><dt>Habilidades</dt><dd>Pesquisa com usuários e arquitetura da informação</dd></div>
 </dl>
 <figure style="margin:0;display:grid;gap:12px">
-<div class="stagebox"><img loading="lazy" decoding="async" src="/assets/img/a7af6085ba02.webp" alt="Oferta do Cartão Digio One na proposta pós-teste"><img loading="lazy" decoding="async" src="/assets/img/5011aaad031b.webp" alt="Portal de benefícios na proposta pós-teste, com os benefícios em lista"></div>
+<div class="stagebox"><img width="360" height="1814" loading="lazy" decoding="async" src="/assets/img/a7af6085ba02.webp" alt="Oferta do Cartão Digio One na proposta pós-teste"><img width="360" height="1462" loading="eager" decoding="async" src="/assets/img/5011aaad031b.webp" alt="Portal de benefícios na proposta pós-teste, com os benefícios em lista"></div>
 <figcaption class="cap">Oferta e portal de benefícios depois dos ajustes do teste. Valores e benefícios são do protótipo de 2022.</figcaption>
 </figure>
 </div></header>
@@ -376,9 +394,9 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 </div>
 <p style="margin-bottom:32px">Dividi a sessão em duas tarefas. Primeiro, pedi que explorassem a oferta e solicitassem o cartão, pensando em voz alta. Depois da troca simulada, pedi que procurassem onde consultar as novas vantagens.</p>
 <div class="grid2">
-<div class="panel task"><div class="n" style="color:var(--case)">1</div><h3>Explorar a oferta e pedir o cartão</h3><p class="mut">Pensando em voz alta, do convite até a confirmação do pedido.</p>
+<div class="panel task"><div class="n" style="color:var(--case-text)">1</div><h3>Explorar a oferta e pedir o cartão</h3><p class="mut">Pensando em voz alta, do convite até a confirmação do pedido.</p>
 <div class="flow"><span>Convite</span><i>→</i><span>Oferta</span><i>→</i><span>Endereço</span><i>→</i><span>Termos</span><i>→</i><span>Confirmação</span></div></div>
-<div class="panel task"><div class="n" style="color:var(--case)">2</div><h3>Encontrar onde consultar as vantagens</h3><p class="mut">Já com o novo cartão, a partir da tela inicial.</p>
+<div class="panel task"><div class="n" style="color:var(--case-text)">2</div><h3>Encontrar onde consultar as vantagens</h3><p class="mut">Já com o novo cartão, a partir da tela inicial.</p>
 <div class="flow"><span>Tela inicial</span><i>→</i><span>?</span><i>→</i><span>Portal de benefícios</span></div></div>
 </div>
 <div class="why2">
@@ -395,10 +413,10 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 <div class="ctrl"><div class="seg" role="group" aria-label="Versão exibida"><button id="vT" class="o" aria-pressed="true">Versão testada</button><button id="vP" aria-pressed="false">Proposta pós-teste</button></div></div>
 <div class="moms" id="cob" data-v="t">
 <figure class="mom vol"><div class="hd"><span class="n">1</span><div><div class="kick">Na oferta · antes de decidir</div><h3>O custo da troca</h3></div></div>
-<div class="frame"><img loading="lazy" decoding="async" src="/assets/img/854411c78ef5.webp" alt="Bloco Anuidade testado: 12x de R$ 39,90 após o período gratuito ou isento para quem gasta a partir de R$ 2.000,00"><img loading="lazy" decoding="async" src="/assets/img/f9eb1509cfe5.webp" alt="Bloco Mensalidade proposto: R$ 39,90 por mês após o período gratuito ou isento para quem gasta a partir de R$ 2.000,00"></div>
+<div class="frame"><img width="360" height="392" loading="lazy" decoding="async" src="/assets/img/854411c78ef5.webp" alt="Bloco Anuidade testado: 12x de R$ 39,90 após o período gratuito ou isento para quem gasta a partir de R$ 2.000,00"><img width="360" height="392" loading="lazy" decoding="async" src="/assets/img/f9eb1509cfe5.webp" alt="Bloco Mensalidade proposto: R$ 39,90 por mês após o período gratuito ou isento para quem gasta a partir de R$ 2.000,00"></div>
 <figcaption class="cap" id="cOf"></figcaption></figure>
 <figure class="mom vol"><div class="hd"><span class="n">2</span><div><div class="kick">No portal · depois da troca</div><h3>A parcela daquele mês</h3></div></div>
-<div class="frame"><img loading="lazy" decoding="async" src="/assets/img/4fb6725e9ec6.webp" alt="Bloco Anuidade do portal testado: 12x de R$ 39,90 caso não atinja R$ 2.000,00 na fatura"><img loading="lazy" decoding="async" src="/assets/img/1249fa3da3a8.webp" alt="Bloco Mensalidade do portal proposto: R$ 39,90 caso não atinja R$ 2.000,00 na fatura vigente"></div>
+<div class="frame"><img width="360" height="443" loading="lazy" decoding="async" src="/assets/img/4fb6725e9ec6.webp" alt="Bloco Anuidade do portal testado: 12x de R$ 39,90 caso não atinja R$ 2.000,00 na fatura"><img width="360" height="443" loading="lazy" decoding="async" src="/assets/img/1249fa3da3a8.webp" alt="Bloco Mensalidade do portal proposto: R$ 39,90 caso não atinja R$ 2.000,00 na fatura vigente"></div>
 <figcaption class="cap" id="cPo"></figcaption></figure>
 </div>
 </div></section>
@@ -407,16 +425,16 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 <div class="head"><div class="kick">03 · Acesso</div><h2>Onde eu consulto as vantagens do cartão?</h2>
 <p>A nova tela inicial foi notada. O atalho para o portal de benefícios, na mesma tela, passou despercebido pela maioria.</p></div>
 <div class="row2">
-<div class="cmp" id="cmp"><img loading="lazy" decoding="async" src="/assets/img/1374008bb9fa.jpg" alt="Tela inicial depois da troca, com a nova skin, o cartão Visa Signature e o atalho Portal de benefícios">
-<div class="a"><img loading="lazy" decoding="async" src="/assets/img/4bc6d8e8d9b6.jpg" alt="Tela inicial antes da troca, com o cartão Digio"></div>
+<div class="cmp" id="cmp"><img width="640" height="1390" loading="lazy" decoding="async" src="/assets/img/1374008bb9fa.webp" alt="Tela inicial depois da troca, com a nova skin, o cartão Visa Signature e o atalho Portal de benefícios">
+<div class="a"><img width="640" height="1390" loading="lazy" decoding="async" src="/assets/img/4bc6d8e8d9b6.webp" alt="Tela inicial antes da troca, com o cartão Digio"></div>
 <span class="tg l">Antes</span><span class="tg r">Depois</span><span class="ln"></span><span class="kn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4H13V16L18.5 10.5L19.92 11.92L12 19.84L4.08 11.92L5.50 10.5L11 16V4Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4H13V16L18.5 10.5L19.92 11.92L12 19.84L4.08 11.92L5.50 10.5L11 16V4Z"/></svg></span>
-<input type="range" min="0" max="100" value="50" aria-label="Comparar a tela inicial antes e depois da troca"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Comparar a tela inicial antes e depois da troca" aria-describedby="cmpHint" aria-valuetext="Metade antes, metade depois"><span class="sr-only" id="cmpHint">Use as setas para mostrar mais da tela de antes ou da de depois.</span></div>
 <div class="txt"><h3 class="disp3">A mudança foi percebida</h3>
 <p>Depois da troca, mudavam o cabeçalho, as cores e o desenho do cartão. A maioria percebeu a diferença, principalmente pelo visual.</p>
 <p class="cap">Arraste para comparar antes e depois da troca.</p></div>
 </div>
 <div class="row2">
-<div class="phone sc" id="ph"><div class="in"><img loading="lazy" decoding="async" src="/assets/img/3313a877670e.webp" alt="Tela inicial testada, com o carrossel de Minha conta e os botões do rodapé"><div class="hl" id="hlA"><em>Atalho testado</em></div><div class="hl down" id="hlB" style="--c:var(--lime)"><em>Rodapé</em></div></div></div>
+<div class="phone sc" id="ph"><div class="in"><img width="360" height="1114" loading="lazy" decoding="async" src="/assets/img/3313a877670e.webp" alt="Tela inicial testada, com o carrossel de Minha conta e os botões do rodapé"><div class="hl" id="hlA"><em>Atalho testado</em></div><div class="hl down" id="hlB" style="--c:var(--lime)"><em>Rodapé</em></div></div></div>
 <div class="txt notes"><h3 class="disp3">O atalho, não</h3>
 <p class="mut">Na tela testada, o atalho ficava em um carrossel dentro de “Minha conta”, junto de ações como Pix e transferência. Onde você procuraria as vantagens do cartão?</p>
 <button class="btn primary" id="bR">Revelar o atalho</button>
@@ -454,7 +472,7 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 </div>
 <div class="carw" id="air" data-v="t">
 <div class="app"><p class="ttl">Com Digio One você tem:</p>
-<div class="rw">
+<div class="rw" role="region" tabindex="0" aria-label="Benefícios do Digio One, role para o lado para ver todos">
 <div class="cd on"><b>Visa Airport Companion</b><span class="v1">Uma experiência de primeira classe em mais de 450 aeroportos pelo mundo.</span><span class="v2">Uma experiência de primeira classe com <mark>sala VIP e descontos</mark> em mais de 450 aeroportos pelo mundo.</span></div>
 <div class="cd"><b>Seguro de Proteção de Preços</b><span>Encontrou um produto com um preço menor? A gente devolve a diferença!</span></div>
 <div class="cd"><b>Visa Signature</b><span>Faça compras e viaje com a segurança e as vantagens que a Visa Signature preparou para você!</span></div>
@@ -466,8 +484,8 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 </div>
 <div class="seg pseg" role="group" aria-label="Portal exibido"><button id="pT" class="o" aria-pressed="true">Portal testado</button><button id="pP" aria-pressed="false">Portal pós-teste</button></div>
 <div class="pw" id="pcmp" data-show="t">
-<figure class="ft"><div class="kick" style="margin:0">Portal testado</div><div class="frame" tabindex="0" aria-label="Portal testado, role para ver a tela inteira"><img loading="lazy" decoding="async" src="/assets/img/9ba1a03b5ff9.webp" alt="Portal testado, com banner promocional no topo e benefícios Digio em rolagem horizontal"></div></figure>
-<figure class="fp"><div class="kick" style="margin:0">Portal pós-teste</div><div class="frame" tabindex="0" aria-label="Portal pós-teste, role para ver a tela inteira"><img loading="lazy" decoding="async" src="/assets/img/5217ba0a671f.webp" alt="Portal pós-teste, com todos os benefícios em uma lista única"></div></figure>
+<figure class="ft"><div class="kick" style="margin:0">Portal testado</div><div role="region" class="frame" tabindex="0" aria-label="Portal testado, role para ver a tela inteira"><img width="360" height="1020" loading="lazy" decoding="async" src="/assets/img/9ba1a03b5ff9.webp" alt="Portal testado, com banner promocional no topo e benefícios Digio em rolagem horizontal"></div></figure>
+<figure class="fp"><div class="kick" style="margin:0">Portal pós-teste</div><div role="region" class="frame" tabindex="0" aria-label="Portal pós-teste, role para ver a tela inteira"><img width="360" height="1020" loading="lazy" decoding="async" src="/assets/img/5217ba0a671f.webp" alt="Portal pós-teste, com todos os benefícios em uma lista única"></div></figure>
 <div class="txt notes"><h3 class="disp3">Depois da adesão, a tarefa era outra</h3>
 <p class="mut">O portal interessava mais a quem planeja os gastos do que a quem já lembrava das condições da oferta. Para esse uso, o banner de promoção não fazia sentido.</p>
 <ul>
@@ -503,7 +521,8 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 </div></section>
 <section class="case-next" style="--next:var(--lime)" aria-label="Próximo case"><a class="case-next__in" href="/tesouro/" data-go="tesouro"><span class="case-next__lbl">Próximo case</span><span class="case-next__brand">B3 · Tesouro Direto</span><span class="case-next__t">O que justificava manter o app?</span><span class="btn case-next__btn">Ver case <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></span></a></section>
 
-<footer class="cm-contact" id="contato"><div class="cm-contact__in"><span class="cm-label">Contato</span><h2 class="cm-display">Vamos <span class="cm-mark">conversar?</span></h2><div class="cm-acts"><button class="btn primary" type="button" data-copy="carlosmenezes1991@gmail.com">Copiar e-mail</button><a class="btn" href="https://www.linkedin.com/in/carlosmenezes1991/" target="_blank" rel="noopener">LinkedIn <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></a><a class="btn" href="https://wa.me/carlitosmenezes" target="_blank" rel="noopener">WhatsApp <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></a></div><p class="cm-info">carlosmenezes1991@gmail.com · WhatsApp @carlitosmenezes · São Paulo, Brasil</p><p class="cm-copied" role="status" aria-live="polite"></p><div class="cm-foot"><span>Carlos Menezes · Product Designer</span><a href="#" data-top>Voltar ao início <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 20.00H11V8.00L5.49 13.50L4.07 12.08L12 4.16L19.92 12.08L18.5 13.50L13 8.00V20.00Z"/></svg></a></div></div></footer>
+</main>
+<footer class="cm-contact" id="contato"><div class="cm-contact__in"><span class="cm-label">Contato</span><h2 class="cm-display">Vamos <span class="cm-mark">conversar?</span></h2><div class="cm-acts"><button class="btn primary" type="button" data-copy="carlosmenezes1991@gmail.com">Copiar e-mail</button><a class="btn" href="mailto:carlosmenezes1991@gmail.com">Enviar e-mail</a><a class="btn" href="https://www.linkedin.com/in/carlosmenezes1991/" target="_blank" rel="noopener">LinkedIn <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg><span class="sr-only"> (abre em nova aba)</span></a></div><p class="cm-info">carlosmenezes1991@gmail.com · São Paulo, Brasil</p><p class="cm-copied" role="status" aria-live="polite"></p><div class="cm-foot"><span>Carlos Menezes · Product Designer</span><a href="#" data-top>Voltar ao início <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 20.00H11V8.00L5.49 13.50L4.07 12.08L12 4.16L19.92 12.08L18.5 13.50L13 8.00V20.00Z"/></svg></a></div></div></footer>
 
 
 </div>
@@ -513,11 +532,11 @@ const $=s=>document.querySelector(s);
 const cob=$('#cob'),vT=$('#vT'),vP=$('#vP'),cOf=$('#cOf'),cPo=$('#cPo');
 const txt={t:['“12x de R$ 39,90 após o período gratuito.” O parcelamento aparecia, mas não o mês em que a regra valia.','“Caso não atinja R$ 2.000,00 na fatura.” Faltava dizer de qual fatura.'],
 p:['“R$ 39,90 por mês após o período gratuito.” O bloco passa a se chamar Mensalidade.','“Caso não atinja R$ 2.000,00 na fatura vigente.” A regra vale para a fatura do mês.']};
-const setV=v=>{cob.dataset.v=v;vT.setAttribute('aria-pressed',v==='t');vP.setAttribute('aria-pressed',v==='p');vT.classList.toggle('o',v==='t');vP.classList.toggle('o',v==='p');cOf.textContent=txt[v][0];cPo.textContent=txt[v][1];};
+const setV=v=>{cob.dataset.v=v;cob.querySelectorAll('.frame').forEach(f=>{const [i1,i2]=f.querySelectorAll('img');i1.setAttribute('aria-hidden',v!=='t');i2.setAttribute('aria-hidden',v==='t');});vT.setAttribute('aria-pressed',v==='t');vP.setAttribute('aria-pressed',v==='p');vT.classList.toggle('o',v==='t');vP.classList.toggle('o',v==='p');cOf.textContent=txt[v][0];cPo.textContent=txt[v][1];};
 vT.onclick=()=>setV('t');vP.onclick=()=>setV('p');setV('t');
 
 const cmp=$('#cmp'),rg=cmp.querySelector('input');
-rg.oninput=()=>cmp.style.setProperty('--p',rg.value+'%');
+rg.oninput=()=>{cmp.style.setProperty('--p',rg.value+'%');const v=+rg.value;rg.setAttribute('aria-valuetext',v>=100?'Só a tela de antes':v<=0?'Só a tela de depois':v+'% da tela de antes visível');};
 
 const ph=$('#ph'),hlA=$('#hlA'),hlB=$('#hlB'),bR=$('#bR'),nA=$('#nA'),nB=$('#nB'),nC=$('#nC');let s=0;
 const lab=['Revelar o atalho','Mostrar o rodapé','Esconder marcações'];
@@ -556,6 +575,7 @@ function applyTheme(t) {
 function savedTheme() { try { return localStorage.getItem('cm-theme'); } catch (e) { return null; } }
 
 
+const SM = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 function afterMount() {
   document.querySelectorAll('[data-nav]').forEach(a => {
     const on = (a.dataset.nav === 'curriculo' && cur === 'curriculo') || (a.dataset.nav === 'cases' && CASES.includes(cur));
@@ -567,7 +587,7 @@ function afterMount() {
 
 document.addEventListener('click', e => {
   const top = e.target.closest('[data-top]');
-  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: SM()}); return; }
   const cp = e.target.closest('[data-copy]');
   if (cp && cp.closest('.cm-contact')) {
     const out = cp.closest('.cm-contact').querySelector('.cm-copied');
@@ -584,11 +604,11 @@ document.addEventListener('click', e => {
   if ((name || 'home') !== cur) return; // outra página: o link segue o endereço real
   e.preventDefault();
   const el = anchor && document.getElementById(anchor);
-  if (el) { el.scrollIntoView({behavior: 'smooth', block: 'start'}); history.replaceState(null, '', '#' + anchor); }
-  else window.scrollTo({top: 0, behavior: 'smooth'});
+  if (el) { el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
+  else window.scrollTo({top: 0, behavior: SM()});
 }, true);
 
-applyTheme(savedTheme() || 'dark');
+{ const st = savedTheme(); if (st) applyTheme(st); else { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; paintToggles(); } }
 afterMount();
 if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView({block: 'start'})); }
 }

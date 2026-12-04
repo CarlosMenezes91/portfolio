@@ -57,6 +57,7 @@ def rewrite_links(html: str) -> str:
 
 
 RUNTIME_TAIL = r"""
+const SM = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 function afterMount() {
   document.querySelectorAll('[data-nav]').forEach(a => {
     const on = (a.dataset.nav === 'curriculo' && cur === 'curriculo') || (a.dataset.nav === 'cases' && CASES.includes(cur));
@@ -68,7 +69,7 @@ function afterMount() {
 
 document.addEventListener('click', e => {
   const top = e.target.closest('[data-top]');
-  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: SM()}); return; }
   const cp = e.target.closest('[data-copy]');
   if (cp && cp.closest('.cm-contact')) {
     const out = cp.closest('.cm-contact').querySelector('.cm-copied');
@@ -85,18 +86,18 @@ document.addEventListener('click', e => {
   if ((name || 'home') !== cur) return; // outra página: o link segue o endereço real
   e.preventDefault();
   const el = anchor && document.getElementById(anchor);
-  if (el) { el.scrollIntoView({behavior: 'smooth', block: 'start'}); history.replaceState(null, '', '#' + anchor); }
-  else window.scrollTo({top: 0, behavior: 'smooth'});
+  if (el) { el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
+  else window.scrollTo({top: 0, behavior: SM()});
 }, true);
 
-applyTheme(savedTheme() || 'dark');
+{ const st = savedTheme(); if (st) applyTheme(st); else { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; paintToggles(); } }
 afterMount();
 if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView({block: 'start'})); }
 }
 """
 
 HEAD_EARLY = """<script>
-try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+try{var t=localStorage.getItem('cm-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(e){}
 </script>"""
 
 LEGACY_REDIRECT = """<script>
