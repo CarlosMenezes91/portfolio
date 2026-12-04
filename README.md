@@ -30,6 +30,8 @@ Endereços: `/`, `/curriculo/`, `/veloe/`, `/tesouro/`, `/digioone/`.
 Links antigos com `#/rota` (ex.: `#/tesouro`, `#/digio`) são redirecionados pela home para o endereço novo.
 Para mudar o endereço de uma página, ajuste `SLUG` no script.
 
+O PDF do currículo sai de `src/curriculo-pdf.html`: edite o texto lá e rode `python3 tools/build_pdf.py`. O PDF é gerado com tags de acessibilidade e idioma pt-BR.
+
 ## Publicar no GitHub Pages
 
 1. Crie um repositório público no GitHub, por exemplo `portfolio`.
