@@ -159,10 +159,11 @@ a{color:inherit}
 .band{overflow:hidden;padding-block:28px}
 .track{display:flex;width:max-content;animation:mq 40s linear infinite}
 .band:hover .track,.bands-paused .track{animation-play-state:paused}
-.band-ctl{display:flex;justify-content:flex-end;padding-block:12px 0}
-.band-ctl button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--fg);font:600 14px/1.4 Archivo,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.band-ctl button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.band-ctl{display:none}}
+.band[role=button]{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.band[role=button]:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.band[role=button]::after{content:attr(data-hint);position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);padding:6px 12px;border-radius:999px;background:var(--fg);color:var(--bg);font:600 13px/1.2 Archivo,sans-serif;opacity:0;transition:opacity .15s;pointer-events:none}
+.band[role=button]:hover::after,.band[role=button]:focus-visible::after,.bands-paused .band[role=button]::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.band[role=button]{cursor:default}.band[role=button]::after{display:none}}
 @keyframes mq{to{transform:translateX(-50%)}}
 .brands{background:var(--pink);color:var(--ink);border-block:3px solid var(--ink);rotate:1.5deg;margin-inline:-20px}
 .brands .track{align-items:center;gap:64px;padding:4px 32px}
@@ -1327,7 +1328,7 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 </div>
 </section>
 
-<div class="band brands" aria-label="Marcas com que já trabalhei: Digio, Uber Conta, Veloe, B3, Centauro, Nike e Enforce" role="img"><div class="track" id="brands"></div></div>
+<div class="band brands" role="button" tabindex="0" aria-pressed="false" aria-label="Pausar faixas animadas" data-hint="❚❚ Pausar"><div class="track" id="brands"></div></div>
 
 <section id="cases" class="wrap" aria-labelledby="h-cases">
 <div class="sec-head"><h2 id="h-cases" class="disp">Cases</h2><div class="side"><div class="sort" role="group" aria-label="Ordem dos cases"><button type="button" data-o="asc" aria-pressed="true">Mais antigo primeiro</button><button type="button" data-o="desc" aria-pressed="false">Mais recente primeiro</button></div></div></div>
@@ -1373,11 +1374,10 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 </div>
 </section>
 
-<div class="band disc" aria-hidden="true"><div class="track">
+<div class="band disc" role="button" tabindex="0" aria-pressed="false" aria-label="Pausar faixas animadas" data-hint="❚❚ Pausar"><div class="track" aria-hidden="true">
 <span>Pesquisa <b>*</b> Discovery <b>*</b> Arquitetura da informação <b>*</b> Jornadas <b>*</b> UX Writing <b>*</b> Design Systems <b>*</b></span>
 <span>Pesquisa <b>*</b> Discovery <b>*</b> Arquitetura da informação <b>*</b> Jornadas <b>*</b> UX Writing <b>*</b> Design Systems <b>*</b></span>
 </div></div>
-<div class="wrap band-ctl"><button type="button" id="bandPause" aria-pressed="false">Pausar faixas animadas</button></div>
 </main>
 
 <footer class="cm-contact" id="contato"><div class="cm-contact__in"><span class="cm-label">Contato</span><h2 class="cm-display">Vamos <span class="cm-mark">conversar?</span></h2><div class="cm-acts"><button class="btn primary" type="button" data-copy="carlosmenezes1991@gmail.com">Copiar e-mail</button><a class="btn" href="mailto:carlosmenezes1991@gmail.com">Enviar e-mail</a><a class="btn" href="https://www.linkedin.com/in/carlosmenezes1991/" target="_blank" rel="noopener">LinkedIn <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg><span class="sr-only"> (abre em nova aba)</span></a></div><p class="cm-info">carlosmenezes1991@gmail.com · São Paulo, Brasil</p><p class="cm-copied" role="status" aria-live="polite"></p><div class="cm-foot"><span>Carlos Menezes · Product Designer</span><a href="#" data-top>Voltar ao início <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 20.00H11V8.00L5.49 13.50L4.07 12.08L12 4.16L19.92 12.08L18.5 13.50L13 8.00V20.00Z"/></svg></a></div></div></footer>
@@ -1936,11 +1936,12 @@ const order = o => {
 };
 btns.forEach(b => b.addEventListener('click', () => { order(b.dataset.o); try { sessionStorage.setItem('cm-order', b.dataset.o); } catch (e) {} }));
 { let o = null; try { o = sessionStorage.getItem('cm-order'); } catch (e) {} if (o === 'desc') order('desc'); }
-const bp = document.getElementById('bandPause');
-const setPause = on => { document.querySelector('main').classList.toggle('bands-paused', on); bp.setAttribute('aria-pressed', on); bp.textContent = on ? 'Retomar faixas animadas' : 'Pausar faixas animadas'; };
+const bands = document.querySelectorAll('.band[role=button]');
+const setPause = on => { document.querySelector('main').classList.toggle('bands-paused', on); bands.forEach(b => { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Retomar faixas animadas' : 'Pausar faixas animadas'); b.dataset.hint = on ? '▶ Retomar' : '❚❚ Pausar'; }); };
 let paused = false; try { paused = sessionStorage.getItem('cm-bands') === 'off'; } catch (e) {}
 setPause(paused);
-bp.addEventListener('click', () => { paused = !paused; setPause(paused); try { sessionStorage.setItem('cm-bands', paused ? 'off' : 'on'); } catch (e) {} });
+const togglePause = () => { paused = !paused; setPause(paused); try { sessionStorage.setItem('cm-bands', paused ? 'off' : 'on'); } catch (e) {} };
+bands.forEach(b => { b.addEventListener('click', togglePause); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePause(); } }); });
 }</script>
 <script type="text/plain" id="js-curriculo">
 {
