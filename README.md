@@ -5,7 +5,10 @@ Portfólio de Carlos Menezes, Product Designer. Site estático, publicado pelo G
 ## Estrutura
 
 ```
-index.html                 o site inteiro (home, currículo e cases, por rotas #/home, #/curriculo, #/veloe, #/digio, #/tesouro)
+src/site.html              fonte: o site inteiro em uma página (home, currículo e cases)
+tools/build_pages.py       gera uma página real por rota a partir da fonte
+index.html                 home (gerada)
+curriculo/, veloe/, tesouro/, digioone/   uma página por endereço (geradas)
 assets/img/                imagens dos cases, logos e fotos
 assets/fonts/              Archivo e Anton, hospedadas no próprio site
 assets/Carlos-Menezes-Curriculo-Product-Designer.pdf
@@ -14,8 +17,18 @@ og-image.png               imagem que aparece ao compartilhar o link
 CNAME                      domínio próprio (carlosmenezes.des.br)
 .nojekyll                  publica os arquivos como estão
 404.html                   leva qualquer endereço inexistente para a home
-robots.txt, sitemap.xml
+robots.txt, sitemap.xml    o sitemap é gerado junto com as páginas
 ```
+
+## Editar o site
+
+Edite `src/site.html` e rode `python3 tools/build_pages.py` na raiz do repositório.
+O script refaz `index.html`, as pastas de cada página e o `sitemap.xml`.
+Não edite as páginas geradas direto: a próxima geração sobrescreve.
+
+Endereços: `/`, `/curriculo/`, `/veloe/`, `/tesouro/`, `/digioone/`.
+Links antigos com `#/rota` (ex.: `#/tesouro`, `#/digio`) são redirecionados pela home para o endereço novo.
+Para mudar o endereço de uma página, ajuste `SLUG` no script.
 
 ## Publicar no GitHub Pages
 

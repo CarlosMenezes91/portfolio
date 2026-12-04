@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<script>
+try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Tesouro Direto · Carlos Menezes</title>
+<meta name="description" content="Case Tesouro Direto: com a B3 avaliando desativar o app em 2024, investiguei o que os investidores faziam por ele e o que perderiam sem esse canal.">
+<meta name="author" content="Carlos Menezes">
+<meta name="theme-color" content="#101216">
+<link rel="canonical" href="https://carlosmenezes.des.br/tesouro/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Carlos Menezes">
+<meta property="og:title" content="Case Tesouro Direto · Carlos Menezes">
+<meta property="og:description" content="Case Tesouro Direto: com a B3 avaliando desativar o app em 2024, investiguei o que os investidores faziam por ele e o que perderiam sem esse canal.">
+<meta property="og:url" content="https://carlosmenezes.des.br/tesouro/">
+<meta property="og:image" content="https://carlosmenezes.des.br/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/Anton-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/Archivo-Regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Medium.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-SemiBold.woff) format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Bold.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Italic.woff) format('woff');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Anton';src:url(/assets/fonts/Anton-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+</style>
+<style id="ds">
+/* CM Design System · base comum (fonte: Figma, coleções CM / Primitives e CM / Portfolio) */
+:root{color-scheme:dark;
+--night:#101216;--paper:#f4f1db;--ink:#090909;--white:#faf9f4;--pink:#ff4eae;--lime:#dcff00;--blue:#8ca6ff;
+--bg:var(--night);--fg:var(--paper);--raised:#1c2027;--muted:#b9bdc6;--line:#8c8c8c;--btn-edge:#858585;
+--focus:#a9bcff;--accent-text:#ff7bc2;--hl:var(--lime);--ms:160ms;
+--max:1136px;--gutter:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light;
+--bg:var(--paper);--fg:var(--night);--raised:var(--white);--muted:#494e59;--line:#666b74;--btn-edge:var(--ink);
+--focus:#284bc2;--accent-text:#990a52;--hl:var(--pink)}
+/* Botão: cápsula com volume; foco indicado pelo volume na cor de foco */
+.btn{--v:6px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:3px solid var(--btn-edge);background:var(--raised);color:var(--fg);font:600 16px/1.4 Archivo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 var(--v) 0 var(--btn-edge);transform:translateY(calc(6px - var(--v)));transition:box-shadow var(--ms),transform var(--ms)}
+.btn.primary{background:var(--lime);color:var(--ink)}
+.btn:hover{--v:4px}.btn:active{--v:0px}
+.btn:focus-visible{outline:none;box-shadow:0 var(--v) 0 var(--focus);border-color:var(--focus)}
+.btn svg{width:18px;height:18px}
+/* Troca de tema: presente no topo de todas as páginas */
+.theme{width:44px;height:44px;flex:none;padding:0;border-radius:999px;border:3px solid var(--btn-edge);background:var(--raised);color:var(--fg);cursor:pointer;display:inline-grid;place-items:center}
+.theme svg{width:20px;height:20px}
+.theme:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Topo padrão: assinatura leva à home; menu do site; troca de tema */
+.cm-top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+.cm-top__in{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);box-sizing:content-box;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cm-sig{font:700 20px/1 Archivo,sans-serif;color:var(--fg);text-decoration:none;flex:none}
+.cm-sig b{color:var(--pink)}
+.cm-menu{display:flex;align-items:center;gap:clamp(12px,2.4vw,24px);font:600 16px/1 Archivo,sans-serif}
+.cm-menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:none}
+.cm-menu a:hover,.cm-menu a[aria-current=page]{color:var(--accent-text)}
+@media(max-width:600px){.cm-sig{font-size:17px}.cm-menu{gap:14px;font-size:15px}.cm-top__in{min-height:64px}}
+@media(max-width:360px){.cm-menu{gap:10px;font-size:14px}}
+/* Índice de capítulos dos cases */
+.cm-index{max-width:var(--max);margin:0 auto clamp(56px,7vw,96px);padding:0 var(--gutter);box-sizing:content-box}
+.cm-index ol{list-style:none;margin:0;padding:24px 32px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 24px;background:var(--raised);border-radius:8px}
+.cm-index a{display:grid;gap:4px;color:var(--fg);text-decoration:none;font:700 14px/1.4 Archivo,sans-serif}
+.cm-index a span{color:var(--accent-text)}
+.cm-index a:hover{color:var(--accent-text)}
+@media(max-width:860px){.cm-index ol{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px}}
+/* Contato padrão: sempre escuro */
+.cm-contact{--bg:#101216;--fg:#f4f1db;--raised:#1c2027;--muted:#b9bdc6;--line:#8c8c8c;--btn-edge:#858585;--focus:#a9bcff;--hl:#dcff00;--accent-text:#ff7bc2;color-scheme:dark;background:var(--bg);color:var(--fg);padding-top:clamp(64px,8vw,112px)}
+.cm-contact__in{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);box-sizing:content-box}
+.cm-label{display:block;font:700 14px/1.4 Archivo,sans-serif;color:var(--accent-text)}
+.cm-display{font:400 clamp(52px,8vw,88px)/1.05 Anton,Impact,sans-serif;margin:12px 0 0;max-width:none;text-wrap:balance;color:var(--fg)}
+.cm-mark{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0}
+.cm-mark::before{content:"";position:absolute;inset:.08em 0 .02em;background:var(--hl);z-index:-1;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .2s}
+.is-in .cm-mark::before{transform:scaleX(1)}
+.cm-acts{display:flex;flex-wrap:wrap;gap:16px;margin:32px 0 24px}
+.cm-info{margin:0;max-width:none;color:var(--muted);font:400 16px/1.6 Archivo,sans-serif}
+.cm-copied{margin:8px 0 0;min-height:1.6em;max-width:none;color:var(--hl);font:600 14px/1.6 Archivo,sans-serif}
+.cm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:32px;padding:8px 0 16px;border-top:1px solid var(--line);color:var(--muted);font:400 13px/1.4 Archivo,sans-serif}
+.cm-foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.cm-mark::before{transform:scaleX(1);transition:none}}
+
+.ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em}
+.btn .ic{width:20px;height:20px}
+</style>
+<style data-page="tesouro">
+/* VOICE: portfólio de Carlos, editorial e direto, primeira pessoa
+   IDEA: um caso de investigação contado na ordem em que foi descoberto
+   PICTURE: as telas reais do app, com caminho, comparação e aviso interativos
+   COLOUR and TYPE: DS CM (night, paper, lime, pink, blue) · Anton + Archivo
+   LAYOUT: bandas largas, conteúdo até var(--max), capítulos com divisória */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) var(--gutter);border-top:1px solid var(--line)}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,7vw,88px);max-width:16ch}
+h2{font-size:clamp(32px,4.2vw,48px);max-width:22ch}
+h3{font:700 22px/1.3 Archivo,sans-serif;margin:0}
+p{margin:0;max-width:68ch}
+.kick{font:600 14px/1.3 Archivo,sans-serif;color:var(--accent-text);margin-bottom:16px}
+.lead{font-size:clamp(19px,1.6vw,22px);max-width:40em}
+.cap{font-size:13px;color:var(--muted)}
+.mut{color:var(--muted)}
+.head{display:grid;gap:16px;margin-bottom:48px}
+.panel{background:var(--raised);border-radius:8px;padding:clamp(20px,2.5vw,32px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:6px 14px;font:700 14px/1.2 Archivo,sans-serif;color:var(--ink);white-space:nowrap}
+.seg button:focus-visible,.stage:focus-visible{outline:none;box-shadow:0 4px 0 var(--blue),0 0 0 2px var(--blue)}
+/* hero */
+.hero{padding:clamp(40px,6vw,72px) var(--gutter) clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;gap:32px}
+.ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:20px}
+.ficha dt{font-size:13px;color:var(--muted);margin-bottom:6px}.ficha dd{margin:0;font:700 15px/1.4 Archivo,sans-serif}
+.stagebox{background:var(--pink);border-radius:8px;height:clamp(340px,42vw,560px);overflow:hidden;display:flex;justify-content:center;gap:clamp(16px,4vw,48px);padding-top:clamp(32px,5vw,64px)}
+.stagebox img{width:clamp(130px,22vw,300px);height:auto;border-radius:16px;box-shadow:0 24px 48px rgba(9,9,9,.35);align-self:flex-start}
+/* 01 */
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.shot{display:flex;flex-direction:column;gap:16px;transition:opacity .3s,outline-color .3s;outline:2px solid transparent;outline-offset:-2px}
+.shot .frame{position:relative;border-radius:8px;overflow:hidden}
+.shot .tall{height:clamp(360px,44vw,620px)}
+.shot .tall img{width:100%}
+.mark{position:absolute;left:3%;right:3%;top:57.3%;height:14%;border:3px solid var(--lime);border-radius:8px;pointer-events:none}
+.step{position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px Archivo,system-ui,sans-serif;color:var(--ink)}
+.path[data-mode=prev] .shot.obs{opacity:.28}
+.path[data-mode=prev] .shot.p{outline-color:var(--lime)}
+.path[data-mode=obs] .shot{outline-color:var(--pink)}
+.seg{display:inline-flex;background:var(--raised);border-radius:999px;padding:4px;gap:4px;margin:32px 0 12px}
+.seg button{min-height:44px;border:0;border-radius:999px;padding:8px 20px;font:700 15px Archivo,sans-serif;background:transparent;color:var(--fg);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.seg button.o[aria-pressed=true]{background:var(--pink)}
+.route{font:700 clamp(17px,2vw,22px)/1.4 Archivo,sans-serif}
+/* 02 */
+.bars{display:grid;gap:14px;margin:24px 0}
+.bar{display:grid;grid-template-columns:minmax(0,22em) minmax(0,1fr) 2ch;gap:16px;align-items:center}
+.bar i{display:block;height:28px;border-radius:4px;background:var(--pink);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar.na i{background:var(--muted)}
+.bar b{font:700 22px Archivo,system-ui,sans-serif;text-align:right}
+.sit h3{margin:12px 0 10px}.sit .big{font-size:48px}
+.sit.focus{outline:2px solid var(--lime);outline-offset:-2px}
+.sit .top{display:flex;justify-content:space-between;align-items:center}
+/* 03 */
+.emb{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+.emb figure,.alts figure{margin:0;display:grid;gap:12px;align-content:start}
+.emb img{border-radius:8px;width:100%}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th{font:400 13px Archivo,system-ui,sans-serif;color:var(--muted);text-align:left;padding:12px 20px}
+td{padding:16px 20px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;width:30%}
+.rec{background:var(--lime);color:var(--ink);border-radius:8px;padding:clamp(24px,3.5vw,40px);margin-top:24px;display:grid;gap:12px}
+.rec .s{font-size:clamp(24px,3vw,36px);line-height:1.2}
+.rec small{font:600 14px Archivo,system-ui,sans-serif}
+.jm{margin-top:72px}
+.jgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;position:relative}
+.stage{all:unset;cursor:pointer;background:var(--raised);border-radius:8px;padding:14px 10px;text-align:center;font:700 14px/1.3 Archivo,system-ui,sans-serif;display:grid;gap:4px;align-content:center;min-height:88px;transition:background .2s}
+.stage span{color:var(--accent-text);font-size:13px}
+.stage[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.curve{position:relative;height:240px;margin:8px 0}
+.curve svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.band2{position:absolute;top:-104px;bottom:-8px;left:calc(100%/6);width:calc(100%/3);background:color-mix(in srgb,var(--pink) 14%,transparent);border-radius:8px;pointer-events:none}
+.band2 em{position:absolute;bottom:8px;left:12px;font:700 12px Archivo,system-ui,sans-serif;font-style:normal;color:var(--accent-text);font-family:Archivo,system-ui,sans-serif}
+.jdet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+.jdet .feel{font-family:Anton,sans-serif;font-size:32px;line-height:1.1}
+/* 04 */
+.alts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.alts .frame{height:clamp(420px,48vw,640px);overflow:hidden;border-radius:8px}
+.alts .frame img{width:100%}
+/* 05 */
+.cmp{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.slider{position:relative;aspect-ratio:750/1575;max-height:720px;border-radius:12px;overflow:hidden;background:var(--raised);touch-action:pan-y}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.slider .after{clip-path:inset(0 0 0 var(--x,50%))}
+.slider .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--lime);transform:translateX(-50%);pointer-events:none}
+.slider .handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font:700 18px Archivo,system-ui,sans-serif;border:1.5px solid var(--ink)}
+.slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.slider .tag{position:absolute;top:12px}
+.notes{display:grid;gap:24px}
+.notes li{list-style:none;padding-left:20px;border-left:3px solid var(--c);display:grid;gap:4px}
+.notes ul{margin:0;padding:0;display:grid;gap:24px}
+.arr{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:24px}
+.phone{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:375/667;background:#20226b}
+.phone>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.phone .ov{position:absolute;inset:0;background:rgba(11,10,32,.68);opacity:0;transition:opacity .35s}
+.phone>img.m{inset:auto 0 0 0;height:auto;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.phone.on .ov{opacity:1}.phone.on>img.m{transform:none}
+/* fechamento */
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:32px;margin-top:48px}
+@media(max-width:860px){.ficha{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.grid2,.emb,.cmp,.arr,.jdet{grid-template-columns:minmax(0,1fr)}
+.path,.alts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px}
+.path>*,.alts>*{flex:0 0 78%;scroll-snap-align:start}
+.bar{grid-template-columns:minmax(0,1fr) 2ch}.bar span{grid-column:1/-1}
+.slider{max-width:340px}.phone{max-width:300px}}
+@media(max-width:600px){.jgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.curve{display:none}.stage{min-height:64px}
+table,tbody,tr,td{display:block}thead{display:none}td{padding:6px 0;border:0}tr{border-top:1px solid var(--line);padding:12px 0}td:first-child{width:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Tesouro Direto: espaços das capturas ainda não recebidas */
+.ph{display:grid;place-items:center;width:100%;aspect-ratio:300/650;padding:16px;text-align:center;border-radius:12px;border:2px dashed color-mix(in srgb,var(--fg) 35%,transparent);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--fg) 6%,transparent) 0 10px,transparent 10px 20px);color:var(--muted);font:600 13px/1.4 Archivo,sans-serif}
+.ph b{display:block;margin-bottom:4px;color:var(--fg);font-size:14px}
+.stagebox .ph{width:clamp(130px,22vw,240px);align-self:flex-start;background-color:var(--bg)}
+.td-bars .bar{grid-template-columns:minmax(0,22em) minmax(0,1fr) 6ch}
+.tdimg{display:block;width:100%;height:auto}
+.path .frame{height:auto}
+.stagebox .tdimg{width:clamp(130px,22vw,300px);border-radius:16px;box-shadow:0 24px 48px rgba(9,9,9,.35);align-self:flex-start}
+.scr .tdimg{border-radius:12px}
+.smap{height:min(560px,calc(100vh - 240px));overflow-y:auto;border-radius:12px;background:var(--bg);scrollbar-width:thin}
+.smap img{display:block;width:100%;height:auto}
+.smap:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.td-bars .bar[style] i{background:var(--bc)}
+.sevt td:nth-child(2){width:1%;white-space:nowrap}
+.sev{display:inline-flex;align-items:center;gap:10px}
+.sev__m{display:inline-flex;gap:3px}
+.sev__m i{width:10px;height:22px;border-radius:3px;background:color-mix(in srgb,var(--fg) 14%,transparent)}
+.sev2 .sev__m i:nth-child(-n+2){background:var(--blue)}
+.sev3 .sev__m i:nth-child(-n+3){background:var(--lime)}
+.sev4 .sev__m i{background:var(--pink)}
+.sev b{font:700 14px Archivo,sans-serif}
+@media(max-width:600px){.sevt td:nth-child(2){white-space:normal}}
+.paths{display:grid;gap:16px;margin-top:24px}
+.paths div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;font:700 clamp(17px,2vw,22px)/1.4 Archivo,sans-serif}
+.chg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.chg figure{margin:0;display:grid;gap:16px;align-content:start}
+.scr-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:end}
+.scr{position:relative}
+.ins{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(32px,4vw,56px);align-items:center}
+.ins .head{margin-bottom:0}.ins .seg{margin:24px 0 16px}
+.ins3{--sh:min(460px,calc(100vh - 300px));display:flex;justify-content:flex-end;gap:16px;align-items:flex-start}
+.ins3 figure{margin:0;display:flex;flex-direction:column;gap:10px;flex:none;transition:opacity .3s}
+.ins3 figcaption{width:0;min-width:100%;font-size:14px;line-height:1.4}
+.shot2{position:relative;height:var(--sh);aspect-ratio:828/1792;border-radius:12px;box-shadow:0 0 0 4px var(--c,transparent),0 14px 32px -18px #000;transition:box-shadow .3s}
+.shot2 .tdimg{height:100%;width:100%;border-radius:12px}
+.ins3[data-mode=obs] .shot2{--c:var(--pink)}
+.ins3[data-mode=exp] .f1 .shot2,.ins3[data-mode=exp] .f3 .shot2{--c:var(--lime)}
+.ins3[data-mode=exp] .f2{opacity:.28}
+.ins3 .badge{position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px Archivo,sans-serif;color:#090909;background:var(--c,#b9bdc6)}
+.ins3 .badge:empty{display:none}
+.chg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}.chg-head .head{margin:0}.chg-head .btn{flex:none}
+.chg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cf{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.cf-shot{position:relative;height:min(440px,calc(100vh - 400px));aspect-ratio:828/1792}
+.cf-shot .tdimg{height:100%;width:100%;border-radius:12px}
+.cf-txt{display:grid;gap:16px;align-content:start}
+.cf-txt .notes ul{gap:12px}.cf-txt .notes li{font-size:15px;line-height:1.45}
+.prop{display:grid;gap:4px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--fg) 6%,transparent);box-shadow:inset 4px 0 0 var(--case);font-size:15px;line-height:1.45}
+.prop small{font:700 13px Archivo,sans-serif;color:var(--accent-text)}
+.chg2.on .hx{opacity:1;transform:none}
+.rec.mini{padding:20px 22px!important;padding-right:clamp(24px,26%,160px)!important;margin:0}
+.rec.mini .s{font-size:clamp(24px,2.6vw,32px)}
+.rec.mini::after{font-size:clamp(120px,12vw,180px)}
+@media(max-width:1100px){.ins{grid-template-columns:minmax(0,1fr)}.ins3{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 8px}.ins3 figure{scroll-snap-align:start}.chg2{grid-template-columns:minmax(0,1fr)}.chg-head{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){.ins3{--sh:420px}.cf{grid-template-columns:minmax(0,1fr)}.cf-shot{height:auto;width:min(100%,280px)}}
+.hx{position:absolute;border:4px solid var(--c);border-radius:10px;box-shadow:0 5px 0 #090909;opacity:0;transform:scale(1.06);transition:opacity .3s,transform .3s;pointer-events:none}
+.chg.on .hx{opacity:1;transform:none}
+.chg .notes ul{gap:16px}
+.chg .notes li{font-size:15px;line-height:1.5}
+.disc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:24px}
+@media(max-width:860px){.chg,.scr-row,.disc{grid-template-columns:minmax(0,1fr)}.scr,.disc .ph{max-width:300px}.td-bars .bar{grid-template-columns:minmax(0,1fr) 6ch}}
+
+:root{--case:var(--lime);--rec-ast:var(--pink)}
+
+/* Padrões de case: cor principal, título, recomendação em placa, placas com pictograma, próximo case */
+h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
+.band{padding-block:clamp(56px,6vw,88px)}
+.stagebox{background:var(--case)}
+.rec{position:relative;overflow:hidden;background:var(--case);color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);border-radius:8px;padding-right:clamp(24px,22%,260px)!important}
+.rec::after{content:"*";position:absolute;right:clamp(8px,3%,40px);top:50%;transform:translateY(-38%);font:400 clamp(180px,22vw,320px)/1 Anton,Impact,sans-serif;color:var(--rec-ast,var(--pink));pointer-events:none}
+.rec>*{position:relative;z-index:1}
+.rec .s{font:400 clamp(28px,3.4vw,44px)/1.1 Anton,Impact,sans-serif;text-wrap:balance}
+@media(max-width:600px){.rec{padding-right:24px!important;padding-top:120px!important}.rec::after{top:-10px;right:16px;transform:none;font-size:180px}}
+.rec p{color:var(--ink)}
+.plate{display:grid;place-items:center;width:64px;height:64px;margin-bottom:20px;border-radius:8px;background:var(--case);color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.plate svg{width:34px;height:34px}
+.stack{display:grid;gap:24px}
+.case-next{background:var(--next);color:var(--ink);border-top:3px solid var(--ink);padding:clamp(48px,7vw,96px) var(--gutter)}
+.case-next__in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 32px;color:inherit;text-decoration:none}
+.case-next__lbl{grid-column:1/-1;font:700 14px/1.4 Archivo,sans-serif}
+.case-next__brand{grid-column:1;font:700 18px/1.3 Archivo,sans-serif}
+.case-next__t{grid-column:1;font:400 clamp(36px,5vw,64px)/1.05 Anton,Impact,sans-serif;text-wrap:balance}
+.case-next__btn{grid-column:2;grid-row:2/span 2;align-self:end;--btn-edge:#090909;background:#090909;color:#f4f1db;border-color:#090909;box-shadow:0 var(--v) 0 rgba(9,9,9,.4)}
+.case-next__in:hover .case-next__btn{--v:4px}
+.case-next__in:focus-visible{outline:3px solid #090909;outline-offset:8px;border-radius:8px}
+@media(max-width:700px){.case-next__in{grid-template-columns:minmax(0,1fr)}.case-next__btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}}
+
+/* placas pequenas: vocabulário de métodos */
+.plate.sm{width:32px;height:32px;margin:0;flex:none;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+.plate.sm svg{width:18px;height:18px}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mlist li{display:flex;align-items:center;gap:10px;font:700 15px/1.3 Archivo,sans-serif}
+
+/* contexto: adoção */
+.adopt{display:grid;gap:14px;margin-top:8px}
+.adopt .row{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 7ch;gap:16px;align-items:center}
+.adopt i{display:block;height:28px;border-radius:4px;background:var(--bc);width:0;min-width:4px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.adopt b{font:700 22px Archivo,sans-serif;text-align:right}
+.adopt .td span,.adopt .td b{font-weight:700}
+.readmore{margin:24px 0 0;max-width:none}
+.readmore a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--fg);font:700 17px Archivo,sans-serif;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.readmore a:hover{color:var(--accent-text)}
+.adopt .td b{font-size:26px}
+.adopt .flag{grid-column:2/-1;font:700 14px/1.3 Archivo,sans-serif;font-style:normal}
+/* problemas fora da consulta */
+.more3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.more3 .panel{display:grid;gap:8px;align-content:start}
+.more3 .thumb{margin-bottom:12px}
+.more3 .thumb.top{background:var(--bg)}.more3 .thumb.top img{object-fit:cover;object-position:50% 0}
+.more3 .plate{width:52px;height:52px;margin-bottom:8px;box-shadow:0 4px 0 var(--ink)}.more3 .plate svg{width:28px;height:28px}
+/* DIBB */
+.dibb{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0;counter-reset:d}
+.dibb::before{content:"";position:absolute;left:32px;right:32px;top:31px;height:4px;border-radius:4px;background:var(--case)}
+.dibb li{position:relative;display:grid;gap:8px;align-content:start}
+.dibb .plate{width:64px;height:64px;margin-bottom:12px;position:relative}
+.dibb h3 small{display:block;font:700 13px Archivo,sans-serif;color:var(--accent-text);margin-bottom:2px}
+.dibb p{font-size:16px;line-height:1.5}
+/* benchmark */
+.bm td,.bm th{text-align:left}
+.bm td:not(:first-child){white-space:nowrap}
+.yes,.no,.foot{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.yes::before,.no::before,.foot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.yes{--c:var(--lime)}.no{--c:color-mix(in srgb,var(--fg) 25%,transparent);font-weight:400;color:var(--muted)}.foot{--c:var(--pink)}
+.bm tr.td td{background:color-mix(in srgb,var(--pink) 10%,transparent)}
+@media(max-width:860px){.more3,.dibb{grid-template-columns:minmax(0,1fr)}.dibb::before{left:30px;right:auto;top:32px;bottom:32px;width:4px;height:auto}.adopt .row{grid-template-columns:minmax(0,1fr) 7ch}.adopt .row span{grid-column:1/-1}.bm td:not(:first-child){white-space:normal}}
+
+.thumb{all:unset;box-sizing:border-box;position:relative;display:block;height:180px;border-radius:8px;overflow:hidden;cursor:zoom-in;background:var(--bg)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.top{background:#f5f4fa}.thumb.top img{object-fit:contain}
+.thumb__tag{position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--paper);font:700 13px Archivo,sans-serif}
+.thumb:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.zoom{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;overflow:visible}
+.zoom::backdrop{background:rgba(9,9,9,.86)}
+.zoom img{display:block;max-width:min(94vw,1400px);max-height:88vh;width:auto;height:auto;border-radius:8px}
+.zoom p{margin:12px 0 0;color:#f4f1db;font:400 14px Archivo,sans-serif;max-width:none}
+.zoom__x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:999px;border:3px solid #858585;background:#1c2027;color:#f4f1db;font:700 22px/1 Archivo,sans-serif;cursor:pointer}
+.zoom__x:focus-visible{outline:3px solid #a9bcff;outline-offset:3px}
+/* alvos de toque no topo */
+.cm-sig{min-height:44px;display:inline-flex;align-items:center}
+.cm-menu a{min-height:44px;display:inline-flex;align-items:center;padding-inline:4px}
+
+@media(max-width:860px){
+td[data-l]::before{content:attr(data-l);display:block;font:600 12px/1.3 Archivo,sans-serif;color:var(--muted);margin-bottom:4px}
+.dibb li{padding-left:88px;min-height:64px}
+.dibb .plate{position:absolute;left:0;top:0;margin:0}
+.dibb::before{left:30px}
+.bm tr{padding:12px}
+}</style>
+</head>
+<body>
+<div id="app">
+<header class="cm-top"><div class="cm-top__in"><a class="cm-sig" href="/" data-go="home" aria-label="Carlos Menezes, início">carlos<br>menezes<b>*</b></a><nav class="cm-menu" aria-label="Site"><a href="/#cases" data-go="home#cases" data-nav="cases">Cases</a><a href="/curriculo/" data-go="curriculo" data-nav="curriculo">Currículo</a><a href="#contato">Contato</a><button class="theme" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro"></button></nav></div></header>
+<header class="hero" id="topo"><div class="wrap">
+<div class="kick" style="margin:0">B3 · 2024</div>
+<h1>O que justificava manter o app?</h1>
+<p class="lead">A B3 avaliava desativar o aplicativo em maio de 2024. Investiguei o que os investidores já faziam pelo app e o que perderiam se esse canal saísse do ar.</p>
+<dl class="ficha">
+<div><dt>Papel</dt><dd>Product Designer na pesquisa do app</dd></div>
+<div><dt>Escopo</dt><dd>App do Tesouro Direto: acesso, investimento, consulta e resgate</dd></div>
+<div><dt>Métodos</dt><dd><ul class="mlist"><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z"/></svg></span>Análise de registros de uso</li><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.9 10.9C14.41 8.4 18.45 8.37 21 10.82V5C21 3.9 20.11 3 19 3H14.82C14.4 1.84 13.3 1 12 1C10.7 1 9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.11 3.9 21 5 21H13.06C12.65 20.74 12.26 20.45 11.9 20.1C9.37 17.56 9.37 13.44 11.9 10.9ZM12 3C12.55 3 13 3.45 13 4C13 4.55 12.55 5 12 5C11.45 5 11 4.55 11 4C11 3.45 11.45 3 12 3ZM20.31 17.9C20.75 17.21 21 16.38 21 15.5C21 13 19 11 16.5 11C14 11 12 13 12 15.5C12 18 14 20 16.5 20C17.37 20 18.19 19.75 18.88 19.32L22 22.39L23.39 21L20.31 17.9ZM16.5 18C15.12 18 14 16.88 14 15.5C14 14.12 15.12 13 16.5 13C17.88 13 19 14.12 19 15.5C19 16.88 17.88 18 16.5 18Z"/></svg></span>Avaliação heurística</li><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 14H2V16H9V19L13 15L9 11V14ZM15 13V10H22V8H15V5L11 9L15 13Z"/></svg></span>Benchmark</li><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.75 4.36C18.77 6.56 18.77 9.61 16.75 11.63L15.07 9.94C15.91 8.76 15.91 7.23 15.07 6.05L16.75 4.36ZM20.06 1C24 5.05 23.96 11.11 20.06 15L18.43 13.37C21.2 10.19 21.2 5.65 18.43 2.63L20.06 1ZM9.00 4C11.2 4 13 5.79 13 8C13 10.21 11.2 12 9.00 12C6.80 12 5.00 10.21 5.00 8C5.00 5.79 6.79 4 9.00 4ZM13 14.54C13 15.6 12.71 18.07 10.8 20.83L10 16L10.93 14.12C10.31 14.05 9.66 14 9.00 14C8.34 14 7.67 14.05 7.05 14.12L8.00 16L7.18 20.83C5.27 18.07 5.00 15.6 5.00 14.54C2.60 15.24 0.99 16.5 0.99 18V22H17V18C17 16.5 15.39 15.24 13 14.54Z"/></svg></span>Entrevistas com stakeholders</li></ul></dd></div>
+<div><dt>Habilidades</dt><dd>Avaliação de usabilidade e priorização com evidências</dd></div>
+</dl>
+<figure style="margin:0;display:grid;gap:12px">
+<div class="stagebox"><img loading="lazy" decoding="async" class="tdimg " src="/assets/img/c228838b13ce.jpg" alt="Confirmação do agendamento de resgate"><img loading="lazy" decoding="async" class="tdimg " src="/assets/img/aded59896146.jpg" alt="Lista inicial de Consulta"></div>
+<figcaption class="cap">Confirmação do agendamento de resgate e a lista inicial de Consulta, no app do Tesouro Direto (janeiro de 2024)</figcaption>
+</figure>
+</div></header>
+
+
+<section class="band" id="contexto"><div class="wrap">
+<div class="head"><div class="kick">Contexto</div><h2>Um app quase invisível</h2>
+<p>Em janeiro de 2024, o app do Tesouro Direto tinha média de 25 downloads por dia. Um app de investimento tinha, em média, 3.400. Antes de decidir pelo fim do canal, era preciso entender se a baixa adoção vinha de falta de interesse ou de outra coisa.</p></div>
+<div class="panel">
+<h3>Média de downloads por dia</h3><p class="cap">Fonte: AppBrain, janeiro de 2024</p>
+<div class="adopt" id="adopt">
+<div class="row"><span>Apps de investimento</span><i style="--bc:#b9bdc6" data-w="100"></i><b>3.400</b></div>
+<div class="row"><span>Apps de gerenciamento de ativos</span><i style="--bc:#b9bdc6" data-w="4.2"></i><b>143</b></div>
+<div class="row td"><span>App do Tesouro Direto</span><i style="--bc:var(--case)" data-w="0.74"></i><b>25</b><em class="flag">Menos de 1% da média dos apps de investimento</em></div>
+</div>
+</div>
+</div></section>
+<section class="band" id="dados"><div class="wrap">
+<div class="head"><div class="kick">01 · Dados de uso</div><h2>O que os investidores voltavam para fazer</h2>
+<p>Olhamos os registros dos usuários mais assíduos do app. Em três meses, 81,6% das ações desse grupo foram consultas.</p></div>
+<div class="panel">
+<h3>Ações registradas pelos usuários mais assíduos</h3><p class="cap">Extração da B3 de janeiro de 2024, com os três meses anteriores</p>
+<div class="bars td-bars" id="barsA"></div>
+<p class="cap">Percentual sobre o total de ações do grupo. Investimentos e resgates incluem os respectivos agendamentos.</p>
+</div>
+<h3 style="margin:56px 0 24px">O que os registros mostravam e o que não mostravam</h3>
+<div class="grid3">
+<div class="panel sit"><div class="big">1</div><h3>Consultar era o uso principal</h3><p>Acompanhar o próprio dinheiro respondia por quatro de cada cinco ações do grupo.</p></div>
+<div class="panel sit"><div class="top"><div class="big">2</div><span class="pill" style="background:var(--lime)">Em aberto</span></div><h3>Por que o app e não o site?</h3><p>Restrições institucionais impediram o contato direto com investidores. O motivo da escolha pelo app ficou em aberto.</p></div>
+<div class="panel sit"><div class="big">3</div><h3>Uma pista para a avaliação</h3><p>Se a consulta trazia as pessoas de volta, os problemas nesse fluxo mereciam atenção primeiro.</p></div>
+</div>
+<p class="mut" style="margin-top:24px">Sabíamos o que essas pessoas faziam com frequência. Os registros descrevem ações desse grupo, não de todos os investidores do Tesouro Direto.</p>
+</div></section>
+
+<section class="band" id="problemas"><div class="wrap">
+<div class="head"><div class="kick">02 · Avaliação heurística</div><h2>Onde estavam os problemas</h2>
+<p>Na avaliação de usabilidade, percorri os fluxos de acesso, investimento, consulta e resgate. Registrei 32 problemas, cada um com as heurísticas de Nielsen afetadas, um nível de gravidade e uma proposta. A consulta concentrava 11.</p></div>
+<div class="panel">
+<h3>Problemas registrados por etapa</h3><p class="cap">Avaliação heurística do app, janeiro de 2024</p>
+<div class="bars td-bars" id="barsB"></div>
+<p class="cap">A gravidade é um julgamento da avaliação. Os registros de uso não medem a frequência de cada problema.</p>
+</div>
+<div class="panel" style="padding:8px;margin-top:24px">
+<table class="sevt"><thead><tr><th>Achado</th><th>Gravidade</th><th>O que observamos</th></tr></thead><tbody><tr><td>Consulta de resgate invisível</td><td data-l="Gravidade"><span class="sev sev4" role="img" aria-label="Gravidade 4 de 4, grave"><span class="sev__m"><i></i><i></i><i></i><i></i></span><b>Grave</b></span></td><td data-l="O que observamos">O resgate só aparecia depois de filtrar por “Resgate”.</td></tr><tr><td>Sem investimentos em liquidação</td><td data-l="Gravidade"><span class="sev sev3" role="img" aria-label="Gravidade 3 de 4, moderado"><span class="sev__m"><i></i><i></i><i></i><i></i></span><b>Moderado</b></span></td><td data-l="O que observamos">Investimentos ainda em liquidação não apareciam em Meus investimentos.</td></tr><tr><td>Consulta sem operação</td><td data-l="Gravidade"><span class="sev sev3" role="img" aria-label="Gravidade 3 de 4, moderado"><span class="sev__m"><i></i><i></i><i></i><i></i></span><b>Moderado</b></span></td><td data-l="O que observamos">Para quem não tinha operações, a mensagem não explicava o que fazer.</td></tr><tr><td>Sem atalho no feedback de resgate</td><td data-l="Gravidade"><span class="sev sev2" role="img" aria-label="Gravidade 2 de 4, leve"><span class="sev__m"><i></i><i></i><i></i><i></i></span><b>Leve</b></span></td><td data-l="O que observamos">A confirmação indicava Consultas, mas só oferecia “Fechar”.</td></tr><tr><td>Sem atalho no feedback de agendamento</td><td data-l="Gravidade"><span class="sev sev2" role="img" aria-label="Gravidade 2 de 4, leve"><span class="sev__m"><i></i><i></i><i></i><i></i></span><b>Leve</b></span></td><td data-l="O que observamos">O mesmo padrão aparecia ao agendar um investimento.</td></tr></tbody></table><p class="cap" style="padding:12px 20px 8px">Escala de gravidade de Nielsen, de 0 a 4.</p></div>
+<h3 style="margin:56px 0 24px">Além da consulta: barreiras em outras etapas</h3>
+<div class="more3">
+<div class="panel"><button class="thumb " type="button" data-zoom aria-label="Ampliar: Fluxo de recuperação de senha, do app para o site"><img loading="lazy" decoding="async" src="/assets/img/4e26e78a596b.jpg" alt="Fluxo de recuperação de senha, do app para o site"><span class="thumb__tag">Ampliar</span></button><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.63 2C18.16 2 22.64 6.5 22.64 12C22.64 17.5 18.16 22 12.63 22C9.12 22 6.05 20.18 4.26 17.43L5.84 16.18C7.25 18.47 9.76 20 12.64 20C14.76 20 16.79 19.15 18.29 17.65C19.79 16.15 20.64 14.12 20.64 12C20.64 9.87 19.79 7.84 18.29 6.34C16.79 4.84 14.76 4 12.64 4C8.56 4 5.2 7.06 4.71 11H7.47L3.73 14.73L0 11H2.69C3.19 5.95 7.45 2 12.63 2ZM15.59 10.24C16.09 10.25 16.5 10.65 16.5 11.16V15.77C16.5 16.27 16.09 16.69 15.58 16.69H10.05C9.54 16.69 9.13 16.27 9.13 15.77V11.16C9.13 10.65 9.54 10.25 10.04 10.24V9.23C10.04 7.7 11.29 6.46 12.81 6.46C14.34 6.46 15.59 7.7 15.59 9.23V10.24ZM12.81 7.86C12.06 7.86 11.44 8.47 11.44 9.23V10.24H14.19V9.23C14.19 8.47 13.57 7.86 12.81 7.86Z"/></svg></span><h3>Recuperação de senha</h3><p class="mut">O fluxo levava do app para o site sem explicação, interrompendo a jornada.</p></div>
+<div class="panel"><button class="thumb top" type="button" data-zoom aria-label="Ampliar: Resumo da solicitação com o botão Confirmar"><img loading="lazy" decoding="async" src="/assets/img/bd20f6e95349.jpg" alt="Resumo da solicitação com o botão Confirmar"><span class="thumb__tag">Ampliar</span></button><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5M11 7H13V13H11M11 15H13V17H11"/></svg></span><h3>Compra sem aviso</h3><p class="mut">O botão “Confirmar” não avisava que a compra não podia ser desfeita.</p></div>
+<div class="panel"><button class="thumb top" type="button" data-zoom aria-label="Ampliar: Menu lateral do app com as categorias"><img loading="lazy" decoding="async" src="/assets/img/1687ddb5ef3b.jpg" alt="Menu lateral do app com as categorias"><span class="thumb__tag">Ampliar</span></button><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6H21V8H3V6ZM3 11H21V13H3V11ZM3 16H21V18H3V16Z"/></svg></span><h3>Menu confuso</h3><p class="mut">Categorias demais e hierarquia pouco clara dificultavam encontrar funções essenciais.</p></div>
+</div>
+
+</div></section>
+
+<section class="band" id="resgate"><div class="wrap ins">
+<div>
+<div class="head"><div class="kick">03 · Inspeção</div><h2>Um resgate que só aparecia com o filtro</h2>
+<p>Depois de agendar um resgate, segui a orientação da confirmação e abri Consulta. Na aba “Operações”, a lista inicial mostrava investimentos. Para ver o resgate, precisei abrir o filtro e selecionar “Resgate”. Quem parasse na primeira tela podia ficar em dúvida se o pedido tinha sido registrado.</p></div>
+<div class="seg" role="group" aria-label="Caminho"><button id="tdE" aria-pressed="false">Esperado</button><button id="tdN" class="o" aria-pressed="true">Necessário</button></div>
+<p class="route" id="tdRoute">Fechar → menu → Consulta → filtro → “Resgate” → resgate na lista</p>
+<p class="cap" style="margin-top:12px">Capturas feitas durante a inspeção, em janeiro de 2024.</p>
+</div>
+<div class="ins3" id="tdPath" data-mode="obs">
+<figure class="f1"><div class="shot2"><img loading="lazy" decoding="async" class="tdimg " src="/assets/img/aded59896146.jpg" alt="Lista inicial de Consulta"><span class="badge">1</span></div><figcaption><b>Lista inicial</b><br><span class="cap">A aba “Operações” abria com os investimentos.</span></figcaption></figure>
+<figure class="f2"><div class="shot2"><img loading="lazy" decoding="async" class="tdimg " src="/assets/img/03675ddf3f0b.jpg" alt="Filtro de Operação"><span class="badge">2</span></div><figcaption><b>Filtro</b><br><span class="cap">Em “Operação”, era preciso escolher “Resgate”.</span></figcaption></figure>
+<figure class="f3"><div class="shot2"><img loading="lazy" decoding="async" class="tdimg " src="/assets/img/fe7164596127.jpg" alt="Resultado com o resgate"><span class="badge">3</span></div><figcaption><b>Resultado</b><br><span class="cap">Só então o resgate aparecia na lista.</span></figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="mudancas"><div class="wrap">
+<div class="chg-head"><div class="head"><div class="kick">04 · Proposta</div><h2>Duas mudanças no caminho até o resgate</h2>
+<p>O resgate tinha sido registrado. O problema era encontrá-lo. Propus duas mudanças: uma na saída da confirmação e outra na forma como a lista de operações abria.</p></div>
+<button class="btn primary" id="tdF" aria-pressed="false">Mostrar os pontos de atrito</button></div>
+<div class="chg2" id="tdChg">
+<figure class="panel cf"><div class="cf-shot"><img loading="lazy" decoding="async" class="tdimg " src="/assets/img/c228838b13ce.jpg" alt="Confirmação do agendamento"><div class="hx" style="--c:var(--pink);left:4%;top:57.4%;width:92%;height:7.1%"></div><div class="hx" style="--c:var(--lime);left:8.3%;top:90.9%;width:83.3%;height:4.9%"></div></div>
+<div class="cf-txt"><span class="pill" style="background:#b9bdc6;justify-self:start">Confirmação</span>
+<div class="notes"><ul><li style="--c:var(--pink)"><b>Orientação sem caminho</b><span class="mut">“Acompanhe seu agendamento em Consultas” indicava o lugar, mas não levava até ele.</span></li><li style="--c:var(--lime)"><b>Único botão: “Fechar”</b><span class="mut">A ação disponível devolvia o investidor ao início, longe da consulta.</span></li></ul></div>
+<div class="prop"><small>Mudança proposta</small><b>Um atalho para a consulta</b><span class="mut">Ao confirmar o agendamento, um atalho levaria direto à operação em Consulta.</span></div></div></figure>
+<figure class="panel cf"><div class="cf-shot"><img loading="lazy" decoding="async" class="tdimg " src="/assets/img/aded59896146.jpg" alt="Lista inicial de operações"><div class="hx" style="--c:var(--pink);left:8%;top:20.8%;width:84%;height:39.7%"></div><div class="hx" style="--c:var(--lime);left:89.3%;top:6.2%;width:10%;height:4.6%"></div></div>
+<div class="cf-txt"><span class="pill" style="background:#b9bdc6;justify-self:start">Lista de operações</span>
+<div class="notes"><ul><li style="--c:var(--pink)"><b>Lista inicial</b><span class="mut">A aba “Operações” abria com investimentos. O resgate não estava ali.</span></li><li style="--c:var(--lime)"><b>Filtro como passagem obrigatória</b><span class="mut">O ícone no canto era o único caminho até o resgate.</span></li></ul></div>
+<div class="prop"><small>Mudança proposta</small><b>Resgates junto dos investimentos</b><span class="mut">Os resgates já apareceriam na lista. O filtro passaria a refinar a busca depois de o investidor ver suas movimentações.</span></div></div></figure>
+</div>
+<p class="mut" style="margin-top:24px">As duas mudanças são recomendações da avaliação. O trabalho de interface e engenharia para implementá-las ficou fora deste projeto. Não há registro de teste ou métrica posterior dessa tarefa.</p>
+</div></section>
+
+<section class="band" id="recomendacao"><div class="wrap">
+<div class="head"><div class="kick">05 · Decisão</div><h2>O que levamos à B3</h2>
+<p>Reunimos em um relatório o uso registrado, os 32 problemas e um benchmark das landing pages de outros players do mercado financeiro. A pergunta da B3 era se valia investir na continuidade do app.</p></div>
+
+<div class="panel" style="margin-bottom:24px">
+<h3>Das descobertas às apostas</h3>
+<p class="cap" style="margin:4px 0 32px">Organizamos as descobertas com o DIBB (Data, Insights, Beliefs, Bets), framework usado pelo Spotify para transformar dados em decisões.</p>
+<ol class="dibb">
+<li><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z"/></svg></span><h3><small>Dados</small>O que medimos</h3><p class="mut">Navegação no app e no site, mapas de calor e os 32 problemas da avaliação.</p></li>
+<li><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 6C13.59 6 15.11 6.63 16.24 7.75C17.36 8.88 18 10.40 18 12C18 14.22 16.79 16.16 15 17.2V19C15 19.26 14.89 19.51 14.70 19.70C14.51 19.89 14.26 20 14 20H10C9.73 20 9.48 19.89 9.29 19.70C9.10 19.51 9 19.26 9 19V17.2C7.21 16.16 6 14.22 6 12C6 10.40 6.63 8.88 7.75 7.75C8.88 6.63 10.40 6 12 6ZM14 21V22C14 22.26 13.89 22.51 13.70 22.70C13.51 22.89 13.26 23 13 23H11C10.73 23 10.48 22.89 10.29 22.70C10.10 22.51 10 22.26 10 22V21H14ZM20 11H23V13H20V11ZM1 11H4V13H1V11ZM13 1V4H11V1H13ZM4.92 3.5L7.05 5.64L5.63 7.05L3.5 4.93L4.92 3.5ZM16.95 5.63L19.07 3.5L20.5 4.93L18.37 7.05L16.95 5.63Z"/></svg></span><h3><small>Insights</small>O que entendemos</h3><p class="mut">Não faltava interesse. Faltavam visibilidade do app, uso sem barreiras e integração com a jornada digital.</p></li>
+<li><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 3C9.22 3 6.18 5.95 5.99 9.66L4.07 12.19C3.83 12.5 4.07 13 4.49 13H5.99V16C5.99 17.11 6.88 18 7.99 18H8.99V21H16V16.31C18.37 15.19 20 12.8 20 10C20 6.14 16.88 3 13 3ZM14 14H12V13H14V14ZM15.6 9.5C15.34 9.94 14.96 10.32 14.5 10.58V12H11.5V10.58C10.07 9.75 9.56 7.92 10.4 6.5C11.23 5.08 13.07 4.56 14.5 5.38C15.93 6.2 16.43 8.05 15.6 9.5Z"/></svg></span><h3><small>Crenças</small>O que acreditávamos</h3><p class="mut">Promover o app, corrigir fluxos críticos e valorizar consultas e operações rápidas aumentariam adoção e retenção.</p></li>
+<li><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 2V4.07C7.38 4.53 4.53 7.38 4.07 11H2V13H4.07C4.53 16.62 7.38 19.47 11 19.93V22H13V19.93C16.62 19.47 19.47 16.62 19.93 13H22V11H19.93C19.47 7.38 16.62 4.53 13 4.07V2M11 6.08V8H13V6.09C15.5 6.5 17.5 8.5 17.92 11H16V13H17.91C17.5 15.5 15.5 17.5 13 17.92V16H11V17.91C8.5 17.5 6.5 15.5 6.08 13H8V11H6.09C6.5 8.5 8.5 6.5 11 6.08ZM12 11C11.73 11 11.48 11.10 11.29 11.29C11.10 11.48 11 11.73 11 12C11 12.26 11.10 12.51 11.29 12.70C11.48 12.89 11.73 13 12 13C12.26 13 12.51 12.89 12.70 12.70C12.89 12.51 13 12.26 13 12C13 11.73 12.89 11.48 12.70 11.29C12.51 11.10 12.26 11 12 11Z"/></svg></span><h3><small>Apostas</small>O que propusemos</h3><p class="mut">Reposicionar o app na jornada, redesenhar fluxos essenciais, criar um onboarding e priorizar as melhorias de maior impacto.</p></li>
+</ol>
+</div>
+<div class="rec"><small>Nossa recomendação</small><div class="s">Manter o aplicativo e priorizar as jornadas de consulta e investimento.</div><p>Para quem já voltava ao app para acompanhar o próprio dinheiro, o que importava era abrir a lista e reconhecer a operação que tinha acabado de fazer.</p></div>
+<div class="panel disc"><div class="smap" tabindex="0" aria-label="Mapa de rolagem do site; role para ver a página inteira"><img loading="lazy" decoding="async" src="/assets/img/0ad8363a392f.jpg" alt="Mapa de rolagem do site (Clarity): as cores esfriam do topo para o rodapé, onde ficavam os links das lojas"></div>
+<div style="display:grid;gap:16px"><div class="kick" style="margin:0">A outra frente: descoberta</div><div class="big" style="font-size:clamp(32px,4vw,48px)">Os links das lojas ficavam no rodapé do site</div><p>No mapa de calor do site, os visitantes não chegavam ao fim da página nem clicavam nos botões das lojas.</p><div class="rec mini"><small>Nossa recomendação</small><div class="s">Dar mais destaque ao app no site.</div></div><div class="panel" style="padding:8px;margin-top:24px"><table class="bm"><thead><tr><th>Player</th><th>Chamada para o app na landing page</th><th>QR code para baixar</th><th>App como canal principal ou com recursos exclusivos</th></tr></thead><tbody><tr><td>Nubank</td><td data-l="Chamada para o app na landing page"><span class="yes">Sim</span></td><td data-l="QR code para baixar"><span class="no">Não</span></td><td data-l="App como canal principal ou com recursos exclusivos"><span class="no">Não</span></td></tr><tr><td>Rico</td><td data-l="Chamada para o app na landing page"><span class="yes">Sim</span></td><td data-l="QR code para baixar"><span class="no">Não</span></td><td data-l="App como canal principal ou com recursos exclusivos"><span class="yes">Sim</span></td></tr><tr><td>Íon Itaú</td><td data-l="Chamada para o app na landing page"><span class="yes">Sim</span></td><td data-l="QR code para baixar"><span class="yes">Sim</span></td><td data-l="App como canal principal ou com recursos exclusivos"><span class="no">Não</span></td></tr><tr><td>TradeMap</td><td data-l="Chamada para o app na landing page"><span class="yes">Sim</span></td><td data-l="QR code para baixar"><span class="yes">Sim</span></td><td data-l="App como canal principal ou com recursos exclusivos"><span class="yes">Sim</span></td></tr><tr class="td"><td>Tesouro Direto</td><td data-l="Chamada para o app na landing page"><span class="foot">Só no rodapé</span></td><td data-l="QR code para baixar"><span class="no">Não</span></td><td data-l="App como canal principal ou com recursos exclusivos"><span class="no">Não</span></td></tr></tbody></table><p class="cap" style="padding:12px 20px 8px">Benchmark das landing pages, janeiro de 2024.</p></div><p class="mut">Saber quem desconhecia o aplicativo exigiria outra pesquisa.</p></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="head" style="margin-bottom:32px"><div class="kick">Fechamento</div><h2>O que este case mostra</h2></div>
+<div class="grid2">
+<div class="panel"><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.9 10.9C14.41 8.4 18.45 8.37 21 10.82V5C21 3.9 20.11 3 19 3H14.82C14.4 1.84 13.3 1 12 1C10.7 1 9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.11 3.9 21 5 21H13.06C12.65 20.74 12.26 20.45 11.9 20.1C9.37 17.56 9.37 13.44 11.9 10.9ZM12 3C12.55 3 13 3.45 13 4C13 4.55 12.55 5 12 5C11.45 5 11 4.55 11 4C11 3.45 11.45 3 12 3ZM20.31 17.9C20.75 17.21 21 16.38 21 15.5C21 13 19 11 16.5 11C14 11 12 13 12 15.5C12 18 14 20 16.5 20C17.37 20 18.19 19.75 18.88 19.32L22 22.39L23.39 21L20.31 17.9ZM16.5 18C15.12 18 14 16.88 14 15.5C14 14.12 15.12 13 16.5 13C17.88 13 19 14.12 19 15.5C19 16.88 17.88 18 16.5 18Z"/></svg></span><h3 style="font-size:28px;font-weight:600;margin-bottom:12px">Avaliação de usabilidade</h3><p>Percorri os fluxos do app e registrei cada problema com heurística, gravidade e proposta. No resgate, cada achado levou a uma mudança específica.</p></div>
+<div class="panel"><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C10.73 3 9.59999 3.8 9.17999 5H2.99999V7H4.94999L1.99999 14C1.52999 16 2.99999 17 5.49999 17C7.99999 17 9.55999 16 8.99999 14L6.04999 7H9.16999C9.49999 7.85 10.15 8.5 11 8.83V20H1.99999V22H22V20H13V8.82C13.85 8.5 14.5 7.85 14.82 7H17.95L15 14C14.53 16 16 17 18.5 17C21 17 22.56 16 22 14L19.05 7H21V5H14.83C14.4 3.8 13.27 3 12 3ZM12 5C12.2652 5 12.5196 5.10536 12.7071 5.29289C12.8946 5.48043 13 5.73478 13 6C13 6.26522 12.8946 6.51957 12.7071 6.70711C12.5196 6.89464 12.2652 7 12 7C11.7348 7 11.4804 6.89464 11.2929 6.70711C11.1054 6.51957 11 6.26522 11 6C11 5.73478 11.1054 5.48043 11.2929 5.29289C11.4804 5.10536 11.7348 5 12 5ZM5.49999 10.25L6.99999 14H3.99999L5.49999 10.25ZM18.5 10.25L20 14H17L18.5 10.25Z"/></svg></span><h3 style="font-size:28px;font-weight:600;margin-bottom:12px">Priorização com evidências</h3><p>Ao cruzar o uso registrado com os problemas encontrados, mostramos por que corrigir a consulta importava na decisão sobre o app.</p></div>
+</div>
+<p class="readmore"><a href="https://medium.com/@carlos.menezes/tesouro-direto-investigando-barreiras-de-usabilidade-e-ado%C3%A7%C3%A3o-25617268969b?sharedUserId=carlos.menezes" target="_blank" rel="noopener">Ler o estudo completo no Medium <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></a></p>
+</div></section>
+<section class="case-next" style="--next:var(--blue)" aria-label="Próximo case"><a class="case-next__in" href="/veloe/" data-go="veloe"><span class="case-next__lbl">Próximo case</span><span class="case-next__brand">Veloe</span><span class="case-next__t">Onde estava a ativação do adesivo?</span><span class="btn case-next__btn">Ver case <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></span></a></section>
+
+<footer class="cm-contact" id="contato"><div class="cm-contact__in"><span class="cm-label">Contato</span><h2 class="cm-display">Vamos <span class="cm-mark">conversar?</span></h2><div class="cm-acts"><button class="btn primary" type="button" data-copy="carlosmenezes1991@gmail.com">Copiar e-mail</button><a class="btn" href="https://www.linkedin.com/in/carlosmenezes1991/" target="_blank" rel="noopener">LinkedIn <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></a><a class="btn" href="https://wa.me/carlitosmenezes" target="_blank" rel="noopener">WhatsApp <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></a></div><p class="cm-info">carlosmenezes1991@gmail.com · WhatsApp @carlitosmenezes · São Paulo, Brasil</p><p class="cm-copied" role="status" aria-live="polite"></p><div class="cm-foot"><span>Carlos Menezes · Product Designer</span><a href="#" data-top>Voltar ao início <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 20.00H11V8.00L5.49 13.50L4.07 12.08L12 4.16L19.92 12.08L18.5 13.50L13 8.00V20.00Z"/></svg></a></div></div></footer>
+<dialog class="zoom" id="tdZoom" aria-label="Imagem ampliada"><button class="zoom__x" type="button" aria-label="Fechar">×</button><img loading="lazy" decoding="async" alt=""><p class="zoom__c"></p></dialog></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const chart=(el,rows)=>{const max=Math.max(...rows.map(r=>r[1]));el.innerHTML=rows.map(([l,n,txt,hi,c])=>`<div class="bar${hi||c?'':' na'}"${c?` style="--bc:${c}"`:''}><span>${l}</span><i data-w="${n/max*100}"></i><b>${txt}</b></div>`).join('');};
+const A=$('#barsA'),B=$('#barsB');
+chart(A,[['Consultas',81.6,'81,6%',0,'var(--case)'],['Investimentos e agendamentos',14,'14%'],['Resgates e agendamentos',4.4,'4,4%']]);
+chart(B,[['Acessar',9,'9'],['Investir',9,'9'],['Consultar',11,'11',0,'var(--case)'],['Resgatar',3,'3']]);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(x.target);}}),{threshold:.3});
+io.observe(A);io.observe(B);
+
+const path=$('#tdPath'),bE=$('#tdE'),bN=$('#tdN'),route=$('#tdRoute');
+const setMode=m=>{path.dataset.mode=m==='prev'?'exp':'obs';bE.setAttribute('aria-pressed',m==='prev');bN.setAttribute('aria-pressed',m==='obs');
+route.textContent=m==='prev'?'Confirmação → Consulta → resgate na lista':'Fechar → menu → Consulta → filtro → “Resgate” → resgate na lista';
+const bs=path.querySelectorAll('.badge');bs[1].textContent=m==='prev'?'':'2';bs[2].textContent=m==='prev'?'2':'3';};
+bE.addEventListener('click',()=>setMode('prev'));bN.addEventListener('click',()=>setMode('obs'));
+
+const chg=$('#tdChg'),bF=$('#tdF');
+bF.addEventListener('click',()=>{const on=chg.classList.toggle('on');bF.setAttribute('aria-pressed',on);bF.textContent=on?'Esconder os pontos de atrito':'Mostrar os pontos de atrito';});
+}
+{const dz=document.getElementById('tdZoom');if(dz){const zi=dz.querySelector('img'),zc=dz.querySelector('.zoom__c');document.querySelectorAll('#app [data-zoom]').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');zi.src=i.src;zi.alt=i.alt;zc.textContent=i.alt;dz.showModal();}));dz.querySelector('.zoom__x').addEventListener('click',()=>dz.close());dz.addEventListener('click',e=>{if(e.target===dz)dz.close();});}}
+{const ad=document.getElementById('adopt');if(ad){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){ad.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%');io.disconnect();}},{threshold:.4});io.observe(ad);}}
+
+</script>
+<script>
+{
+const cur = 'tesouro';
+const CASES = ['veloe', 'tesouro', 'digioone'];
+const PAGES = {"home": {"title": "Carlos Menezes — Product Designer", "label": "Home"}, "curriculo": {"title": "Currículo · Carlos Menezes", "label": "Currículo"}, "veloe": {"title": "Case Veloe · Carlos Menezes", "label": "Case Veloe"}, "tesouro": {"title": "Case Tesouro Direto · Carlos Menezes", "label": "Case Tesouro Direto"}, "digio": {"title": "Case Digio One · Carlos Menezes", "label": "Case Digio One"}};
+
+
+const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7C13.32 7 14.59 7.52 15.53 8.46C16.47 9.40 17 10.67 17 12C17 13.32 16.47 14.59 15.53 15.53C14.59 16.47 13.32 17 12 17C10.67 17 9.40 16.47 8.46 15.53C7.52 14.59 7 13.32 7 12C7 10.67 7.52 9.40 8.46 8.46C9.40 7.52 10.67 7 12 7ZM12 9C11.20 9 10.44 9.31 9.87 9.87C9.31 10.44 9 11.20 9 12C9 12.79 9.31 13.55 9.87 14.12C10.44 14.68 11.20 15 12 15C12.79 15 13.55 14.68 14.12 14.12C14.68 13.55 15 12.79 15 12C15 11.20 14.68 10.44 14.12 9.87C13.55 9.31 12.79 9 12 9ZM12 2L14.39 5.42C13.65 5.15 12.84 5 12 5C11.16 5 10.35 5.15 9.61 5.42L12 2ZM3.34 7L7.5 6.65C6.9 7.16 6.36 7.78 5.94 8.5C5.5 9.24 5.25 10 5.11 10.79L3.34 7ZM3.36 17L5.12 13.23C5.26 14 5.53 14.78 5.95 15.5C6.37 16.24 6.91 16.86 7.5 17.37L3.36 17ZM20.65 7L18.88 10.79C18.74 10 18.47 9.23 18.05 8.5C17.63 7.78 17.1 7.15 16.5 6.64L20.65 7ZM20.64 17L16.5 17.36C17.09 16.85 17.62 16.22 18.04 15.5C18.46 14.77 18.73 14 18.87 13.21L20.64 17ZM12 22L9.59 18.56C10.33 18.83 11.14 19 12 19C12.82 19 13.63 18.83 14.37 18.56L12 22Z"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09L15.22 6.03L16.13 9.09L13.5 7.28L10.87 9.09L11.78 6.03L9.25 4.09L12.44 4L13.5 1L14.56 4L17.75 4.09ZM21.25 11L19.61 12.25L20.2 14.23L18.5 13.06L16.8 14.23L17.39 12.25L15.75 11L17.81 10.95L18.5 9L19.19 10.95L21.25 11ZM18.97 15.95C19.8 15.87 20.69 17.05 20.16 17.8C19.84 18.25 19.5 18.67 19.08 19.07C15.17 23 8.84 23 4.94 19.07C1.03 15.17 1.03 8.83 4.94 4.93C5.34 4.53 5.76 4.17 6.21 3.85C6.96 3.32 8.14 4.21 8.06 5.04C7.79 7.9 8.75 10.87 10.95 13.06C13.14 15.26 16.1 16.22 18.97 15.95ZM17.33 17.97C14.5 17.81 11.7 16.64 9.53 14.5C7.36 12.31 6.20 9.5 6.04 6.68C3.23 9.82 3.34 14.64 6.35 17.66C9.37 20.67 14.19 20.78 17.33 17.97Z"/></svg>';
+function paintToggles() {
+  const light = document.documentElement.dataset.theme === 'light';
+  document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.innerHTML = light ? MOON : SUN; b.setAttribute('aria-label', light ? 'Mudar para o tema escuro' : 'Mudar para o tema claro'); });
+}
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('cm-theme', t); } catch (e) {}
+  paintToggles();
+}
+function savedTheme() { try { return localStorage.getItem('cm-theme'); } catch (e) { return null; } }
+
+
+function afterMount() {
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    const on = (a.dataset.nav === 'curriculo' && cur === 'curriculo') || (a.dataset.nav === 'cases' && CASES.includes(cur));
+    on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  });
+  const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('is-in')), {rootMargin: '0px 0px -20% 0px'});
+  document.querySelectorAll('.cm-contact').forEach(c => io.observe(c));
+}
+
+document.addEventListener('click', e => {
+  const top = e.target.closest('[data-top]');
+  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp && cp.closest('.cm-contact')) {
+    const out = cp.closest('.cm-contact').querySelector('.cm-copied');
+    const ok = () => out.textContent = 'E-mail copiado.', fail = () => out.textContent = 'Não deu para copiar. O e-mail está logo abaixo.';
+    try { navigator.clipboard.writeText(cp.dataset.copy).then(ok, fail); } catch (err) { fail(); }
+    clearTimeout(window.__cmT); window.__cmT = setTimeout(() => out.textContent = '', 2600);
+    return;
+  }
+  const t = e.target.closest('[data-theme-toggle]');
+  if (t) { applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); return; }
+  const a = e.target.closest('[data-go]');
+  if (!a) return;
+  const [name, anchor] = a.dataset.go.split('#');
+  if ((name || 'home') !== cur) return; // outra página: o link segue o endereço real
+  e.preventDefault();
+  const el = anchor && document.getElementById(anchor);
+  if (el) { el.scrollIntoView({behavior: 'smooth', block: 'start'}); history.replaceState(null, '', '#' + anchor); }
+  else window.scrollTo({top: 0, behavior: 'smooth'});
+}, true);
+
+applyTheme(savedTheme() || 'dark');
+afterMount();
+if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView({block: 'start'})); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<script>
+try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Digio One · Carlos Menezes</title>
+<meta name="description" content="Case Digio One: testei a oferta do cartão Visa Signature e o portal de benefícios para entender se as pessoas percebiam o valor do novo cartão.">
+<meta name="author" content="Carlos Menezes">
+<meta name="theme-color" content="#101216">
+<link rel="canonical" href="https://carlosmenezes.des.br/digioone/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Carlos Menezes">
+<meta property="og:title" content="Case Digio One · Carlos Menezes">
+<meta property="og:description" content="Case Digio One: testei a oferta do cartão Visa Signature e o portal de benefícios para entender se as pessoas percebiam o valor do novo cartão.">
+<meta property="og:url" content="https://carlosmenezes.des.br/digioone/">
+<meta property="og:image" content="https://carlosmenezes.des.br/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/Anton-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/Archivo-Regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Medium.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-SemiBold.woff) format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Bold.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Italic.woff) format('woff');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Anton';src:url(/assets/fonts/Anton-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+</style>
+<style id="ds">
+/* CM Design System · base comum (fonte: Figma, coleções CM / Primitives e CM / Portfolio) */
+:root{color-scheme:dark;
+--night:#101216;--paper:#f4f1db;--ink:#090909;--white:#faf9f4;--pink:#ff4eae;--lime:#dcff00;--blue:#8ca6ff;
+--bg:var(--night);--fg:var(--paper);--raised:#1c2027;--muted:#b9bdc6;--line:#8c8c8c;--btn-edge:#858585;
+--focus:#a9bcff;--accent-text:#ff7bc2;--hl:var(--lime);--ms:160ms;
+--max:1136px;--gutter:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light;
+--bg:var(--paper);--fg:var(--night);--raised:var(--white);--muted:#494e59;--line:#666b74;--btn-edge:var(--ink);
+--focus:#284bc2;--accent-text:#990a52;--hl:var(--pink)}
+/* Botão: cápsula com volume; foco indicado pelo volume na cor de foco */
+.btn{--v:6px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:3px solid var(--btn-edge);background:var(--raised);color:var(--fg);font:600 16px/1.4 Archivo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 var(--v) 0 var(--btn-edge);transform:translateY(calc(6px - var(--v)));transition:box-shadow var(--ms),transform var(--ms)}
+.btn.primary{background:var(--lime);color:var(--ink)}
+.btn:hover{--v:4px}.btn:active{--v:0px}
+.btn:focus-visible{outline:none;box-shadow:0 var(--v) 0 var(--focus);border-color:var(--focus)}
+.btn svg{width:18px;height:18px}
+/* Troca de tema: presente no topo de todas as páginas */
+.theme{width:44px;height:44px;flex:none;padding:0;border-radius:999px;border:3px solid var(--btn-edge);background:var(--raised);color:var(--fg);cursor:pointer;display:inline-grid;place-items:center}
+.theme svg{width:20px;height:20px}
+.theme:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Topo padrão: assinatura leva à home; menu do site; troca de tema */
+.cm-top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+.cm-top__in{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);box-sizing:content-box;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cm-sig{font:700 20px/1 Archivo,sans-serif;color:var(--fg);text-decoration:none;flex:none}
+.cm-sig b{color:var(--pink)}
+.cm-menu{display:flex;align-items:center;gap:clamp(12px,2.4vw,24px);font:600 16px/1 Archivo,sans-serif}
+.cm-menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:none}
+.cm-menu a:hover,.cm-menu a[aria-current=page]{color:var(--accent-text)}
+@media(max-width:600px){.cm-sig{font-size:17px}.cm-menu{gap:14px;font-size:15px}.cm-top__in{min-height:64px}}
+@media(max-width:360px){.cm-menu{gap:10px;font-size:14px}}
+/* Índice de capítulos dos cases */
+.cm-index{max-width:var(--max);margin:0 auto clamp(56px,7vw,96px);padding:0 var(--gutter);box-sizing:content-box}
+.cm-index ol{list-style:none;margin:0;padding:24px 32px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 24px;background:var(--raised);border-radius:8px}
+.cm-index a{display:grid;gap:4px;color:var(--fg);text-decoration:none;font:700 14px/1.4 Archivo,sans-serif}
+.cm-index a span{color:var(--accent-text)}
+.cm-index a:hover{color:var(--accent-text)}
+@media(max-width:860px){.cm-index ol{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px}}
+/* Contato padrão: sempre escuro */
+.cm-contact{--bg:#101216;--fg:#f4f1db;--raised:#1c2027;--muted:#b9bdc6;--line:#8c8c8c;--btn-edge:#858585;--focus:#a9bcff;--hl:#dcff00;--accent-text:#ff7bc2;color-scheme:dark;background:var(--bg);color:var(--fg);padding-top:clamp(64px,8vw,112px)}
+.cm-contact__in{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);box-sizing:content-box}
+.cm-label{display:block;font:700 14px/1.4 Archivo,sans-serif;color:var(--accent-text)}
+.cm-display{font:400 clamp(52px,8vw,88px)/1.05 Anton,Impact,sans-serif;margin:12px 0 0;max-width:none;text-wrap:balance;color:var(--fg)}
+.cm-mark{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0}
+.cm-mark::before{content:"";position:absolute;inset:.08em 0 .02em;background:var(--hl);z-index:-1;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .2s}
+.is-in .cm-mark::before{transform:scaleX(1)}
+.cm-acts{display:flex;flex-wrap:wrap;gap:16px;margin:32px 0 24px}
+.cm-info{margin:0;max-width:none;color:var(--muted);font:400 16px/1.6 Archivo,sans-serif}
+.cm-copied{margin:8px 0 0;min-height:1.6em;max-width:none;color:var(--hl);font:600 14px/1.6 Archivo,sans-serif}
+.cm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:32px;padding:8px 0 16px;border-top:1px solid var(--line);color:var(--muted);font:400 13px/1.4 Archivo,sans-serif}
+.cm-foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.cm-mark::before{transform:scaleX(1);transition:none}}
+
+.ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em}
+.btn .ic{width:20px;height:20px}
+</style>
+<style data-page="digio">
+/* VOICE: portfólio de Carlos, editorial e direto, primeira pessoa
+   IDEA: duas tarefas de um mesmo teste, contadas pelas perguntas dos clientes
+   PICTURE: recortes reais do protótipo de 2022, com alternância testada/pós-teste
+   COLOUR and TYPE: DS CM (night, paper, lime, pink, blue) · Anton + Archivo
+   LAYOUT: bandas largas, conteúdo até var(--max), capítulos com divisória */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) var(--gutter);border-top:1px solid var(--line)}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,7vw,88px);max-width:18ch}
+h2{font-size:clamp(32px,4.2vw,48px);max-width:22ch}
+h3{font:700 22px/1.3 Archivo,sans-serif;margin:0}
+p{margin:0;max-width:68ch}
+.kick{font:600 14px/1.3 Archivo,sans-serif;color:var(--accent-text);margin-bottom:16px}
+.lead{font-size:clamp(19px,1.6vw,22px);max-width:40em}
+.cap{font-size:13px;color:var(--muted)}
+.mut{color:var(--muted)}
+.head{display:grid;gap:16px;margin-bottom:48px}
+.panel{background:var(--raised);border-radius:8px;padding:clamp(20px,2.5vw,32px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:6px 14px;font:700 14px/1.2 Archivo,sans-serif;color:var(--ink);white-space:nowrap}
+.seg button:focus-visible{outline:none;box-shadow:0 4px 0 var(--blue),0 0 0 2px var(--blue)}
+/* hero */
+.hero{padding:clamp(40px,6vw,72px) var(--gutter) clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;gap:32px}
+.ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:20px}
+.ficha dt{font-size:13px;color:var(--muted);margin-bottom:6px}.ficha dd{margin:0;font:700 15px/1.4 Archivo,sans-serif}
+.stagebox{background:var(--pink);border-radius:8px;height:clamp(340px,42vw,560px);overflow:hidden;display:flex;justify-content:center;gap:clamp(16px,4vw,48px);padding-top:clamp(32px,5vw,64px)}
+.stagebox img{width:clamp(130px,22vw,300px);height:auto;border-radius:16px;box-shadow:0 24px 48px rgba(9,9,9,.35);align-self:flex-start}
+/* segmented */
+.seg{display:inline-flex;background:var(--raised);border-radius:999px;padding:4px;gap:4px}
+.seg button{min-height:44px;border:0;border-radius:999px;padding:8px 20px;font:700 15px Archivo,sans-serif;background:transparent;color:var(--fg);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.seg button.o[aria-pressed=true]{background:var(--pink)}
+/* 01 */
+.task{display:grid;gap:16px;align-content:start}
+.task .n{font-family:Anton,sans-serif;font-size:48px;line-height:1}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.flow span{background:var(--bg);border-radius:999px;padding:6px 12px;font:600 13px/1.3 Archivo,sans-serif}
+.flow i{font-style:normal;color:var(--muted);font-size:13px}
+.aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start;margin-top:24px;border-left:3px solid var(--lime);padding:4px 0 4px 24px}
+/* 02 */
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:24px}
+.crop{display:grid;gap:12px;margin:0;align-content:start}
+.crop .frame{border-radius:12px;overflow:hidden;background:#0b0d22;max-width:400px}
+.crop img{width:100%;transition:opacity .25s}
+.swap{position:relative}.swap img+img{position:absolute;inset:0;opacity:0}
+[data-v=p] .swap img{opacity:0}[data-v=p] .swap img+img{opacity:1}
+.ver{font:700 13px Archivo,sans-serif}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.two .panel{display:grid;gap:8px}
+/* 03 */
+.arr{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.phone{position:relative;border-radius:16px;overflow:hidden;background:#0b0d22}
+.phone img{width:100%}
+.hl{position:absolute;border:3px solid var(--c);border-radius:10px;opacity:0;transform:scale(1.08);transition:opacity .3s,transform .3s;pointer-events:none;box-shadow:0 0 0 999px rgba(9,9,9,0)}
+.hl em{position:absolute;left:0;bottom:calc(100% + 6px);white-space:nowrap;background:var(--c);color:var(--ink);font:700 12px/1 Archivo,sans-serif;font-style:normal;padding:6px 8px;border-radius:999px}
+.hl.down em{bottom:auto;top:calc(100% + 6px)}
+.hl.on{opacity:1;transform:none}
+#hlA{--c:var(--pink);left:3.6%;top:26.2%;width:26%;height:8.8%}
+#hlB{--c:var(--lime);left:3.6%;top:78.6%;width:30%;height:13%}
+.notes ul{margin:0;padding:0;display:grid;gap:20px}
+.notes li{list-style:none;padding-left:20px;border-left:3px solid var(--c);display:grid;gap:4px;transition:opacity .3s}
+.atom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px}
+.atom .panel{border-radius:0;display:grid;gap:10px;align-content:start;position:relative}
+.atom .panel:first-child{border-radius:8px 0 0 8px}.atom .panel:last-child{border-radius:0 8px 8px 0;background:var(--lime);color:var(--ink)}
+.atom .panel+.panel{border-left:1px solid var(--line)}
+.atom .t{font:600 13px Archivo,sans-serif;color:var(--accent-text)}.atom .panel:last-child .t{color:var(--ink)}
+/* 04 */
+.order{counter-reset:o;margin:0;padding:0;display:grid;gap:0}
+.order li{list-style:none;display:grid;grid-template-columns:3ch minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.order li::before{counter-increment:o;content:counter(o,decimal-leading-zero);font:700 13px Archivo,sans-serif;color:var(--muted)}
+.order li:first-child{border-top:0}
+.air{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px;align-items:stretch}
+.air figure{margin:0;display:grid;gap:12px;align-content:start}
+.air .frame{border-radius:12px;overflow:hidden;background:#fff}
+.card{background:#fff;color:#1f2153;border:1px solid #dcdde6;border-radius:12px;padding:20px 18px;display:grid;gap:10px;font-family:system-ui,sans-serif}
+.card b{font-size:17px}.card span{font-size:14px;color:#5b5e7a;line-height:1.5}
+.card mark{background:color-mix(in srgb,var(--lime) 70%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.pcmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start;margin-top:24px}
+.pcmp figure{margin:0;display:grid;gap:12px}
+.pcmp .frame{border-radius:12px;overflow:hidden;height:clamp(420px,46vw,620px);background:#fff}
+.pcmp .frame img{width:100%}
+.pseg{display:none;margin-top:24px}
+/* 05 */
+.rec{background:var(--lime);color:var(--ink);border-radius:8px;padding:clamp(24px,3.5vw,40px);margin-top:24px;display:grid;gap:16px}
+.rec .s{font-size:clamp(24px,3vw,36px);line-height:1.2}
+.rec small{font:600 14px Archivo,system-ui,sans-serif}
+.rec ol{margin:0;padding:0;display:grid;gap:12px;counter-reset:r}
+.rec li{list-style:none;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;font-size:clamp(17px,1.6vw,20px)}
+.rec li::before{counter-increment:r;content:counter(r);width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font:700 14px Archivo,sans-serif}
+.states{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* fechamento */
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:32px;margin-top:48px}
+@media(max-width:860px){.ficha{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.grid2,.two,.arr,.air,.aside,.atom{grid-template-columns:minmax(0,1fr)}
+.atom .panel,.atom .panel:first-child,.atom .panel:last-child{border-radius:8px}.atom{gap:8px}.atom .panel+.panel{border-left:0}
+.phone{max-width:340px}
+.pcmp{grid-template-columns:minmax(0,1fr)}.pseg{display:inline-flex}
+.order li{grid-template-columns:3ch minmax(0,1fr);row-gap:8px}.order li>span:last-child{grid-column:2;justify-self:start}.order li>span:last-child:empty{display:none}
+.pcmp[data-show=t] .fp,.pcmp[data-show=p] .ft{display:none}.pcmp .frame{max-width:340px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+:root{--case:var(--pink);--rec-ast:var(--ink)}
+
+/* Padrões de case: cor principal, título, recomendação em placa, placas com pictograma, próximo case */
+h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
+.band{padding-block:clamp(56px,6vw,88px)}
+.stagebox{background:var(--case)}
+.rec{position:relative;overflow:hidden;background:var(--case);color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);border-radius:8px;padding-right:clamp(24px,22%,260px)!important}
+.rec::after{content:"*";position:absolute;right:clamp(8px,3%,40px);top:50%;transform:translateY(-38%);font:400 clamp(180px,22vw,320px)/1 Anton,Impact,sans-serif;color:var(--rec-ast,var(--pink));pointer-events:none}
+.rec>*{position:relative;z-index:1}
+.rec .s{font:400 clamp(28px,3.4vw,44px)/1.1 Anton,Impact,sans-serif;text-wrap:balance}
+@media(max-width:600px){.rec{padding-right:24px!important;padding-top:120px!important}.rec::after{top:-10px;right:16px;transform:none;font-size:180px}}
+.rec p{color:var(--ink)}
+.plate{display:grid;place-items:center;width:64px;height:64px;margin-bottom:20px;border-radius:8px;background:var(--case);color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.plate svg{width:34px;height:34px}
+.stack{display:grid;gap:24px}
+.case-next{background:var(--next);color:var(--ink);border-top:3px solid var(--ink);padding:clamp(48px,7vw,96px) var(--gutter)}
+.case-next__in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 32px;color:inherit;text-decoration:none}
+.case-next__lbl{grid-column:1/-1;font:700 14px/1.4 Archivo,sans-serif}
+.case-next__brand{grid-column:1;font:700 18px/1.3 Archivo,sans-serif}
+.case-next__t{grid-column:1;font:400 clamp(36px,5vw,64px)/1.05 Anton,Impact,sans-serif;text-wrap:balance}
+.case-next__btn{grid-column:2;grid-row:2/span 2;align-self:end;--btn-edge:#090909;background:#090909;color:#f4f1db;border-color:#090909;box-shadow:0 var(--v) 0 rgba(9,9,9,.4)}
+.case-next__in:hover .case-next__btn{--v:4px}
+.case-next__in:focus-visible{outline:3px solid #090909;outline-offset:8px;border-radius:8px}
+@media(max-width:700px){.case-next__in{grid-template-columns:minmax(0,1fr)}.case-next__btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}}
+
+/* placas pequenas: vocabulário de métodos */
+.plate.sm{width:32px;height:32px;margin:0;flex:none;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+.plate.sm svg{width:18px;height:18px}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mlist li{display:flex;align-items:center;gap:10px;font:700 15px/1.3 Archivo,sans-serif}
+
+/* volume: mesmo tratamento das placas e botões */
+.vol{background:var(--raised);border:3px solid var(--btn-edge);box-shadow:0 6px 0 var(--btn-edge);border-radius:8px}
+.chip{display:inline-block;justify-self:start;background:var(--case);color:var(--ink);font:700 12px/1 Archivo,sans-serif;padding:6px 10px;border-radius:999px}
+.chip.g{background:color-mix(in srgb,var(--fg) 14%,transparent);color:var(--fg)}
+.disp3{font:400 clamp(24px,2.4vw,30px)/1.1 Anton,Impact,sans-serif;text-wrap:balance;margin:0}
+/* 01 */
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 48px}
+.q{padding:24px;display:grid;gap:14px;align-content:start}
+.q .n{font:400 56px/1 Anton,Impact,sans-serif;color:var(--case)}
+.why2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.why{background:var(--fg);color:var(--bg);border-radius:8px;padding:28px;display:grid;gap:12px;align-content:start}
+.why .k{font:700 12px/1 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.7}
+.why p{margin:0;color:inherit}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-top:48px}
+.prof .num{font:400 clamp(72px,9vw,112px)/.9 Anton,Impact,sans-serif;color:var(--case)}
+.prof p{margin:0}
+.bk{font-weight:700;color:var(--fg);background:linear-gradient(transparent 58%,color-mix(in srgb,var(--case) 45%,transparent) 58%);padding:0 2px}
+/* 02 */
+.moms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mom{margin:0;padding:24px;display:grid;gap:16px;align-content:start}
+.mom .hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.mom .n{font:400 48px/1 Anton,Impact,sans-serif;color:var(--case)}
+.mom .kick{margin:0 0 4px}
+.mom h3{margin:0}
+.mom .frame{position:relative;height:260px;border-radius:8px;overflow:hidden;background:#fff}
+.mom .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.mom .frame img+img{opacity:0}
+[data-v=p] .mom .frame img{opacity:0}[data-v=p] .mom .frame img+img{opacity:1}
+.mom figcaption{min-height:3em}
+/* 03 */
+.row2{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.row2+.row2{margin-top:96px}
+.cmp{--p:50%;position:relative;border-radius:16px;overflow:hidden;background:#0b0d22;user-select:none;touch-action:pan-y}
+.cmp img{display:block;width:100%;pointer-events:none}
+.cmp .a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--case)}
+.cmp .kn{position:absolute;top:50%;left:var(--p);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--case);color:var(--ink);border:3px solid var(--ink);display:grid;grid-auto-flow:column;place-content:center;gap:0}
+.cmp .kn svg{width:18px;height:18px}.cmp .kn svg:first-child{transform:rotate(90deg)}.cmp .kn svg:last-child{transform:rotate(-90deg)}
+.cmp .tg{position:absolute;top:12px;font:700 12px/1 Archivo,sans-serif;background:var(--ink);color:var(--paper);padding:6px 10px;border-radius:999px}
+.cmp .tg.l{left:12px}.cmp .tg.r{right:12px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:4px}
+.txt{display:grid;gap:16px;justify-items:start;align-content:center}
+.txt h3,.txt p{margin:0}
+.phone.sc{height:min(600px,72vh);overflow-y:auto;scroll-behavior:smooth;overscroll-behavior:contain}
+.phone .in{position:relative}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1.25fr);align-items:stretch;margin-top:32px}
+.chain .c{padding:24px;display:grid;gap:10px;align-content:start}
+.chain .c .t{font:600 13px Archivo,sans-serif;color:var(--accent-text)}
+.chain .to{display:grid;place-items:center}
+.chain .to svg{width:28px;height:28px;transform:rotate(-90deg);color:var(--case)}
+.chain .rec{margin:0;display:grid;gap:10px;align-content:start;padding:24px}
+.chain .rec .t{font:600 13px Archivo,sans-serif}
+.chain .rec .s{font-size:clamp(26px,2.6vw,34px)}
+.chain .rec{padding-right:120px!important}.chain .rec::after{font-size:170px;right:14px}
+/* 04 */
+.ordw{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ord{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.ord li{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:center}
+.ord .b{display:flex;align-items:center;gap:10px;padding:0 14px;margin:0 3px;border-left:3px solid var(--btn-edge);border-right:3px solid var(--btn-edge);background:var(--raised);font:600 14px/1.25 Archivo,sans-serif;position:relative}
+.ord .b span{display:block;padding:10px 12px;border-radius:6px;width:100%;background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.ord .b i{font:700 12px Archivo,sans-serif;font-style:normal;color:var(--muted);min-width:2ch}
+.ord li.on .b span{background:var(--case);color:var(--ink)}
+.ord li.on.p .b span{background:var(--lime)}
+.ord li:first-child .b{border-top:3px solid var(--btn-edge);border-radius:24px 24px 0 0;padding-top:28px}
+.ord li:last-child .b{border-bottom:3px solid var(--btn-edge);border-radius:0 0 24px 24px;padding-bottom:28px;box-shadow:0 6px 0 var(--btn-edge)}
+.ord .b{padding-top:6px;padding-bottom:6px}
+.ord .tag{display:flex;align-items:center;gap:0;padding-left:0}
+.ord .tag::before{content:"";width:28px;border-top:2px dashed var(--line)}
+.ord .tag .chip{white-space:nowrap}
+.ord .tag.p .chip{background:var(--lime)}
+.ord .h1{height:76px}.ord .h1 span{height:100%;display:flex;align-items:center}
+.carw{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:96px}
+.app{background:#fff;color:#1f2153;border-radius:16px;padding:24px 0 24px 24px;overflow:hidden;font-family:system-ui,sans-serif;border:3px solid var(--btn-edge);box-shadow:0 6px 0 var(--btn-edge)}
+.app .ttl{font-size:17px;margin:0 0 14px}
+.app .rw{display:flex;gap:12px;width:max-content;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+.app .cd{width:200px;border:1px solid #dcdde6;border-radius:12px;padding:16px 14px;display:grid;gap:8px;align-content:start;font-size:13px;line-height:1.45;color:#5b5e7a}
+.app .cd b{font-size:15px;color:#1f2153}
+.app .cd.on{border:2px solid var(--case);box-shadow:0 0 0 3px color-mix(in srgb,var(--case) 30%,transparent)}
+.app mark{background:color-mix(in srgb,var(--lime) 75%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.app .v2{display:none}[data-v=p] .app .v1{display:none}[data-v=p] .app .v2{display:inline}
+.pw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start;margin-top:96px}
+.pw figure{margin:0;display:grid;gap:12px}
+.pw .frame{border-radius:12px;overflow:hidden;height:min(560px,70vh);overflow-y:auto;background:#fff;overscroll-behavior:contain}
+.pw .frame img{width:100%;display:block}
+.pw .txt{align-content:start}
+.pw .notes ul{gap:16px}
+/* 05 */
+.subs{margin-top:4px;border-radius:8px;background:#fff;padding:10px;font-family:system-ui,sans-serif}
+.subs span{display:grid;gap:2px;border:1px solid #dcdde6;border-radius:8px;padding:8px;color:#1f2153;font-size:12px;font-weight:700;line-height:1.2}
+.subs small{font-weight:400;color:#5b5e7a;font-size:11px}
+.subs.g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.subs.c{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
+.subs.c>div{display:flex;gap:6px;width:max-content}.subs.c span{width:96px}
+.ship{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+.sh{padding:24px;display:grid;gap:16px;align-content:start}
+.sh h3{margin:0}
+.sh .v{display:grid;gap:8px;padding:14px;border-radius:8px;background:color-mix(in srgb,var(--fg) 7%,transparent);font-size:15px;line-height:1.45}
+.sh .v.t{color:var(--muted)}
+.sh .v.t s{text-decoration-color:var(--case);text-decoration-thickness:2px}
+.sh .v.d{background:color-mix(in srgb,var(--case) 16%,transparent)}
+.sh mark{background:var(--case);color:var(--ink);border-radius:3px;padding:0 3px}
+@media(max-width:860px){
+.qs,.why2,.moms,.row2,.ordw,.carw,.ship,.prof{grid-template-columns:minmax(0,1fr)}
+.chain{grid-template-columns:minmax(0,1fr)}.chain .to{height:44px}.chain .to svg{transform:none}
+.cmp,.phone.sc{max-width:340px}
+.pw{grid-template-columns:minmax(0,1fr)}.pw .notes{order:-1}.pw[data-show=t] .fp,.pw[data-show=p] .ft{display:none}
+.ord li{grid-template-columns:160px minmax(0,1fr)}.ord .tag .chip{white-space:normal;line-height:1.2}.ord .tag::before{width:12px}.ord .b{font-size:13px;padding-left:8px;padding-right:8px}
+.app .cd{width:170px}}
+
+/* alvos de toque no topo */
+.cm-sig{min-height:44px;display:inline-flex;align-items:center}
+.cm-menu a{min-height:44px;display:inline-flex;align-items:center;padding-inline:4px}
+
+.subs small{font-size:12px}</style>
+</head>
+<body>
+<div id="app">
+<header class="cm-top"><div class="cm-top__in"><a class="cm-sig" href="/" data-go="home" aria-label="Carlos Menezes, início">carlos<br>menezes<b>*</b></a><nav class="cm-menu" aria-label="Site"><a href="/#cases" data-go="home#cases" data-nav="cases">Cases</a><a href="/curriculo/" data-go="curriculo" data-nav="curriculo">Currículo</a><a href="#contato">Contato</a><button class="theme" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro"></button></nav></div></header>
+
+<header class="hero" id="topo"><div class="wrap">
+<div class="kick" style="margin:0">Digio · ago/2022</div>
+<h1>O valor precisa ser compreendido.</h1>
+<p class="lead">O Digio lançaria o Digio One, um cartão Visa Signature oferecido a quem já era cliente. Testei a oferta e o portal de benefícios para entender se as pessoas percebiam o valor do novo cartão e onde consultariam as vantagens depois da troca.</p>
+<dl class="ficha">
+<div><dt>Papel</dt><dd>Product Designer na pesquisa do Digio One</dd></div>
+<div><dt>Escopo</dt><dd>Oferta do cartão, tela inicial e portal de benefícios</dd></div>
+<div><dt>Métodos</dt><dd><ul class="mlist"><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.54 23H7C5.9 23 5 22.11 5 21V3C5 1.89 5.89 1 7 1H17C18.1 1 19 1.89 19 3V13C18.3 13 17.63 13.13 17 13.35V5H7V19H13C13 20.54 13.58 21.94 14.54 23ZM17.75 22.16L15 19.16L16.16 18L17.75 19.59L21.34 16L22.5 17.410L17.75 22.16Z"/></svg></span>Teste de usabilidade moderado</li><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7.58 3 4 4.79 4 7C4 9.21 7.58 11 12 11C16.42 11 20 9.21 20 7C20 4.79 16.42 3 12 3ZM4 9V12C4 14.21 7.58 16 12 16C16.42 16 20 14.21 20 12V9C20 11.21 16.42 13 12 13C7.58 13 4 11.21 4 9ZM4 14V17C4 19.21 7.58 21 12 21C16.42 21 20 19.21 20 17V14C20 16.21 16.42 18 12 18C7.58 18 4 16.21 4 14Z"/></svg></span>Atomic Research</li></ul></dd></div>
+<div><dt>Habilidades</dt><dd>Pesquisa com usuários e arquitetura da informação</dd></div>
+</dl>
+<figure style="margin:0;display:grid;gap:12px">
+<div class="stagebox"><img loading="lazy" decoding="async" src="/assets/img/a7af6085ba02.webp" alt="Oferta do Cartão Digio One na proposta pós-teste"><img loading="lazy" decoding="async" src="/assets/img/5011aaad031b.webp" alt="Portal de benefícios na proposta pós-teste, com os benefícios em lista"></div>
+<figcaption class="cap">Oferta e portal de benefícios depois dos ajustes do teste. Valores e benefícios são do protótipo de 2022.</figcaption>
+</figure>
+</div></header>
+
+<section class="band" id="teste"><div class="wrap">
+<div class="head"><div class="kick">01 · Teste moderado</div><h2>Duas tarefas na mesma sessão</h2>
+<p>Planejei a pesquisa, escrevi o roteiro e montei o protótipo. Conduzi as sessões com clientes do Digio entre julho e agosto de 2022. O time precisava responder três perguntas.</p></div>
+<div class="qs">
+<div class="q vol"><span class="n">1</span><span class="chip">Oferta</span><h3 class="disp3">Que dúvidas a oferta gerava?</h3><p class="mut" style="margin:0">E quais palavras deixavam o cartão e a cobrança claros.</p></div>
+<div class="q vol"><span class="n">2</span><span class="chip">Portal de benefícios</span><h3 class="disp3">Por onde a pessoa chegava às vantagens?</h3><p class="mut" style="margin:0">E se entendia a organização da tela.</p></div>
+<div class="q vol"><span class="n">3</span><span class="chip">Tela inicial</span><h3 class="disp3">A nova tela inicial era percebida?</h3><p class="mut" style="margin:0">Sem que ninguém apontasse para ela.</p></div>
+</div>
+<p style="margin-bottom:32px">Dividi a sessão em duas tarefas. Primeiro, pedi que explorassem a oferta e solicitassem o cartão, pensando em voz alta. Depois da troca simulada, pedi que procurassem onde consultar as novas vantagens.</p>
+<div class="grid2">
+<div class="panel task"><div class="n" style="color:var(--case)">1</div><h3>Explorar a oferta e pedir o cartão</h3><p class="mut">Pensando em voz alta, do convite até a confirmação do pedido.</p>
+<div class="flow"><span>Convite</span><i>→</i><span>Oferta</span><i>→</i><span>Endereço</span><i>→</i><span>Termos</span><i>→</i><span>Confirmação</span></div></div>
+<div class="panel task"><div class="n" style="color:var(--case)">2</div><h3>Encontrar onde consultar as vantagens</h3><p class="mut">Já com o novo cartão, a partir da tela inicial.</p>
+<div class="flow"><span>Tela inicial</span><i>→</i><span>?</span><i>→</i><span>Portal de benefícios</span></div></div>
+</div>
+<div class="why2">
+<div class="why"><span class="k">Decisão de condução</span><h3 class="disp3">Não falei o nome do portal</h3><p>Deixei que escolhessem o caminho. Indicar o portal pelo nome teria dado uma pista que o app precisava oferecer sozinho.</p></div>
+<div class="why"><span class="k">Decisão de condução</span><h3 class="disp3">Deixei a nova tela inicial para o fim</h3><p>Só perguntei sobre ela no encerramento, a quem não tinha comentado antes. Assim, a percepção apareceu sem indução.</p></div>
+</div>
+<div class="prof"><div class="num">2,5</div><p>Média de cartões por participante. Além do Digio, citaram <b class="bk">Nubank</b>, <b class="bk">Santander</b>, <b class="bk">Itaú</b>, <b class="bk">Banco do Brasil</b>, <b class="bk">Bradesco</b>, <b class="bk">Original</b>, <b class="bk">Méliuz</b> e <b class="bk">Carrefour</b>. Alguns já tinham variantes como <b class="bk">Nubank Platinum</b> e <b class="bk">Santander Unique</b>. A oferta seria comparada com cartões que a pessoa já usava.</p></div>
+<p class="cap" style="margin-top:16px">Perfil recrutado: clientes ativos do Digio com renda declarada acima de R$ 5.500.</p>
+</div></section>
+
+<section class="band" id="cobranca"><div class="wrap">
+<div class="head"><div class="kick">02 · Cobrança</div><h2>Quanto eu pagaria neste mês?</h2>
+<p>A oferta cumpria o papel: os benefícios atraíam e a anuidade foi bem recebida, pela chance de isenção. A dúvida era aplicar a regra à própria fatura.</p></div>
+<div class="ctrl"><div class="seg" role="group" aria-label="Versão exibida"><button id="vT" class="o" aria-pressed="true">Versão testada</button><button id="vP" aria-pressed="false">Proposta pós-teste</button></div></div>
+<div class="moms" id="cob" data-v="t">
+<figure class="mom vol"><div class="hd"><span class="n">1</span><div><div class="kick">Na oferta · antes de decidir</div><h3>O custo da troca</h3></div></div>
+<div class="frame"><img loading="lazy" decoding="async" src="/assets/img/854411c78ef5.webp" alt="Bloco Anuidade testado: 12x de R$ 39,90 após o período gratuito ou isento para quem gasta a partir de R$ 2.000,00"><img loading="lazy" decoding="async" src="/assets/img/f9eb1509cfe5.webp" alt="Bloco Mensalidade proposto: R$ 39,90 por mês após o período gratuito ou isento para quem gasta a partir de R$ 2.000,00"></div>
+<figcaption class="cap" id="cOf"></figcaption></figure>
+<figure class="mom vol"><div class="hd"><span class="n">2</span><div><div class="kick">No portal · depois da troca</div><h3>A parcela daquele mês</h3></div></div>
+<div class="frame"><img loading="lazy" decoding="async" src="/assets/img/4fb6725e9ec6.webp" alt="Bloco Anuidade do portal testado: 12x de R$ 39,90 caso não atinja R$ 2.000,00 na fatura"><img loading="lazy" decoding="async" src="/assets/img/1249fa3da3a8.webp" alt="Bloco Mensalidade do portal proposto: R$ 39,90 caso não atinja R$ 2.000,00 na fatura vigente"></div>
+<figcaption class="cap" id="cPo"></figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="acesso"><div class="wrap">
+<div class="head"><div class="kick">03 · Acesso</div><h2>Onde eu consulto as vantagens do cartão?</h2>
+<p>A nova tela inicial foi notada. O atalho para o portal de benefícios, na mesma tela, passou despercebido pela maioria.</p></div>
+<div class="row2">
+<div class="cmp" id="cmp"><img loading="lazy" decoding="async" src="/assets/img/1374008bb9fa.jpg" alt="Tela inicial depois da troca, com a nova skin, o cartão Visa Signature e o atalho Portal de benefícios">
+<div class="a"><img loading="lazy" decoding="async" src="/assets/img/4bc6d8e8d9b6.jpg" alt="Tela inicial antes da troca, com o cartão Digio"></div>
+<span class="tg l">Antes</span><span class="tg r">Depois</span><span class="ln"></span><span class="kn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4H13V16L18.5 10.5L19.92 11.92L12 19.84L4.08 11.92L5.50 10.5L11 16V4Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4H13V16L18.5 10.5L19.92 11.92L12 19.84L4.08 11.92L5.50 10.5L11 16V4Z"/></svg></span>
+<input type="range" min="0" max="100" value="50" aria-label="Comparar a tela inicial antes e depois da troca"></div>
+<div class="txt"><h3 class="disp3">A mudança foi percebida</h3>
+<p>Depois da troca, mudavam o cabeçalho, as cores e o desenho do cartão. A maioria percebeu a diferença, principalmente pelo visual.</p>
+<p class="cap">Arraste para comparar antes e depois da troca.</p></div>
+</div>
+<div class="row2">
+<div class="phone sc" id="ph"><div class="in"><img loading="lazy" decoding="async" src="/assets/img/3313a877670e.webp" alt="Tela inicial testada, com o carrossel de Minha conta e os botões do rodapé"><div class="hl" id="hlA"><em>Atalho testado</em></div><div class="hl down" id="hlB" style="--c:var(--lime)"><em>Rodapé</em></div></div></div>
+<div class="txt notes"><h3 class="disp3">O atalho, não</h3>
+<p class="mut">Na tela testada, o atalho ficava em um carrossel dentro de “Minha conta”, junto de ações como Pix e transferência. Onde você procuraria as vantagens do cartão?</p>
+<button class="btn primary" id="bR">Revelar o atalho</button>
+<ul>
+<li id="nA" style="--c:var(--pink)"><b>Carrossel de “Minha conta”</b><span class="mut">O atalho dividia espaço com ações da conta. Uma hipótese era que esse agrupamento levasse a pessoa a procurar recursos do cartão em outro lugar.</span></li>
+<li id="nB" style="--c:var(--lime)"><b>Rodapé da tela inicial</b><span class="mut">Os botões do rodapé tinham mais destaque visual. Recomendei manter o acesso ao portal ali.</span></li>
+<li id="nC" style="--c:var(--blue)"><b>Menu</b><span class="mut">Uma exploração posterior também previa uma entrada pelo menu. Ela não fez parte deste teste.</span></li>
+</ul></div>
+</div>
+<p style="margin-top:96px">Usei Atomic Research para discutir essa decisão com o time. Cada passo partiu do anterior: o que vimos nas sessões, uma explicação possível e a recomendação.</p>
+<div class="chain">
+<div class="c vol"><div class="t">Observação</div><h3>O atalho passou despercebido</h3><p class="mut" style="margin:0">A maioria não notou o “Portal de benefícios” no carrossel.</p></div>
+<div class="to" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4H13V16L18.5 10.5L19.92 11.92L12 19.84L4.08 11.92L5.50 10.5L11 16V4Z"/></svg></div>
+<div class="c vol"><div class="t">Possível explicação <span class="chip" style="margin-left:6px">Hipótese</span></div><h3>O lugar sugeria conta, não cartão</h3><p class="mut" style="margin:0">No meio de Pix e transferência, com menos peso que o rodapé.</p></div>
+<div class="to" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4H13V16L18.5 10.5L19.92 11.92L12 19.84L4.08 11.92L5.50 10.5L11 16V4Z"/></svg></div>
+<div class="rec"><div class="t">Recomendação</div><p class="s">Manter o acesso no rodapé da tela inicial</p><p style="margin:0">Onde os botões já tinham mais destaque.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="beneficios"><div class="wrap">
+<div class="head"><div class="kick">04 · Benefícios</div><h2>Quais benefícios mereciam destaque?</h2>
+<p>Uma oferta de assinatura tinha pouco apelo para quem já pagava pelo serviço. Recomendei preservar a ordem da oferta, identificar o cartão como Visa Signature logo na descrição e dar menos destaque às assinaturas.</p></div>
+<div class="ordw">
+<ol class="ord" aria-label="Blocos da tela de oferta, em ordem">
+<li><div class="b h1"><i>01</i><span>Animação da troca de cartão</span></div><div></div></li>
+<li class="on p"><div class="b"><i>02</i><span>Descrição do Cartão Digio One</span></div><div class="tag p"><span class="chip">Citar Visa Signature</span></div></li>
+<li class="on p"><div class="b"><i>03</i><span>Benefícios</span></div><div class="tag p"><span class="chip">Dizer o que cada um inclui</span></div></li>
+<li class="on"><div class="b"><i>04</i><span>Vantagens em assinaturas</span></div><div class="tag"><span class="chip">Menos destaque</span></div></li>
+<li class="on p"><div class="b"><i>05</i><span>Anuidade</span></div><div class="tag p"><span class="chip">Valor por mês</span></div></li>
+<li><div class="b"><i>06</i><span>Dúvidas frequentes</span></div><div></div></li>
+</ol>
+<div class="txt"><h3 class="disp3">A ordem da oferta, preservada</h3>
+<p>A animação da troca mostrava que o cartão atual seria substituído. A anuidade ganhou destaque visual porque os estudos anteriores a apontavam como decisiva. Como a oferta funcionou nas sessões, recomendei manter a ordem e ajustar o conteúdo de quatro blocos.</p>
+<p class="cap">Em verde, o que ganhava clareza. Em rosa, o que perdia destaque.</p></div>
+</div>
+<div class="carw" id="air" data-v="t">
+<div class="app"><p class="ttl">Com Digio One você tem:</p>
+<div class="rw">
+<div class="cd on"><b>Visa Airport Companion</b><span class="v1">Uma experiência de primeira classe em mais de 450 aeroportos pelo mundo.</span><span class="v2">Uma experiência de primeira classe com <mark>sala VIP e descontos</mark> em mais de 450 aeroportos pelo mundo.</span></div>
+<div class="cd"><b>Seguro de Proteção de Preços</b><span>Encontrou um produto com um preço menor? A gente devolve a diferença!</span></div>
+<div class="cd"><b>Visa Signature</b><span>Faça compras e viaje com a segurança e as vantagens que a Visa Signature preparou para você!</span></div>
+</div></div>
+<div class="txt"><h3 class="disp3">O nome não bastava</h3>
+<p>Visa Airport Companion sugeria algo ligado a aeroportos. Faltava dizer, ainda no card fechado, que o benefício incluía salas VIP e descontos.</p>
+<div class="seg" role="group" aria-label="Versão do card"><button id="aT" class="o" aria-pressed="true">Versão testada</button><button id="aP" aria-pressed="false">Descrição proposta</button></div>
+<p class="cap">Cards da oferta recriados com os textos do protótipo.</p></div>
+</div>
+<div class="seg pseg" role="group" aria-label="Portal exibido"><button id="pT" class="o" aria-pressed="true">Portal testado</button><button id="pP" aria-pressed="false">Portal pós-teste</button></div>
+<div class="pw" id="pcmp" data-show="t">
+<figure class="ft"><div class="kick" style="margin:0">Portal testado</div><div class="frame" tabindex="0" aria-label="Portal testado, role para ver a tela inteira"><img loading="lazy" decoding="async" src="/assets/img/9ba1a03b5ff9.webp" alt="Portal testado, com banner promocional no topo e benefícios Digio em rolagem horizontal"></div></figure>
+<figure class="fp"><div class="kick" style="margin:0">Portal pós-teste</div><div class="frame" tabindex="0" aria-label="Portal pós-teste, role para ver a tela inteira"><img loading="lazy" decoding="async" src="/assets/img/5217ba0a671f.webp" alt="Portal pós-teste, com todos os benefícios em uma lista única"></div></figure>
+<div class="txt notes"><h3 class="disp3">Depois da adesão, a tarefa era outra</h3>
+<p class="mut">O portal interessava mais a quem planeja os gastos do que a quem já lembrava das condições da oferta. Para esse uso, o banner de promoção não fazia sentido.</p>
+<ul>
+<li style="--c:var(--pink)"><b>Promoção fora da abertura</b><span class="mut">O banner deixou de ocupar o topo, antes da consulta.</span></li>
+<li style="--c:var(--lime)"><b>Uma lista só</b><span class="mut">Os benefícios passaram a aparecer juntos, sem itens escondidos pela rolagem horizontal.</span></li>
+<li style="--c:var(--blue)"><b>Condições no detalhe</b><span class="mut">Os clientes queriam explicação detalhada. Cada benefício ganhou um link para a própria página na Visa.</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="prototipo"><div class="wrap">
+<div class="head"><div class="kick">05 · Entrega</div><h2>O que seguiu para o MVP</h2>
+<p>Depois do teste, ajustei o protótipo com as recomendações e anotei o comportamento de cada componente para o desenvolvimento. Os ajustes da oferta entraram no handoff do MVP, junto da nova tela inicial.</p></div>
+<div class="ship">
+<div class="sh vol"><h3>Descrição do cartão</h3>
+<div class="v t"><span class="chip g">Testado</span><span>Conte com coberturas em compras, ofertas em assinaturas e benefícios premium em suas viagens.</span></div>
+<div class="v d"><span class="chip">No MVP</span><span>Conte com coberturas em compras, ofertas em assinaturas e benefícios premium em suas viagens <mark>com a bandeira Visa Signature</mark>.</span></div></div>
+<div class="sh vol"><h3>Valor do cartão</h3>
+<div class="v t"><span class="chip g">Testado</span><span><s>Anuidade</s><br><s>12x de R$ 39,90</s> após o período gratuito.</span></div>
+<div class="v d"><span class="chip">No MVP</span><span><mark>Mensalidade</mark><br><mark>R$ 39,90 por mês</mark> após o período gratuito.</span></div></div>
+<div class="sh vol"><h3>Vantagens em assinaturas</h3>
+<div class="v t"><span class="chip g">Testado</span><span>Grade de 2 por 2: os quatro serviços ocupavam um bloco inteiro.</span><div class="subs g" aria-hidden="true"><span>Amazon Prime<small>3 meses grátis</small></span><span>Bloomberg<small>3 meses grátis</small></span><span>Prime Rappi<small>3 meses grátis</small></span><span>Skybox<small>36 meses grátis</small></span></div></div>
+<div class="v d"><span class="chip">No MVP</span><span>Os mesmos serviços em <mark>carrossel</mark>, em uma linha só.</span><div class="subs c" aria-hidden="true"><div><span>Amazon Prime<small>3 meses grátis</small></span><span>Bloomberg<small>3 meses grátis</small></span><span>Prime Rappi<small>3 meses grátis</small></span><span>Skybox<small>36 meses grátis</small></span></div></div></div></div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="head" style="margin-bottom:32px"><div class="kick">Fechamento</div><h2>O que este case mostra</h2></div>
+<div class="grid2">
+<div class="panel"><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 12C18 12 20 14 20 16.5C20 17.38 19.75 18.21 19.31 18.9L22.39 22L21 23.39L17.88 20.32C17.19 20.75 16.37 21 15.5 21C13 21 11 19 11 16.5C11 14 13 12 15.5 12ZM15.5 14C14.837 14 14.2011 14.2634 13.7322 14.7322C13.2634 15.2011 13 15.837 13 16.5C13 17.163 13.2634 17.7989 13.7322 18.2678C14.2011 18.7366 14.837 19 15.5 19C16.163 19 16.7989 18.7366 17.2678 18.2678C17.7366 17.7989 18 17.163 18 16.5C18 15.837 17.7366 15.2011 17.2678 14.7322C16.7989 14.2634 16.163 14 15.5 14ZM10 4C11.0609 4 12.0783 4.42143 12.8284 5.17157C13.5786 5.92172 14 6.93913 14 8C14 8.91 13.69 9.75 13.18 10.43C12.32 10.75 11.55 11.26 10.91 11.9L10 12C8.93913 12 7.92172 11.5786 7.17157 10.8284C6.42143 10.0783 6 9.06087 6 8C6 6.93913 6.42143 5.92172 7.17157 5.17157C7.92172 4.42143 8.93913 4 10 4ZM2 20V18C2 15.88 5.31 14.14 9.5 14C9.18 14.78 9 15.62 9 16.5C9 17.79 9.38 19 10 20H2Z"/></svg></span><h3 style="font-size:28px;font-weight:600;margin-bottom:12px">Pesquisa com usuários</h3><p>Planejei a pesquisa, escrevi o roteiro e montei o protótipo. Conduzi as sessões sem dar pistas do caminho e separei o que vimos das explicações possíveis.</p></div>
+<div class="panel"><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2V8H11V11H5C3.89 11 3 11.89 3 13V16H1V22H7V16H5V13H11V16H9V22H15V16H13V13H19V16H17V22H23V16H21V13C21 11.89 20.11 11 19 11H13V8H15V2H9Z"/></svg></span><h3 style="font-size:28px;font-weight:600;margin-bottom:12px">Arquitetura da informação</h3><p>Recomendei onde manter o acesso ao portal, como explicar a cobrança e quais benefícios destacar. Os ajustes seguiram para o MVP.</p></div>
+</div>
+</div></section>
+<section class="case-next" style="--next:var(--lime)" aria-label="Próximo case"><a class="case-next__in" href="/tesouro/" data-go="tesouro"><span class="case-next__lbl">Próximo case</span><span class="case-next__brand">B3 · Tesouro Direto</span><span class="case-next__t">O que justificava manter o app?</span><span class="btn case-next__btn">Ver case <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></span></a></section>
+
+<footer class="cm-contact" id="contato"><div class="cm-contact__in"><span class="cm-label">Contato</span><h2 class="cm-display">Vamos <span class="cm-mark">conversar?</span></h2><div class="cm-acts"><button class="btn primary" type="button" data-copy="carlosmenezes1991@gmail.com">Copiar e-mail</button><a class="btn" href="https://www.linkedin.com/in/carlosmenezes1991/" target="_blank" rel="noopener">LinkedIn <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></a><a class="btn" href="https://wa.me/carlitosmenezes" target="_blank" rel="noopener">WhatsApp <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></a></div><p class="cm-info">carlosmenezes1991@gmail.com · WhatsApp @carlitosmenezes · São Paulo, Brasil</p><p class="cm-copied" role="status" aria-live="polite"></p><div class="cm-foot"><span>Carlos Menezes · Product Designer</span><a href="#" data-top>Voltar ao início <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 20.00H11V8.00L5.49 13.50L4.07 12.08L12 4.16L19.92 12.08L18.5 13.50L13 8.00V20.00Z"/></svg></a></div></div></footer>
+
+
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const cob=$('#cob'),vT=$('#vT'),vP=$('#vP'),cOf=$('#cOf'),cPo=$('#cPo');
+const txt={t:['“12x de R$ 39,90 após o período gratuito.” O parcelamento aparecia, mas não o mês em que a regra valia.','“Caso não atinja R$ 2.000,00 na fatura.” Faltava dizer de qual fatura.'],
+p:['“R$ 39,90 por mês após o período gratuito.” O bloco passa a se chamar Mensalidade.','“Caso não atinja R$ 2.000,00 na fatura vigente.” A regra vale para a fatura do mês.']};
+const setV=v=>{cob.dataset.v=v;vT.setAttribute('aria-pressed',v==='t');vP.setAttribute('aria-pressed',v==='p');vT.classList.toggle('o',v==='t');vP.classList.toggle('o',v==='p');cOf.textContent=txt[v][0];cPo.textContent=txt[v][1];};
+vT.onclick=()=>setV('t');vP.onclick=()=>setV('p');setV('t');
+
+const cmp=$('#cmp'),rg=cmp.querySelector('input');
+rg.oninput=()=>cmp.style.setProperty('--p',rg.value+'%');
+
+const ph=$('#ph'),hlA=$('#hlA'),hlB=$('#hlB'),bR=$('#bR'),nA=$('#nA'),nB=$('#nB'),nC=$('#nC');let s=0;
+const lab=['Revelar o atalho','Mostrar o rodapé','Esconder marcações'];
+const setS=k=>{s=k;hlA.classList.toggle('on',k>=1);hlB.classList.toggle('on',k===2);bR.textContent=lab[k];
+nA.style.opacity=k===0||k>=1?1:.4;nB.style.opacity=k===0||k===2?1:.4;nC.style.opacity=k===0?1:.4;
+if(k===1)ph.scrollTo({top:0});if(k===2)ph.scrollTo({top:ph.scrollHeight});};
+bR.onclick=()=>setS((s+1)%3);setS(0);
+
+const air=$('#air'),aT=$('#aT'),aP=$('#aP');
+const setA=v=>{air.dataset.v=v;aT.setAttribute('aria-pressed',v==='t');aP.setAttribute('aria-pressed',v==='p');aT.classList.toggle('o',v==='t');aP.classList.toggle('o',v==='p');};
+aT.onclick=()=>setA('t');aP.onclick=()=>setA('p');
+
+const pc=$('#pcmp'),pT=$('#pT'),pP=$('#pP');
+const setP=v=>{pc.dataset.show=v;pT.setAttribute('aria-pressed',v==='t');pP.setAttribute('aria-pressed',v==='p');pT.classList.toggle('o',v==='t');pP.classList.toggle('o',v==='p');};
+pT.onclick=()=>setP('t');pP.onclick=()=>setP('p');
+}
+</script>
+<script>
+{
+const cur = 'digioone';
+const CASES = ['veloe', 'tesouro', 'digioone'];
+const PAGES = {"home": {"title": "Carlos Menezes — Product Designer", "label": "Home"}, "curriculo": {"title": "Currículo · Carlos Menezes", "label": "Currículo"}, "veloe": {"title": "Case Veloe · Carlos Menezes", "label": "Case Veloe"}, "tesouro": {"title": "Case Tesouro Direto · Carlos Menezes", "label": "Case Tesouro Direto"}, "digio": {"title": "Case Digio One · Carlos Menezes", "label": "Case Digio One"}};
+
+
+const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7C13.32 7 14.59 7.52 15.53 8.46C16.47 9.40 17 10.67 17 12C17 13.32 16.47 14.59 15.53 15.53C14.59 16.47 13.32 17 12 17C10.67 17 9.40 16.47 8.46 15.53C7.52 14.59 7 13.32 7 12C7 10.67 7.52 9.40 8.46 8.46C9.40 7.52 10.67 7 12 7ZM12 9C11.20 9 10.44 9.31 9.87 9.87C9.31 10.44 9 11.20 9 12C9 12.79 9.31 13.55 9.87 14.12C10.44 14.68 11.20 15 12 15C12.79 15 13.55 14.68 14.12 14.12C14.68 13.55 15 12.79 15 12C15 11.20 14.68 10.44 14.12 9.87C13.55 9.31 12.79 9 12 9ZM12 2L14.39 5.42C13.65 5.15 12.84 5 12 5C11.16 5 10.35 5.15 9.61 5.42L12 2ZM3.34 7L7.5 6.65C6.9 7.16 6.36 7.78 5.94 8.5C5.5 9.24 5.25 10 5.11 10.79L3.34 7ZM3.36 17L5.12 13.23C5.26 14 5.53 14.78 5.95 15.5C6.37 16.24 6.91 16.86 7.5 17.37L3.36 17ZM20.65 7L18.88 10.79C18.74 10 18.47 9.23 18.05 8.5C17.63 7.78 17.1 7.15 16.5 6.64L20.65 7ZM20.64 17L16.5 17.36C17.09 16.85 17.62 16.22 18.04 15.5C18.46 14.77 18.73 14 18.87 13.21L20.64 17ZM12 22L9.59 18.56C10.33 18.83 11.14 19 12 19C12.82 19 13.63 18.83 14.37 18.56L12 22Z"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09L15.22 6.03L16.13 9.09L13.5 7.28L10.87 9.09L11.78 6.03L9.25 4.09L12.44 4L13.5 1L14.56 4L17.75 4.09ZM21.25 11L19.61 12.25L20.2 14.23L18.5 13.06L16.8 14.23L17.39 12.25L15.75 11L17.81 10.95L18.5 9L19.19 10.95L21.25 11ZM18.97 15.95C19.8 15.87 20.69 17.05 20.16 17.8C19.84 18.25 19.5 18.67 19.08 19.07C15.17 23 8.84 23 4.94 19.07C1.03 15.17 1.03 8.83 4.94 4.93C5.34 4.53 5.76 4.17 6.21 3.85C6.96 3.32 8.14 4.21 8.06 5.04C7.79 7.9 8.75 10.87 10.95 13.06C13.14 15.26 16.1 16.22 18.97 15.95ZM17.33 17.97C14.5 17.81 11.7 16.64 9.53 14.5C7.36 12.31 6.20 9.5 6.04 6.68C3.23 9.82 3.34 14.64 6.35 17.66C9.37 20.67 14.19 20.78 17.33 17.97Z"/></svg>';
+function paintToggles() {
+  const light = document.documentElement.dataset.theme === 'light';
+  document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.innerHTML = light ? MOON : SUN; b.setAttribute('aria-label', light ? 'Mudar para o tema escuro' : 'Mudar para o tema claro'); });
+}
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('cm-theme', t); } catch (e) {}
+  paintToggles();
+}
+function savedTheme() { try { return localStorage.getItem('cm-theme'); } catch (e) { return null; } }
+
+
+function afterMount() {
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    const on = (a.dataset.nav === 'curriculo' && cur === 'curriculo') || (a.dataset.nav === 'cases' && CASES.includes(cur));
+    on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  });
+  const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('is-in')), {rootMargin: '0px 0px -20% 0px'});
+  document.querySelectorAll('.cm-contact').forEach(c => io.observe(c));
+}
+
+document.addEventListener('click', e => {
+  const top = e.target.closest('[data-top]');
+  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp && cp.closest('.cm-contact')) {
+    const out = cp.closest('.cm-contact').querySelector('.cm-copied');
+    const ok = () => out.textContent = 'E-mail copiado.', fail = () => out.textContent = 'Não deu para copiar. O e-mail está logo abaixo.';
+    try { navigator.clipboard.writeText(cp.dataset.copy).then(ok, fail); } catch (err) { fail(); }
+    clearTimeout(window.__cmT); window.__cmT = setTimeout(() => out.textContent = '', 2600);
+    return;
+  }
+  const t = e.target.closest('[data-theme-toggle]');
+  if (t) { applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); return; }
+  const a = e.target.closest('[data-go]');
+  if (!a) return;
+  const [name, anchor] = a.dataset.go.split('#');
+  if ((name || 'home') !== cur) return; // outra página: o link segue o endereço real
+  e.preventDefault();
+  const el = anchor && document.getElementById(anchor);
+  if (el) { el.scrollIntoView({behavior: 'smooth', block: 'start'}); history.replaceState(null, '', '#' + anchor); }
+  else window.scrollTo({top: 0, behavior: 'smooth'});
+}, true);
+
+applyTheme(savedTheme() || 'dark');
+afterMount();
+if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView({block: 'start'})); }
+}
+</script>
+</body>
+</html>

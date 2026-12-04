@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<script>
+try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Veloe · Carlos Menezes</title>
+<meta name="description" content="Case Veloe: clientes não conseguiam ativar o adesivo pelo app e recorriam à central. Conduzi a investigação para entender onde o caminho se perdia.">
+<meta name="author" content="Carlos Menezes">
+<meta name="theme-color" content="#101216">
+<link rel="canonical" href="https://carlosmenezes.des.br/veloe/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Carlos Menezes">
+<meta property="og:title" content="Case Veloe · Carlos Menezes">
+<meta property="og:description" content="Case Veloe: clientes não conseguiam ativar o adesivo pelo app e recorriam à central. Conduzi a investigação para entender onde o caminho se perdia.">
+<meta property="og:url" content="https://carlosmenezes.des.br/veloe/">
+<meta property="og:image" content="https://carlosmenezes.des.br/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/Anton-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/Archivo-Regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Medium.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-SemiBold.woff) format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Bold.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url(/assets/fonts/Archivo-Italic.woff) format('woff');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Anton';src:url(/assets/fonts/Anton-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+</style>
+<style id="ds">
+/* CM Design System · base comum (fonte: Figma, coleções CM / Primitives e CM / Portfolio) */
+:root{color-scheme:dark;
+--night:#101216;--paper:#f4f1db;--ink:#090909;--white:#faf9f4;--pink:#ff4eae;--lime:#dcff00;--blue:#8ca6ff;
+--bg:var(--night);--fg:var(--paper);--raised:#1c2027;--muted:#b9bdc6;--line:#8c8c8c;--btn-edge:#858585;
+--focus:#a9bcff;--accent-text:#ff7bc2;--hl:var(--lime);--ms:160ms;
+--max:1136px;--gutter:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light;
+--bg:var(--paper);--fg:var(--night);--raised:var(--white);--muted:#494e59;--line:#666b74;--btn-edge:var(--ink);
+--focus:#284bc2;--accent-text:#990a52;--hl:var(--pink)}
+/* Botão: cápsula com volume; foco indicado pelo volume na cor de foco */
+.btn{--v:6px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:3px solid var(--btn-edge);background:var(--raised);color:var(--fg);font:600 16px/1.4 Archivo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 var(--v) 0 var(--btn-edge);transform:translateY(calc(6px - var(--v)));transition:box-shadow var(--ms),transform var(--ms)}
+.btn.primary{background:var(--lime);color:var(--ink)}
+.btn:hover{--v:4px}.btn:active{--v:0px}
+.btn:focus-visible{outline:none;box-shadow:0 var(--v) 0 var(--focus);border-color:var(--focus)}
+.btn svg{width:18px;height:18px}
+/* Troca de tema: presente no topo de todas as páginas */
+.theme{width:44px;height:44px;flex:none;padding:0;border-radius:999px;border:3px solid var(--btn-edge);background:var(--raised);color:var(--fg);cursor:pointer;display:inline-grid;place-items:center}
+.theme svg{width:20px;height:20px}
+.theme:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Topo padrão: assinatura leva à home; menu do site; troca de tema */
+.cm-top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+.cm-top__in{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);box-sizing:content-box;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cm-sig{font:700 20px/1 Archivo,sans-serif;color:var(--fg);text-decoration:none;flex:none}
+.cm-sig b{color:var(--pink)}
+.cm-menu{display:flex;align-items:center;gap:clamp(12px,2.4vw,24px);font:600 16px/1 Archivo,sans-serif}
+.cm-menu a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:none}
+.cm-menu a:hover,.cm-menu a[aria-current=page]{color:var(--accent-text)}
+@media(max-width:600px){.cm-sig{font-size:17px}.cm-menu{gap:14px;font-size:15px}.cm-top__in{min-height:64px}}
+@media(max-width:360px){.cm-menu{gap:10px;font-size:14px}}
+/* Índice de capítulos dos cases */
+.cm-index{max-width:var(--max);margin:0 auto clamp(56px,7vw,96px);padding:0 var(--gutter);box-sizing:content-box}
+.cm-index ol{list-style:none;margin:0;padding:24px 32px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 24px;background:var(--raised);border-radius:8px}
+.cm-index a{display:grid;gap:4px;color:var(--fg);text-decoration:none;font:700 14px/1.4 Archivo,sans-serif}
+.cm-index a span{color:var(--accent-text)}
+.cm-index a:hover{color:var(--accent-text)}
+@media(max-width:860px){.cm-index ol{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px}}
+/* Contato padrão: sempre escuro */
+.cm-contact{--bg:#101216;--fg:#f4f1db;--raised:#1c2027;--muted:#b9bdc6;--line:#8c8c8c;--btn-edge:#858585;--focus:#a9bcff;--hl:#dcff00;--accent-text:#ff7bc2;color-scheme:dark;background:var(--bg);color:var(--fg);padding-top:clamp(64px,8vw,112px)}
+.cm-contact__in{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);box-sizing:content-box}
+.cm-label{display:block;font:700 14px/1.4 Archivo,sans-serif;color:var(--accent-text)}
+.cm-display{font:400 clamp(52px,8vw,88px)/1.05 Anton,Impact,sans-serif;margin:12px 0 0;max-width:none;text-wrap:balance;color:var(--fg)}
+.cm-mark{position:relative;display:inline-block;padding:0 .12em;color:var(--ink);z-index:0}
+.cm-mark::before{content:"";position:absolute;inset:.08em 0 .02em;background:var(--hl);z-index:-1;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .2s}
+.is-in .cm-mark::before{transform:scaleX(1)}
+.cm-acts{display:flex;flex-wrap:wrap;gap:16px;margin:32px 0 24px}
+.cm-info{margin:0;max-width:none;color:var(--muted);font:400 16px/1.6 Archivo,sans-serif}
+.cm-copied{margin:8px 0 0;min-height:1.6em;max-width:none;color:var(--hl);font:600 14px/1.6 Archivo,sans-serif}
+.cm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:32px;padding:8px 0 16px;border-top:1px solid var(--line);color:var(--muted);font:400 13px/1.4 Archivo,sans-serif}
+.cm-foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.cm-mark::before{transform:scaleX(1);transition:none}}
+
+.ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em}
+.btn .ic{width:20px;height:20px}
+</style>
+<style data-page="veloe">
+/* VOICE: portfólio de Carlos, editorial e direto, primeira pessoa
+   IDEA: um caso de investigação contado na ordem em que foi descoberto
+   PICTURE: as telas reais do app, com caminho, comparação e aviso interativos
+   COLOUR and TYPE: DS CM (night, paper, lime, pink, blue) · Anton + Archivo
+   LAYOUT: bandas largas, conteúdo até var(--max), capítulos com divisória */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) var(--gutter);border-top:1px solid var(--line)}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,7vw,88px);max-width:16ch}
+h2{font-size:clamp(32px,4.2vw,48px);max-width:22ch}
+h3{font:700 22px/1.3 Archivo,sans-serif;margin:0}
+p{margin:0;max-width:68ch}
+.kick{font:600 14px/1.3 Archivo,sans-serif;color:var(--accent-text);margin-bottom:16px}
+.lead{font-size:clamp(19px,1.6vw,22px);max-width:40em}
+.cap{font-size:13px;color:var(--muted)}
+.mut{color:var(--muted)}
+.head{display:grid;gap:16px;margin-bottom:48px}
+.panel{background:var(--raised);border-radius:8px;padding:clamp(20px,2.5vw,32px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:6px 14px;font:700 14px/1.2 Archivo,sans-serif;color:var(--ink);white-space:nowrap}
+.seg button:focus-visible,.stage:focus-visible{outline:none;box-shadow:0 4px 0 var(--blue),0 0 0 2px var(--blue)}
+/* hero */
+.hero{padding:clamp(40px,6vw,72px) var(--gutter) clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;gap:32px}
+.ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:20px}
+.ficha dt{font-size:13px;color:var(--muted);margin-bottom:6px}.ficha dd{margin:0;font:700 15px/1.4 Archivo,sans-serif}
+.stagebox{background:var(--pink);border-radius:8px;height:clamp(340px,42vw,560px);overflow:hidden;display:flex;justify-content:center;gap:clamp(16px,4vw,48px);padding-top:clamp(32px,5vw,64px)}
+.stagebox img{width:clamp(130px,22vw,300px);height:auto;border-radius:16px;box-shadow:0 24px 48px rgba(9,9,9,.35);align-self:flex-start}
+/* 01 */
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.shot{display:flex;flex-direction:column;gap:16px;transition:opacity .3s,outline-color .3s;outline:2px solid transparent;outline-offset:-2px}
+.shot .frame{position:relative;border-radius:8px;overflow:hidden}
+.shot .tall{height:clamp(360px,44vw,620px)}
+.shot .tall img{width:100%}
+.mark{position:absolute;left:3%;right:3%;top:57.3%;height:14%;border:3px solid var(--lime);border-radius:8px;pointer-events:none}
+.step{position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px Archivo,system-ui,sans-serif;color:var(--ink)}
+.path[data-mode=prev] .shot.obs{opacity:.28}
+.path[data-mode=prev] .shot.p{outline-color:var(--lime)}
+.path[data-mode=obs] .shot{outline-color:var(--pink)}
+.seg{display:inline-flex;background:var(--raised);border-radius:999px;padding:4px;gap:4px;margin:32px 0 12px}
+.seg button{min-height:44px;border:0;border-radius:999px;padding:8px 20px;font:700 15px Archivo,sans-serif;background:transparent;color:var(--fg);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.seg button.o[aria-pressed=true]{background:var(--pink)}
+.route{font:700 clamp(17px,2vw,22px)/1.4 Archivo,sans-serif}
+/* 02 */
+.bars{display:grid;gap:14px;margin:24px 0}
+.bar{display:grid;grid-template-columns:minmax(0,22em) minmax(0,1fr) 2ch;gap:16px;align-items:center}
+.bar i{display:block;height:28px;border-radius:4px;background:var(--pink);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.bar.na i{background:var(--muted)}
+.bar b{font:700 22px Archivo,system-ui,sans-serif;text-align:right}
+.sit h3{margin:12px 0 10px}.sit .big{font-size:48px}
+.sit.focus{outline:2px solid var(--lime);outline-offset:-2px}
+.sit .top{display:flex;justify-content:space-between;align-items:center}
+/* 03 */
+.emb{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+.emb figure,.alts figure{margin:0;display:grid;gap:12px;align-content:start}
+.emb img{border-radius:8px;width:100%}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th{font:400 13px Archivo,system-ui,sans-serif;color:var(--muted);text-align:left;padding:12px 20px}
+td{padding:16px 20px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;width:30%}
+.rec{background:var(--lime);color:var(--ink);border-radius:8px;padding:clamp(24px,3.5vw,40px);margin-top:24px;display:grid;gap:12px}
+.rec .s{font-size:clamp(24px,3vw,36px);line-height:1.2}
+.rec small{font:600 14px Archivo,system-ui,sans-serif}
+.jm{margin-top:72px}
+.jgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;position:relative}
+.stage{all:unset;cursor:pointer;background:var(--raised);border-radius:8px;padding:14px 10px;text-align:center;font:700 14px/1.3 Archivo,system-ui,sans-serif;display:grid;gap:4px;align-content:center;min-height:88px;transition:background .2s}
+.stage span{color:var(--accent-text);font-size:13px}
+.stage[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.curve{position:relative;height:240px;margin:8px 0}
+.curve svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.band2{position:absolute;top:-104px;bottom:-8px;left:calc(100%/6);width:calc(100%/3);background:color-mix(in srgb,var(--pink) 14%,transparent);border-radius:8px;pointer-events:none}
+.band2 em{position:absolute;bottom:8px;left:12px;font:700 12px Archivo,system-ui,sans-serif;font-style:normal;color:var(--accent-text);font-family:Archivo,system-ui,sans-serif}
+.jdet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+.jdet .feel{font-family:Anton,sans-serif;font-size:32px;line-height:1.1}
+/* 04 */
+.alts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.alts .frame{height:clamp(420px,48vw,640px);overflow:hidden;border-radius:8px}
+.alts .frame img{width:100%}
+/* 05 */
+.cmp{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.slider{position:relative;aspect-ratio:750/1575;max-height:720px;border-radius:12px;overflow:hidden;background:var(--raised);touch-action:pan-y}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.slider .after{clip-path:inset(0 0 0 var(--x,50%))}
+.slider .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--lime);transform:translateX(-50%);pointer-events:none}
+.slider .handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font:700 18px Archivo,system-ui,sans-serif;border:1.5px solid var(--ink)}
+.slider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.slider .tag{position:absolute;top:12px}
+.notes{display:grid;gap:24px}
+.notes li{list-style:none;padding-left:20px;border-left:3px solid var(--c);display:grid;gap:4px}
+.notes ul{margin:0;padding:0;display:grid;gap:24px}
+.arr{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:24px}
+.phone{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:375/667;background:#20226b}
+.phone>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.phone .ov{position:absolute;inset:0;background:rgba(11,10,32,.68);opacity:0;transition:opacity .35s}
+.phone>img.m{inset:auto 0 0 0;height:auto;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.phone.on .ov{opacity:1}.phone.on>img.m{transform:none}
+/* fechamento */
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:32px;margin-top:48px}
+@media(max-width:860px){.ficha{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.grid2,.emb,.cmp,.arr,.jdet{grid-template-columns:minmax(0,1fr)}
+.path,.alts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px}
+.path>*,.alts>*{flex:0 0 78%;scroll-snap-align:start}
+.bar{grid-template-columns:minmax(0,1fr) 2ch}.bar span{grid-column:1/-1}
+.slider{max-width:340px}.phone{max-width:300px}}
+@media(max-width:600px){.jgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.curve{display:none}.stage{min-height:64px}
+table,tbody,tr,td{display:block}thead{display:none}td{padding:6px 0;border:0}tr{border-top:1px solid var(--line);padding:12px 0}td:first-child{width:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+.amo{margin-top:24px;display:grid;gap:8px}
+.ab{height:12px;border-radius:4px;background:var(--pink);overflow:hidden}
+.ab i{display:block;height:100%;width:var(--w);background:var(--case);border-right:3px solid var(--bg)}
+.words{display:grid;gap:4px}
+.wb{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.wb li{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;align-items:center;gap:12px;font-size:15px}
+.wb i{display:block;height:14px;border-radius:4px;background:linear-gradient(90deg,var(--case) var(--w),color-mix(in srgb,var(--fg) 10%,transparent) var(--w))}
+.wb li:first-child b,.wb li:first-child span{color:var(--pink)}
+.wb li:first-child i{background:linear-gradient(90deg,var(--pink) var(--w),color-mix(in srgb,var(--fg) 10%,transparent) var(--w))}
+.wb span{text-align:right;font-weight:700}
+.qt{margin:16px 0 0;padding:16px 20px;border-left:6px solid var(--case);background:var(--raised);border-radius:0 8px 8px 0;font:400 clamp(18px,1.7vw,20px)/1.4 Archivo,sans-serif}
+.qt cite{display:block;margin-top:10px;font:600 13px/1.4 Archivo,sans-serif;font-style:normal;color:var(--muted)}
+.grifo{background:var(--hl);color:var(--ink);padding:0 .15em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.vw{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.vw li{font:600 13px/1 Archivo,sans-serif;padding:7px 10px;border-radius:999px;background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.vw li.on{background:var(--case);color:var(--ink)}
+@media(max-width:600px){.wb li{grid-template-columns:96px minmax(0,1fr) 40px}}
+
+/* 01 · caminho previsto e observado, tudo numa tela */
+.inv{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(32px,4vw,56px);align-items:center}
+.inv .head{margin-bottom:0}
+.inv .seg{margin:24px 0 16px}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;padding:0;list-style:none;font:600 14px/1.3 Archivo,sans-serif}
+.steps li{padding:6px 12px;border-radius:999px;background:var(--raised)}
+.steps li.sep{padding:0;background:none;color:var(--muted)}
+.scr3{--sh:min(440px,calc(100vh - 300px));display:flex;justify-content:flex-end;gap:16px;align-items:flex-start}
+.scr3 figure{margin:0;display:flex;flex-direction:column;gap:10px;flex:none;transition:opacity .3s}
+.scr3 .shot{position:relative;height:var(--sh);border-radius:12px;overflow:hidden;box-shadow:0 14px 32px -18px #000}
+.scr3 .shot img{height:100%;width:auto;max-width:none}
+.scr3 figcaption{width:0;min-width:100%;font-size:14px;line-height:1.4}
+.scr3[data-mode=prev] .f-conta{opacity:.28}
+.hs{position:absolute;border:4px solid var(--c);border-radius:10px;box-shadow:0 5px 0 #090909;opacity:0;transform:scale(1.05);transition:opacity .3s,transform .3s;pointer-events:none}
+.scr3[data-mode=prev] .hs.prev,.scr3[data-mode=obs] .hs.obs{opacity:1;transform:none}
+.badge{position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px Archivo,sans-serif;color:var(--ink);background:var(--c);transition:background .3s}
+.badge:empty{display:none}
+/* 02 · fontes e pizza */
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.src .panel{display:grid;gap:8px;align-content:start}
+.src .plate{width:52px;height:52px;margin-bottom:8px;box-shadow:0 4px 0 var(--ink)}.src .plate svg{width:28px;height:28px}
+.pie{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:20px}
+.pie svg{width:100%;height:auto;overflow:visible}
+.pie path{stroke:var(--raised);stroke-width:4;stroke-linejoin:round;transition:opacity .25s,transform .25s;transform-origin:100px 100px;transform-box:view-box}
+.pie svg.dim path:not(.on){opacity:.25}
+.pie path.on{transform:scale(1.04)}
+.pie g{transform:scale(.6) rotate(-40deg);transform-origin:100px 100px;opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.pie.go g{transform:none;opacity:1}
+.leg{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.leg button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:14px minmax(0,1fr) 5ch;gap:12px;align-items:center;padding:10px 12px;border-radius:8px;cursor:pointer;font:400 17px/1.35 Archivo,sans-serif}
+.leg button:hover,.leg button:focus-visible{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.leg button:focus-visible{outline:3px solid var(--focus);outline-offset:0}
+.leg i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+.leg b{font:700 20px Archivo,sans-serif;text-align:right}
+/* 03 · embalagem com zoom, cards com espaçamento único */
+.emb2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.emb2 figure{margin:0;display:grid;gap:12px;align-content:start}
+.thumb{all:unset;box-sizing:border-box;position:relative;display:block;height:180px;border-radius:8px;overflow:hidden;cursor:zoom-in;background:var(--bg)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.top{background:#f5f4fa}.thumb.top img{object-fit:contain}
+.thumb__tag{position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--paper);font:700 13px Archivo,sans-serif}
+.thumb:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.zoom{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;overflow:visible}
+.zoom::backdrop{background:rgba(9,9,9,.86)}
+.zoom img{display:block;max-width:min(94vw,1400px);max-height:88vh;width:auto;height:auto;border-radius:8px}
+.zoom p{margin:12px 0 0;color:#f4f1db;font:400 14px Archivo,sans-serif;max-width:none}
+.zoom__x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:999px;border:3px solid #858585;background:#1c2027;color:#f4f1db;font:700 22px/1 Archivo,sans-serif;cursor:pointer}
+.zoom__x:focus-visible{outline:3px solid #a9bcff;outline-offset:3px}
+/* jornada */
+.jm{margin-top:48px}
+.jchart{position:relative;margin-top:16px}
+.jchart svg{display:block;width:100%;height:200px;overflow:visible}
+.jgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+.jdet{margin-top:16px}
+/* 04 · hierarquia */
+.hier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(32px,5vw,72px);align-items:center}
+.hier .head{margin-bottom:24px}
+.tasks{display:grid;gap:12px}
+.tasks .panel{padding:16px 20px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}
+.pscroll{height:min(540px,calc(100vh - 290px));overflow-y:auto;border-radius:16px;background:var(--raised);scrollbar-width:thin;box-shadow:0 14px 32px -18px #000}
+.pscroll img{width:100%}
+/* 05 · decisão */
+.dec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+.dec .head{margin-bottom:24px}
+.dec-ph{display:flex;gap:clamp(16px,2vw,24px)}
+.dec figure{margin:0;display:grid;gap:10px;justify-items:start;flex:none}
+.dec .shot{position:relative;height:min(560px,calc(100vh - 220px));border-radius:16px;overflow:hidden;box-shadow:0 14px 32px -18px #000}
+.dec .shot>img{height:100%;width:auto;max-width:none}
+.dec .ov{position:absolute;inset:0;background:rgba(11,10,32,.68);opacity:0;transition:opacity .35s}
+.dec .shot>img.m{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.dec .shot.on .ov{opacity:1}.dec .shot.on .m{transform:none}
+.dec .notes ul{gap:14px}.dec .notes li{font-size:16px}
+@media(max-width:1100px){
+ .inv,.hier{grid-template-columns:minmax(0,1fr)}
+ .scr3{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+ .scr3 figure{scroll-snap-align:start}
+ .dec{grid-template-columns:minmax(0,1fr)}.dec-ph{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.dec figure{scroll-snap-align:start}
+}
+@media(max-width:860px){.src,.pie,.emb2{grid-template-columns:minmax(0,1fr)}.pie svg{max-width:240px}.hier .pscroll{max-width:340px}}
+@media(max-width:600px){.scr3{--sh:420px}.dec .shot{height:440px}
+ .jgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.jchart svg{display:none}}
+
+:root{--case:var(--blue);--rec-ast:var(--pink)}
+
+/* Padrões de case: cor principal, título, recomendação em placa, placas com pictograma, próximo case */
+h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
+.band{padding-block:clamp(56px,6vw,88px)}
+.stagebox{background:var(--case)}
+.rec{position:relative;overflow:hidden;background:var(--case);color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);border-radius:8px;padding-right:clamp(24px,22%,260px)!important}
+.rec::after{content:"*";position:absolute;right:clamp(8px,3%,40px);top:50%;transform:translateY(-38%);font:400 clamp(180px,22vw,320px)/1 Anton,Impact,sans-serif;color:var(--rec-ast,var(--pink));pointer-events:none}
+.rec>*{position:relative;z-index:1}
+.rec .s{font:400 clamp(28px,3.4vw,44px)/1.1 Anton,Impact,sans-serif;text-wrap:balance}
+@media(max-width:600px){.rec{padding-right:24px!important;padding-top:120px!important}.rec::after{top:-10px;right:16px;transform:none;font-size:180px}}
+.rec p{color:var(--ink)}
+.plate{display:grid;place-items:center;width:64px;height:64px;margin-bottom:20px;border-radius:8px;background:var(--case);color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.plate svg{width:34px;height:34px}
+.stack{display:grid;gap:24px}
+.case-next{background:var(--next);color:var(--ink);border-top:3px solid var(--ink);padding:clamp(48px,7vw,96px) var(--gutter)}
+.case-next__in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 32px;color:inherit;text-decoration:none}
+.case-next__lbl{grid-column:1/-1;font:700 14px/1.4 Archivo,sans-serif}
+.case-next__brand{grid-column:1;font:700 18px/1.3 Archivo,sans-serif}
+.case-next__t{grid-column:1;font:400 clamp(36px,5vw,64px)/1.05 Anton,Impact,sans-serif;text-wrap:balance}
+.case-next__btn{grid-column:2;grid-row:2/span 2;align-self:end;--btn-edge:#090909;background:#090909;color:#f4f1db;border-color:#090909;box-shadow:0 var(--v) 0 rgba(9,9,9,.4)}
+.case-next__in:hover .case-next__btn{--v:4px}
+.case-next__in:focus-visible{outline:3px solid #090909;outline-offset:8px;border-radius:8px}
+@media(max-width:700px){.case-next__in{grid-template-columns:minmax(0,1fr)}.case-next__btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}}
+
+/* placas pequenas: vocabulário de métodos */
+.plate.sm{width:32px;height:32px;margin:0;flex:none;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+.plate.sm svg{width:18px;height:18px}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mlist li{display:flex;align-items:center;gap:10px;font:700 15px/1.3 Archivo,sans-serif}
+
+/* alvos de toque no topo */
+.cm-sig{min-height:44px;display:inline-flex;align-items:center}
+.cm-menu a{min-height:44px;display:inline-flex;align-items:center;padding-inline:4px}
+
+.leg button{min-height:44px}</style>
+</head>
+<body>
+<div id="app">
+<header class="cm-top"><div class="cm-top__in"><a class="cm-sig" href="/" data-go="home" aria-label="Carlos Menezes, início">carlos<br>menezes<b>*</b></a><nav class="cm-menu" aria-label="Site"><a href="/#cases" data-go="home#cases" data-nav="cases">Cases</a><a href="/curriculo/" data-go="curriculo" data-nav="curriculo">Currículo</a><a href="#contato">Contato</a><button class="theme" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro"></button></nav></div></header>
+<header class="hero" id="topo"><div class="wrap">
+<div class="kick" style="margin:0">Veloe · 2021</div>
+<h1>Onde estava a ativação do adesivo?</h1>
+<p class="lead">Clientes tinham dificuldade para ativar o adesivo pelo app e recorriam à central de atendimento. “Problemas com ativação de adesivo” era o 3º motivo de contato (Contact Rate) e o 4º no ranking de deslikes do NPS. Conduzi a investigação para entender onde esse caminho se perdia.</p>
+<dl class="ficha">
+<div><dt>Papel</dt><dd>UX responsável pelo squad do app</dd></div>
+<div><dt>Escopo</dt><dd>App e jornada de primeiro uso</dd></div>
+<div><dt>Métodos</dt><dd><ul class="mlist"><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.54 23H7C5.9 23 5 22.11 5 21V3C5 1.89 5.89 1 7 1H17C18.1 1 19 1.89 19 3V13C18.3 13 17.63 13.13 17 13.35V5H7V19H13C13 20.54 13.58 21.94 14.54 23ZM17.75 22.16L15 19.16L16.16 18L17.75 19.59L21.34 16L22.5 17.410L17.75 22.16Z"/></svg></span>Teste de usabilidade</li><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.04 13.13C21.18 13.13 21.31 13.19 21.42 13.3L22.7 14.58C22.92 14.79 22.92 15.14 22.7 15.35L21.7 16.35L19.65 14.3L20.65 13.3C20.76 13.19 20.9 13.13 21.04 13.13ZM19.07 14.88L21.12 16.93L15.06 23H13V20.94L19.07 14.88ZM3 7V5H5V4C5 2.89 5.9 2 7 2H13V9L15.5 7.5L18 9V2H19C20.05 2 21 2.95 21 4V10L11 20V22H7C5.95 22 5 21.050 5 20V19H3V17H5V13H3V11H5V7H3ZM5 7H7V5H5V7ZM5 11V13H7V11H5ZM5 17V19H7V17H5Z"/></svg></span>Diário de uso</li><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1C7 1 3 5 3 10V17C3 17.7956 3.31607 18.5587 3.87868 19.1213C4.44129 19.6839 5.20435 20 6 20H9V12H5V10C5 8.14348 5.7375 6.36301 7.05025 5.05025C8.36301 3.7375 10.1435 3 12 3C13.8565 3 15.637 3.7375 16.9497 5.05025C18.2625 6.36301 19 8.14348 19 10V12H15V20H19V21H12V23H18C18.7956 23 19.5587 22.6839 20.1213 22.1213C20.6839 21.5587 21 20.7956 21 20V10C21 5 16.97 1 12 1Z"/></svg></span>Escuta de chamadas</li><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 9C12.79 9 13.55 9.31 14.12 9.87C14.68 10.44 15 11.20 15 12C15 12.79 14.68 13.55 14.12 14.12C13.55 14.68 12.79 15 12 15C11.20 15 10.44 14.68 9.87 14.12C9.31 13.55 9 12.79 9 12C9 11.20 9.31 10.44 9.87 9.87C10.44 9.31 11.20 9 12 9ZM12 4.5C17 4.5 21.27 7.61 23 12C21.27 16.39 17 19.5 12 19.5C7 19.5 2.73 16.39 1 12C2.73 7.61 7 4.5 12 4.5ZM3.18 12C4.83 15.36 8.24 17.5 12 17.5C15.76 17.5 19.17 15.36 20.82 12C19.17 8.64 15.76 6.5 12 6.5C8.24 6.5 4.83 8.64 3.18 12Z"/></svg></span>Teste de percepção</li></ul></dd></div>
+<div><dt>Habilidades</dt><dd>Pesquisa com usuários e arquitetura da informação</dd></div>
+</dl>
+<figure style="margin:0;display:grid;gap:12px">
+<div class="stagebox"><img loading="lazy" decoding="async" src="/assets/img/7b85806097da.jpg" alt="Proposta de home com o atalho Ativar adesivo"><img loading="lazy" decoding="async" src="/assets/img/0a5f3fec6e8f.jpg" alt="Aviso Seu adesivo chegou com o botão Ativar agora"></div>
+<figcaption class="cap">Proposta de home com o atalho “Ativar adesivo” e o aviso de chegada do adesivo</figcaption>
+</figure>
+</div></header>
+
+<section class="band" id="investigacao"><div class="wrap inv">
+<div>
+<div class="head"><div class="kick">01 · Investigação</div><h2>Onde o cliente procurava a ativação</h2>
+<p>No teste de usabilidade do novo app, observei a tarefa de ativar o adesivo. Em vez de usar o atalho previsto, o card “Meus produtos” na home, os participantes faziam um caminho maior: abriam “Minha conta”, na navegação inferior, para procurar o adesivo. Os cards coloridos da home eram notados e logo esquecidos. O de “Meus produtos” nem parecia clicável.</p></div>
+<div class="seg" role="group" aria-label="Caminho exibido"><button id="bPrev" aria-pressed="true">Previsto</button><button id="bObs" class="o" aria-pressed="false">Observado</button></div>
+<ol class="steps" id="steps" aria-live="polite"></ol>
+<div class="amo" aria-label="Perfil dos participantes do teste"><p class="cap" style="margin:0 0 10px">Participantes: clientes do Sudeste e do Centro-Oeste, entre novembro e dezembro de 2020.</p><div class="ab" style="--w:63%"><i></i></div><p class="cap" style="margin:0 0 6px"><b style="color:var(--case)">63%</b> usavam o app com frequência · <b style="color:var(--pink)">37%</b> eram clientes novos</p><div class="ab" style="--w:75%"><i></i></div><p class="cap" style="margin:0"><b style="color:var(--case)">75%</b> no pré-pago · <b style="color:var(--pink)">25%</b> no pós-pago</p></div>
+</div>
+<div class="scr3" id="scr3" data-mode="prev">
+<figure class="f-home"><div class="shot"><img loading="lazy" decoding="async" src="/assets/img/580f56461dc6.jpg" alt="Home do app antes da mudança, com o card Meus produtos e a navegação inferior">
+<div class="hs prev" style="--c:var(--lime);left:5%;top:49%;width:90%;height:17.2%"></div>
+<div class="hs obs" style="--c:var(--pink);left:80.5%;top:93.8%;width:19%;height:6%"></div>
+<span class="badge" style="--c:var(--lime)">1</span></div>
+<figcaption><b>Home</b><br><span class="cap" data-cap-prev="Previsto: card “Meus produtos”." data-cap-obs="Observado: “Minha conta”, na navegação inferior.">Observado: “Minha conta”, na navegação inferior.</span></figcaption></figure>
+<figure class="f-conta"><div class="shot"><img loading="lazy" decoding="async" src="/assets/img/9092dbf63852.jpg" alt="Tela Minha conta com o botão Meus produtos">
+<div class="hs obs" style="--c:var(--pink);left:4.8%;top:65.4%;width:90.5%;height:7.8%"></div>
+<span class="badge" style="--c:var(--pink)">2</span></div>
+<figcaption><b>Minha conta</b><br><span class="cap" data-cap-prev="Fora do caminho previsto." data-cap-obs="Onde procuravam o adesivo.">Onde procuravam o adesivo.</span></figcaption></figure>
+<figure class="f-prod"><div class="shot"><img loading="lazy" decoding="async" src="/assets/img/85bbbf4aeb1a.jpg" alt="Tela Meus produtos com o botão Ativar produto">
+<div class="hs prev obs" style="--c:var(--lime);left:5%;top:38.4%;width:90%;height:8.6%"></div>
+<span class="badge" style="--c:var(--pink)">3</span></div>
+<figcaption><b>Meus produtos</b><br><span class="cap">O destino: “Ativar produto”.</span></figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="diagnostico"><div class="wrap">
+<div class="head"><div class="kick">02 · Diagnóstico</div><h2>Por que as pessoas ligavam para a central</h2>
+<p>Para entender a dificuldade, cruzei três fontes de insights.</p></div>
+<div class="stack">
+<div class="src">
+<div class="panel"><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1C7 1 3 5 3 10V17C3 17.7956 3.31607 18.5587 3.87868 19.1213C4.44129 19.6839 5.20435 20 6 20H9V12H5V10C5 8.14348 5.7375 6.36301 7.05025 5.05025C8.36301 3.7375 10.1435 3 12 3C13.8565 3 15.637 3.7375 16.9497 5.05025C18.2625 6.36301 19 8.14348 19 10V12H15V20H19V21H12V23H18C18.7956 23 19.5587 22.6839 20.1213 22.1213C20.6839 21.5587 21 20.7956 21 20V10C21 5 16.97 1 12 1Z"/></svg></span><h3>Escuta de chamadas</h3><p class="mut">Ligações sobre ativação, para entender os motivos do contato e as palavras usadas.</p></div>
+<div class="panel"><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.04 13.13C21.18 13.13 21.31 13.19 21.42 13.3L22.7 14.58C22.92 14.79 22.92 15.14 22.7 15.35L21.7 16.35L19.65 14.3L20.65 13.3C20.76 13.19 20.9 13.13 21.04 13.13ZM19.07 14.88L21.12 16.93L15.06 23H13V20.94L19.07 14.88ZM3 7V5H5V4C5 2.89 5.9 2 7 2H13V9L15.5 7.5L18 9V2H19C20.05 2 21 2.95 21 4V10L11 20V22H7C5.95 22 5 21.050 5 20V19H3V17H5V13H3V11H5V7H3ZM5 7H7V5H5V7ZM5 11V13H7V11H5ZM5 17V19H7V17H5Z"/></svg></span><h3>Diário de uso do serviço</h3><p class="mut">Registros feitos por clientes ao longo do uso do serviço, do recebimento ao primeiro uso.</p></div>
+<div class="panel"><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.54 23H7C5.9 23 5 22.11 5 21V3C5 1.89 5.89 1 7 1H17C18.1 1 19 1.89 19 3V13C18.3 13 17.63 13.13 17 13.35V5H7V19H13C13 20.54 13.58 21.94 14.54 23ZM17.75 22.16L15 19.16L16.16 18L17.75 19.59L21.34 16L22.5 17.410L17.75 22.16Z"/></svg></span><h3>Teste de usabilidade do app</h3><p class="mut">A tarefa de ativação no app, observando o caminho escolhido.</p></div>
+</div>
+<div class="panel">
+<span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1C7 1 3 5 3 10V17C3 17.7956 3.31607 18.5587 3.87868 19.1213C4.44129 19.6839 5.20435 20 6 20H9V12H5V10C5 8.14348 5.7375 6.36301 7.05025 5.05025C8.36301 3.7375 10.1435 3 12 3C13.8565 3 15.637 3.7375 16.9497 5.05025C18.2625 6.36301 19 8.14348 19 10V12H15V20H19V21H12V23H18C18.7956 23 19.5587 22.6839 20.1213 22.1213C20.6839 21.5587 21 20.7956 21 20V10C21 5 16.97 1 12 1Z"/></svg></span><h3>Motivos registrados nas ligações ouvidas</h3><p class="cap">Escuta de chamadas em dezembro de 2020</p>
+<div class="pie" id="pie"><svg viewBox="0 0 200 200" role="img" aria-label="Gráfico de pizza com os motivos registrados nas ligações"><g id="pieG"></g></svg><ul class="leg" id="leg"></ul></div>
+<p style="font-weight:700;margin-top:20px">* Em metade das ligações, o motivo ficou sem registro: os atendentes não perguntaram.</p>
+</div>
+</div>
+<h3 style="margin:56px 0 24px">Três situações diferentes apareceram na síntese</h3>
+<div class="grid3">
+<div class="panel sit"><div class="big">1</div><h3>Não sabiam que era preciso ativar</h3><p>Algumas pessoas desconheciam a exigência de ativar a tag antes de usar.</p></div>
+<div class="panel sit focus"><div class="top"><div class="big" style="color:var(--lime)">2</div><span class="pill" style="background:var(--lime)">Foco da home</span></div><h3>Sabiam, mas não achavam a função</h3><p>Outras sabiam que precisavam ativar e procuravam o comando no app.</p></div>
+<div class="panel sit"><div class="big">3</div><h3>Chegavam lá e a opção não estava disponível</h3><p>Uma regra do app escondia “Ativar produto” quando o sistema não tinha pedido de adesivo daquele cliente.</p></div>
+</div>
+<p class="mut" style="margin-top:24px">Dar destaque à ativação na home ajudaria principalmente o segundo grupo. As três situações vêm da síntese qualitativa e não correspondem a parcelas das ligações ouvidas.</p>
+</div></section>
+
+<section class="band" id="nome"><div class="wrap">
+<div class="head"><div class="kick">03 · Arquitetura da informação</div><h2>Por que recomendei “Ativar adesivo”</h2>
+<p>Cada ponto de contato chamava a tarefa de um jeito. A embalagem dizia “Ative a tag pelo aplicativo ou site”. No app, a pessoa encontrava “Meus produtos” e depois “Ativar produto”.</p></div>
+<div class="stack">
+<div class="emb2">
+<figure class="panel"><button class="thumb" type="button" data-zoom aria-label="Ampliar a foto da embalagem"><img loading="lazy" decoding="async" src="/assets/img/abde0f280b48.jpg" alt="Interior da embalagem com a instrução Ative a tag pelo aplicativo ou site"><span class="thumb__tag">Ampliar</span></button><figcaption><b>Embalagem</b><br><span class="cap">“Ative a tag pelo aplicativo ou site.” O último passo, “Aguarde até 6 horas para usar no pedágio”, foi lido por um cliente como o prazo da ativação.</span></figcaption></figure>
+<figure class="panel"><button class="thumb top" type="button" data-zoom aria-label="Ampliar a tela Meus produtos"><img loading="lazy" decoding="async" src="/assets/img/85bbbf4aeb1a.jpg" alt="Tela Meus produtos com o botão Ativar produto"><span class="thumb__tag">Ampliar</span></button><figcaption><b>App</b><br><span class="cap">“Meus produtos” leva a “Ativar produto”.</span></figcaption></figure>
+</div>
+<div class="panel" style="padding:8px">
+<table><thead><tr><th>Canal</th><th>Como a tarefa aparecia</th></tr></thead><tbody>
+<tr><td>Embalagem</td><td>“Ative a tag pelo aplicativo ou site”</td></tr>
+<tr><td>App</td><td>“Meus produtos” e, depois, “Ativar produto”</td></tr>
+<tr><td>Clientes nas ligações</td><td>“Ativar” foi o verbo mais usado (42%). 83% chamavam o objeto de “tag”.</td></tr>
+<tr><td>Participantes do teste</td><td>Parte deles achava que “produto” era algo diferente do adesivo.</td></tr>
+<tr><td>Atendentes</td><td>92% usaram “ativar” e “tag”.</td></tr>
+<tr><td>Marketing</td><td>Havia escolhido “adesivo” como nome do produto.</td></tr>
+</tbody></table></div>
+<div class="panel words"><h3>Como os clientes chamavam a ação nas ligações</h3><p class="cap">Escuta de chamadas em dezembro de 2020</p><ul class="wb"><li style="--w:42%"><b>Ativar</b><i></i><span>42%</span></li><li style="--w:25%"><b>Cadastrar</b><i></i><span>25%</span></li><li style="--w:17%"><b>Habilitar</b><i></i><span>17%</span></li><li style="--w:17%"><b>Desbloquear</b><i></i><span>17%</span></li></ul><p class="mut" style="margin:16px 0 0">Para o objeto, 83% disseram “tag”.</p></div>
+<div class="rec" style="margin-top:0"><small>Minha recomendação</small><div class="s">Padronizar a ação como “Ativar adesivo” em todos os canais.</div><p>“Ativar” era o verbo mais usado por clientes e atendentes. “Adesivo” era o nome do produto escolhido pelo Marketing.</p></div>
+</div>
+<div class="jm">
+<h3>O percurso até o primeiro uso</h3>
+<p class="cap" style="margin-top:6px">Toque numa etapa para ver o sentimento e as dores. A curva é qualitativa, não uma medida.</p>
+<div class="jchart" id="jchart"><svg id="cv" role="img" aria-label="Curva de sentimento ao longo das seis etapas"></svg><div class="jgrid" id="stages"></div></div>
+<div class="panel jdet" id="jdet" aria-live="polite"></div>
+<p class="cap" style="margin-top:12px">Do entusiasmo no recebimento à confusão na ativação. A passagem da embalagem para o app concentrava as dores.</p>
+</div>
+</div></section>
+
+<section class="band" id="home"><div class="wrap hier">
+<div>
+<div class="head"><div class="kick">04 · Hierarquia</div><h2>Que espaço a ativação deveria ocupar na home</h2>
+<p>Testei com clientes três versões da home para decidir esse espaço. Quem acabava de receber a tag precisava encontrar uma ação que faria uma vez para aquele adesivo. Quem já usava a Veloe voltava para consultar gastos e saber onde a tag era aceita. Trabalhei na hierarquia dessas tarefas.</p></div>
+<div class="tasks">
+<div class="panel"><div class="kick" style="margin-bottom:4px">Tarefa pontual</div><h3>Ativar o adesivo recebido</h3><p class="mut" style="margin-top:4px">Feita uma vez por adesivo, logo depois da entrega.</p></div>
+<div class="panel"><div class="kick" style="margin-bottom:4px">Tarefas recorrentes</div><h3>Consultar gastos e onde usar</h3><p class="mut" style="margin-top:4px">No teste de usabilidade, o extrato e o “Onde usar” foram as funções mais importantes.</p></div>
+</div>
+<blockquote class="qt">“Fico despreocupado, simplesmente passo na cancela e vou embora.”<cite>Participante do teste de usabilidade que usava o app com frequência</cite></blockquote><p style="margin-top:24px">Usei o <span class="grifo">Microsoft Reaction Card Method</span> em fevereiro de 2021: cada participante escolhia, numa lista de palavras, as que descreviam cada proposta. Ninguém escolheu palavras negativas.</p><p class="cap" style="margin-top:8px">A ordem das telas mudava a cada sessão. O teste avaliou percepção, não o desempenho na tarefa.</p>
+</div>
+<div>
+<div class="pscroll" tabindex="0" aria-label="Tela da proposta; role para ver a home inteira"><img loading="lazy" decoding="async" id="altImg" src="/assets/img/b29fa9eacd75.jpg" alt="Proposta 1, card em destaque"></div>
+<div style="margin-top:16px"><div class="seg tabs" role="group" aria-label="Proposta exibida" id="alts"><button aria-pressed="true" data-i="0">1</button><button aria-pressed="false" data-i="1">2</button><button aria-pressed="false" data-i="2">3</button></div></div>
+<p style="margin-top:12px"><b id="altT">1 · Card em destaque</b><br><span class="cap" id="altC">Cards brancos e ícones coloridos. A ativação ganha um card destacado. Role dentro da tela, para cima ou para baixo, para ver a home inteira.</span></p><ul class="vw" id="altW" aria-label="Palavras escolhidas pelos participantes"></ul><p class="cap" id="altN" style="margin-top:8px"></p><p class="cap" style="margin-top:4px">Em destaque, palavras escolhidas por mais de um participante.</p>
+</div>
+</div></section>
+
+<section class="band" id="decisao"><div class="wrap dec">
+<div>
+<div class="head"><div class="kick">05 · Decisão</div><h2>Do card “Meus produtos” ao atalho “Ativar adesivo”</h2>
+<p>Na home testada, o cliente precisava deduzir que a ativação estava em “Meus produtos”. Na proposta, a própria home passou a nomear a tarefa: “Ativar adesivo”. A versão final juntou o carrossel de atalhos da versão 2, elogiado por todos os participantes, com os cards coloridos da versão 3, que tiveram a reação mais positiva.</p></div>
+<div class="notes"><ul>
+<li style="--c:#b9bdc6"><b>Card “Meus produtos”</b><span class="mut">Na home anterior, a ativação ficava dentro dele e o cliente precisava deduzir isso.</span></li>
+<li style="--c:var(--lime)"><b>Atalho “Ativar adesivo”</b><span class="mut">Na proposta, a home nomeia a tarefa entre os atalhos.</span></li>
+<li style="--c:var(--blue)"><b>Resumo de consumo</b><span class="mut">Para quem já usava o serviço, tocar no resumo abria o extrato filtrado.</span></li>
+<li style="--c:var(--pink)"><b>Aviso “Seu adesivo chegou!”</b><span class="mut">Um segundo ponto de entrada, com o botão “Ativar agora”, para quem acabava de receber a tag.</span></li>
+</ul><button class="btn primary" id="bm" aria-pressed="false" style="margin-top:24px;justify-self:start">Mostrar o aviso de chegada</button></div>
+</div>
+<div class="dec-ph">
+<figure><span class="pill" style="background:#b9bdc6">Antes</span><div class="shot"><img loading="lazy" decoding="async" src="/assets/img/59c07e2e3c73.jpg" alt="Home anterior com o cabeçalho retraído"></div></figure>
+<figure><span class="pill" style="background:var(--lime)">Proposta</span><div class="shot" id="ph"><img loading="lazy" decoding="async" src="/assets/img/7b85806097da.jpg" alt="Home proposta com o atalho Ativar adesivo"><div class="ov"></div><img loading="lazy" decoding="async" class="m" src="/assets/img/6e1fd7e44494.png" alt="Aviso Seu adesivo chegou, com o botão Ativar agora"></div></figure>
+</div>
+<p class="cap" style="grid-column:1/-1">As duas homes no mesmo estado, com o cabeçalho retraído.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="head" style="margin-bottom:32px"><div class="kick">Fechamento</div><h2>O que este case mostra</h2></div>
+<div class="grid2">
+<div class="panel"><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 12C18 12 20 14 20 16.5C20 17.38 19.75 18.21 19.31 18.9L22.39 22L21 23.39L17.88 20.32C17.19 20.75 16.37 21 15.5 21C13 21 11 19 11 16.5C11 14 13 12 15.5 12ZM15.5 14C14.837 14 14.2011 14.2634 13.7322 14.7322C13.2634 15.2011 13 15.837 13 16.5C13 17.163 13.2634 17.7989 13.7322 18.2678C14.2011 18.7366 14.837 19 15.5 19C16.163 19 16.7989 18.7366 17.2678 18.2678C17.7366 17.7989 18 17.163 18 16.5C18 15.837 17.7366 15.2011 17.2678 14.7322C16.7989 14.2634 16.163 14 15.5 14ZM10 4C11.0609 4 12.0783 4.42143 12.8284 5.17157C13.5786 5.92172 14 6.93913 14 8C14 8.91 13.69 9.75 13.18 10.43C12.32 10.75 11.55 11.26 10.91 11.9L10 12C8.93913 12 7.92172 11.5786 7.17157 10.8284C6.42143 10.0783 6 9.06087 6 8C6 6.93913 6.42143 5.92172 7.17157 5.17157C7.92172 4.42143 8.93913 4 10 4ZM2 20V18C2 15.88 5.31 14.14 9.5 14C9.18 14.78 9 15.62 9 16.5C9 17.79 9.38 19 10 20H2Z"/></svg></span><h3 style="font-size:28px;font-weight:600;margin-bottom:12px">Pesquisa com usuários</h3><p>Ao cruzar teste de usabilidade, diário de uso e escuta de chamadas, distingui dificuldades diferentes de ativação e identifiquei as palavras que clientes e atendentes usavam para a tarefa.</p></div>
+<div class="panel"><span class="plate" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2V8H11V11H5C3.89 11 3 11.89 3 13V16H1V22H7V16H5V13H11V16H9V22H15V16H13V13H19V16H17V22H23V16H21V13C21 11.89 20.11 11 19 11H13V8H15V2H9Z"/></svg></span><h3 style="font-size:28px;font-weight:600;margin-bottom:12px">Arquitetura da informação</h3><p>Recomendei padronizar o rótulo “Ativar adesivo” entre os canais e dar acesso à ação na própria home.</p></div>
+</div>
+</div></section>
+<section class="case-next" style="--next:var(--pink)" aria-label="Próximo case"><a class="case-next__in" href="/digioone/" data-go="digioone"><span class="case-next__lbl">Próximo case</span><span class="case-next__brand">Digio One</span><span class="case-next__t">O valor precisa ser compreendido.</span><span class="btn case-next__btn">Ver case <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></span></a></section>
+
+<dialog class="zoom" id="vZoom" aria-label="Imagem ampliada"><button class="zoom__x" type="button" aria-label="Fechar">×</button><img loading="lazy" decoding="async" alt=""><p class="zoom__c"></p></dialog>
+<footer class="cm-contact" id="contato"><div class="cm-contact__in"><span class="cm-label">Contato</span><h2 class="cm-display">Vamos <span class="cm-mark">conversar?</span></h2><div class="cm-acts"><button class="btn primary" type="button" data-copy="carlosmenezes1991@gmail.com">Copiar e-mail</button><a class="btn" href="https://www.linkedin.com/in/carlosmenezes1991/" target="_blank" rel="noopener">LinkedIn <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></a><a class="btn" href="https://wa.me/carlitosmenezes" target="_blank" rel="noopener">WhatsApp <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 17.59L15.59 7H9V5H19V15H17V8.41L6.41 19L5 17.59Z"/></svg></a></div><p class="cm-info">carlosmenezes1991@gmail.com · WhatsApp @carlitosmenezes · São Paulo, Brasil</p><p class="cm-copied" role="status" aria-live="polite"></p><div class="cm-foot"><span>Carlos Menezes · Product Designer</span><a href="#" data-top>Voltar ao início <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 20.00H11V8.00L5.49 13.50L4.07 12.08L12 4.16L19.92 12.08L18.5 13.50L13 8.00V20.00Z"/></svg></a></div></div></footer>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+// 01
+const scr=$('#scr3'),bp=$('#bPrev'),bo=$('#bObs'),steps=$('#steps');
+const ST={prev:['Home','card “Meus produtos”','Ativar produto'],obs:['Home','Minha conta','Meus produtos','Ativar produto']};
+const setMode=m=>{scr.dataset.mode=m;bp.setAttribute('aria-pressed',m==='prev');bo.setAttribute('aria-pressed',m==='obs');
+ steps.innerHTML=ST[m].map((s,i)=>(i?'<li class="sep" aria-hidden="true">→</li>':'')+`<li>${s}</li>`).join('');
+ scr.querySelectorAll('[data-cap-prev]').forEach(c=>c.textContent=c.dataset['cap'+(m==='prev'?'Prev':'Obs')]);
+ const b=scr.querySelectorAll('.badge');const c=m==='prev'?'var(--lime)':'var(--pink)';
+ b[0].style.setProperty('--c',c);b[0].textContent='1';b[1].textContent=m==='prev'?'':'2';b[2].textContent=m==='prev'?'2':'3';b[2].style.setProperty('--c',c);
+ scr.querySelector('.f-prod .hs').style.setProperty('--c',c);};
+bp.addEventListener('click',()=>setMode('prev'));bo.addEventListener('click',()=>setMode('obs'));setMode('prev');
+
+// 02 pizza
+const D=[['Motivo não informado*',6,'var(--case)'],['Opção de ativar indisponível',3,'var(--pink)'],['Erro ao carregar “Meus produtos”',1,'#b9bdc6'],['Não encontrou a ativação do segundo adesivo',1,'var(--lime)'],['Dúvida sobre o prazo para usar a tag',1,'color-mix(in srgb,var(--fg) 75%,transparent)']];
+const tot=D.reduce((a,d)=>a+d[1],0);let a0=-Math.PI/2;const pt=a=>[100+90*Math.cos(a),100+90*Math.sin(a)];
+const pg=$('#pieG'),pie=$('#pie'),svg=pie.querySelector('svg');
+pg.innerHTML=D.map(([l,n,c],i)=>{const a1=a0+n/tot*2*Math.PI;const [x0,y0]=pt(a0),[x1,y1]=pt(a1);const big=a1-a0>Math.PI?1:0;a0=a1;
+ return `<path data-i="${i}" fill="${c}" d="M100 100L${x0.toFixed(2)} ${y0.toFixed(2)}A90 90 0 ${big} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z"><title>${l}: ${(n/tot*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</title></path>`}).join('');
+$('#leg').innerHTML=D.map(([l,n,c],i)=>`<li><button type="button" data-i="${i}" style="--c:${c}"><i></i><span>${l}</span><b>${(n/tot*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</b></button></li>`).join('');
+const hi=i=>{svg.classList.toggle('dim',i!=null);pg.querySelectorAll('path').forEach(p=>p.classList.toggle('on',+p.dataset.i===i));};
+$('#leg').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)hi(+b.dataset.i);});
+$('#leg').addEventListener('pointerleave',()=>hi(null));
+$('#leg').addEventListener('focusin',e=>{const b=e.target.closest('button');if(b)hi(+b.dataset.i);});
+$('#leg').addEventListener('focusout',()=>hi(null));
+pg.addEventListener('pointerover',e=>{const p=e.target.closest('path');if(p)hi(+p.dataset.i);});
+pg.addEventListener('pointerleave',()=>hi(null));
+const pio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){pie.classList.add('go');pio.disconnect();}},{threshold:.35});pio.observe(pie);
+
+// 03 zoom
+const dz=$('#vZoom'),dzi=dz.querySelector('img'),dzc=dz.querySelector('.zoom__c');
+document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');dzi.src=i.src;dzi.alt=i.alt;dzc.textContent=i.alt;dz.showModal();}));
+dz.querySelector('.zoom__x').addEventListener('click',()=>dz.close());
+dz.addEventListener('click',e=>{if(e.target===dz)dz.close();});
+
+// jornada
+const J=[['Acompanhamento do pedido','Na expectativa','Nenhuma dor registrada nesta etapa.',57],
+['Recebimento do adesivo','Empolgado, satisfeito','A comunicação na embalagem não estava compatível com os outros canais.',104],
+['Login (primeiro acesso)','Confuso, frustrado','Falta de awareness sobre a existência do app. Dificuldade em encontrar o caminho para o gerenciamento dos adesivos.',0],
+['Ativação do adesivo','Confuso','Dificuldade em identificar o número do adesivo.',-108],
+['Colagem do adesivo','Neutro, incerto','Não ter certeza se o adesivo está colado corretamente. Não ter certeza sobre o tempo de espera para a ativação ser efetivada.',0],
+['Uso do serviço','Na expectativa, apreensivo','Adesivo não estar liberado para utilização nos locais conveniados.',37]];
+const stg=$('#stages'),det=$('#jdet'),cv=$('#cv'),jc=$('#jchart');let cur=3;
+stg.innerHTML=J.map((s,k)=>`<button class="stage" data-k="${k}" aria-pressed="false"><span>${String(k+1).padStart(2,'0')}</span>${s[0]}</button>`).join('');
+const col=k=>k===1?'var(--lime)':k===3?'var(--pink)':'var(--blue)';
+const draw=()=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const bs=[...stg.children];const ox=jc.getBoundingClientRect().left;
+ const P=bs.map((b,k)=>{const r=b.getBoundingClientRect();return [r.left-ox+r.width/2, H/2-J[k][3]*(H/2-20)/108]});
+ const r1=bs[1].getBoundingClientRect(),r2=bs[2].getBoundingClientRect();
+ let d=`M${P[0][0]} ${P[0][1]}`;for(let k=0;k<5;k++){const a=P[Math.max(k-1,0)],b=P[k],c=P[k+1],e=P[Math.min(k+2,5)];d+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`;}
+ cv.innerHTML=`<rect x="${r1.left-ox}" y="0" width="${r2.right-r1.left}" height="${H}" rx="8" fill="color-mix(in srgb,var(--pink) 14%,transparent)"/><text x="${r1.left-ox+12}" y="${H-10}" fill="var(--accent-text)" font-size="12" font-weight="700" font-family="Archivo,sans-serif">Da embalagem ao primeiro acesso</text>`+
+ `<line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="var(--muted)" stroke-dasharray="6 6" opacity=".5"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`+
+ P.map((p,k)=>{const big=k===1||k===3,on=k===cur,c=col(k);return `<circle cx="${p[0]}" cy="${p[1]}" r="${big?13:9}" fill="${on?c:'var(--bg)'}" stroke="${c}" stroke-width="3" style="cursor:pointer" data-k="${k}"/>`}).join('');};
+const pick=k=>{cur=k;stg.querySelectorAll('.stage').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const s=J[k];
+ det.innerHTML=`<div><div class="cap">Etapa ${k+1} · ${s[0]}</div><div class="feel" style="color:${k===1?'var(--lime)':k===3?'var(--pink)':'inherit'}">${s[1]}</div></div><div><div class="cap" style="margin-bottom:6px">Dores</div><p>${s[2]}</p></div>`;draw();};
+stg.addEventListener('click',e=>{const b=e.target.closest('.stage');if(b)pick(+b.dataset.k);});
+cv.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k!==undefined)pick(+k);});
+const ro=new ResizeObserver(draw);ro.observe(jc);pick(3);
+
+// 04 propostas
+const ALT=[['assets/img/b29fa9eacd75.jpg','1 · Card em destaque','Cards brancos e ícones coloridos. A ativação ganha um card destacado.'],['assets/img/3fdaae3c49d3.jpg','2 · Carrossel de atalhos','Cards brancos e ícones turquesa. A ativação entra no carrossel de atalhos.'],['assets/img/84cb3f17abb3.jpg','3 · Cards coloridos','Cards coloridos. A ativação também ganha um card destacado.']];
+const WORDS=[['amigável*','confortável','criativo','divertido','inovador','objetivo'],['amigável','confortável','criativo*','desafiador','divertido','eficiente','familiar','inovador','objetivo*','organizado','sofisticado*'],['amigável*','claro','confortável','consistente','criativo','divertido','eficiente*','inovador','organizado*']];
+const WNOTE=['A versão com menos palavras escolhidas.','O carrossel foi elogiado por todos os participantes.','Os cards coloridos tiveram a reação mais positiva.'];
+const setW=i=>{const ul=document.getElementById('altW');ul.innerHTML=WORDS[i].map(w=>`<li class="${w.endsWith('*')?'on':''}">${w.replace('*','')}</li>`).join('');document.getElementById('altN').textContent=WNOTE[i];};setW(0);
+const alts=$('#alts'),ai=$('#altImg'),sc=ai.parentElement;
+alts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;alts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ ai.src=ALT[i][0];ai.alt='Proposta '+ALT[i][1];$('#altT').textContent=ALT[i][1];$('#altC').textContent=ALT[i][2]+' Role dentro da tela, para cima ou para baixo, para ver a home inteira.';setW(i);});
+// começa logo abaixo do card de consumo, onde as propostas diferem
+// abre logo abaixo do card de consumo; ao trocar de proposta, mantém o mesmo ponto de rolagem
+let want=null,lock=false;
+const setTop=v=>{lock=true;sc.scrollTop=v;requestAnimationFrame(()=>requestAnimationFrame(()=>{lock=false;}));};
+ai.addEventListener('load',()=>setTop(want===null?Math.max(0,ai.offsetHeight*.335-16):want*ai.offsetWidth));
+if(ai.complete)setTop(Math.max(0,ai.offsetHeight*.335-16));
+alts.addEventListener('click',e=>{if(e.target.closest('button')){if(want===null)want=sc.scrollTop/ai.offsetWidth;lock=true;}},true);
+sc.addEventListener('scroll',()=>{if(!lock)want=sc.scrollTop/ai.offsetWidth;},{passive:true});
+let lastW=0;new ResizeObserver(()=>{const w=ai.offsetWidth;if(lastW&&w!==lastW)sc.scrollTop=sc.scrollTop*w/lastW;lastW=w;}).observe(sc);
+
+// 05 aviso
+const ph=$('#ph'),bm=$('#bm');bm.addEventListener('click',()=>{const on=ph.classList.toggle('on');bm.setAttribute('aria-pressed',on);bm.textContent=on?'Fechar o aviso':'Mostrar o aviso de chegada';});
+}
+</script>
+<script>
+{
+const cur = 'veloe';
+const CASES = ['veloe', 'tesouro', 'digioone'];
+const PAGES = {"home": {"title": "Carlos Menezes — Product Designer", "label": "Home"}, "curriculo": {"title": "Currículo · Carlos Menezes", "label": "Currículo"}, "veloe": {"title": "Case Veloe · Carlos Menezes", "label": "Case Veloe"}, "tesouro": {"title": "Case Tesouro Direto · Carlos Menezes", "label": "Case Tesouro Direto"}, "digio": {"title": "Case Digio One · Carlos Menezes", "label": "Case Digio One"}};
+
+
+const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7C13.32 7 14.59 7.52 15.53 8.46C16.47 9.40 17 10.67 17 12C17 13.32 16.47 14.59 15.53 15.53C14.59 16.47 13.32 17 12 17C10.67 17 9.40 16.47 8.46 15.53C7.52 14.59 7 13.32 7 12C7 10.67 7.52 9.40 8.46 8.46C9.40 7.52 10.67 7 12 7ZM12 9C11.20 9 10.44 9.31 9.87 9.87C9.31 10.44 9 11.20 9 12C9 12.79 9.31 13.55 9.87 14.12C10.44 14.68 11.20 15 12 15C12.79 15 13.55 14.68 14.12 14.12C14.68 13.55 15 12.79 15 12C15 11.20 14.68 10.44 14.12 9.87C13.55 9.31 12.79 9 12 9ZM12 2L14.39 5.42C13.65 5.15 12.84 5 12 5C11.16 5 10.35 5.15 9.61 5.42L12 2ZM3.34 7L7.5 6.65C6.9 7.16 6.36 7.78 5.94 8.5C5.5 9.24 5.25 10 5.11 10.79L3.34 7ZM3.36 17L5.12 13.23C5.26 14 5.53 14.78 5.95 15.5C6.37 16.24 6.91 16.86 7.5 17.37L3.36 17ZM20.65 7L18.88 10.79C18.74 10 18.47 9.23 18.05 8.5C17.63 7.78 17.1 7.15 16.5 6.64L20.65 7ZM20.64 17L16.5 17.36C17.09 16.85 17.62 16.22 18.04 15.5C18.46 14.77 18.73 14 18.87 13.21L20.64 17ZM12 22L9.59 18.56C10.33 18.83 11.14 19 12 19C12.82 19 13.63 18.83 14.37 18.56L12 22Z"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 4.09L15.22 6.03L16.13 9.09L13.5 7.28L10.87 9.09L11.78 6.03L9.25 4.09L12.44 4L13.5 1L14.56 4L17.75 4.09ZM21.25 11L19.61 12.25L20.2 14.23L18.5 13.06L16.8 14.23L17.39 12.25L15.75 11L17.81 10.95L18.5 9L19.19 10.95L21.25 11ZM18.97 15.95C19.8 15.87 20.69 17.05 20.16 17.8C19.84 18.25 19.5 18.67 19.08 19.07C15.17 23 8.84 23 4.94 19.07C1.03 15.17 1.03 8.83 4.94 4.93C5.34 4.53 5.76 4.17 6.21 3.85C6.96 3.32 8.14 4.21 8.06 5.04C7.79 7.9 8.75 10.87 10.95 13.06C13.14 15.26 16.1 16.22 18.97 15.95ZM17.33 17.97C14.5 17.81 11.7 16.64 9.53 14.5C7.36 12.31 6.20 9.5 6.04 6.68C3.23 9.82 3.34 14.64 6.35 17.66C9.37 20.67 14.19 20.78 17.33 17.97Z"/></svg>';
+function paintToggles() {
+  const light = document.documentElement.dataset.theme === 'light';
+  document.querySelectorAll('[data-theme-toggle]').forEach(b => { b.innerHTML = light ? MOON : SUN; b.setAttribute('aria-label', light ? 'Mudar para o tema escuro' : 'Mudar para o tema claro'); });
+}
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('cm-theme', t); } catch (e) {}
+  paintToggles();
+}
+function savedTheme() { try { return localStorage.getItem('cm-theme'); } catch (e) { return null; } }
+
+
+function afterMount() {
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    const on = (a.dataset.nav === 'curriculo' && cur === 'curriculo') || (a.dataset.nav === 'cases' && CASES.includes(cur));
+    on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  });
+  const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('is-in')), {rootMargin: '0px 0px -20% 0px'});
+  document.querySelectorAll('.cm-contact').forEach(c => io.observe(c));
+}
+
+document.addEventListener('click', e => {
+  const top = e.target.closest('[data-top]');
+  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp && cp.closest('.cm-contact')) {
+    const out = cp.closest('.cm-contact').querySelector('.cm-copied');
+    const ok = () => out.textContent = 'E-mail copiado.', fail = () => out.textContent = 'Não deu para copiar. O e-mail está logo abaixo.';
+    try { navigator.clipboard.writeText(cp.dataset.copy).then(ok, fail); } catch (err) { fail(); }
+    clearTimeout(window.__cmT); window.__cmT = setTimeout(() => out.textContent = '', 2600);
+    return;
+  }
+  const t = e.target.closest('[data-theme-toggle]');
+  if (t) { applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); return; }
+  const a = e.target.closest('[data-go]');
+  if (!a) return;
+  const [name, anchor] = a.dataset.go.split('#');
+  if ((name || 'home') !== cur) return; // outra página: o link segue o endereço real
+  e.preventDefault();
+  const el = anchor && document.getElementById(anchor);
+  if (el) { el.scrollIntoView({behavior: 'smooth', block: 'start'}); history.replaceState(null, '', '#' + anchor); }
+  else window.scrollTo({top: 0, behavior: 'smooth'});
+}, true);
+
+applyTheme(savedTheme() || 'dark');
+afterMount();
+if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView({block: 'start'})); }
+}
+</script>
+</body>
+</html>
