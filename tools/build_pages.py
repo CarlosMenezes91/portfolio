@@ -37,6 +37,8 @@ def block(src: str, start_pat: str, end_tag: str) -> tuple[int, int]:
 def absolutize(html: str) -> str:
     html = re.sub(r'(href|src)="(assets/|favicon|apple-touch-icon|og-image)', r'\1="/\2', html)
     html = html.replace("url(assets/", "url(/assets/")
+    # caminhos dentro de scripts e atributos de dados (ex.: 'assets/img/x.webp')
+    html = re.sub(r"""(['"`(=])assets/""", r"\1/assets/", html)
     return html
 
 

@@ -585,7 +585,7 @@ cv.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(
 const ro=new ResizeObserver(draw);ro.observe(jc);pick(3);
 
 // 04 propostas
-const ALT=[['assets/img/b29fa9eacd75.webp','1 · Card em destaque','Cards brancos e ícones coloridos. A ativação ganha um card destacado.'],['assets/img/3fdaae3c49d3.webp','2 · Carrossel de atalhos','Cards brancos e ícones turquesa. A ativação entra no carrossel de atalhos.'],['assets/img/84cb3f17abb3.webp','3 · Cards coloridos','Cards coloridos. A ativação também ganha um card destacado.']];
+const ALT=[['/assets/img/b29fa9eacd75.webp','1 · Card em destaque','Cards brancos e ícones coloridos. A ativação ganha um card destacado.'],['/assets/img/3fdaae3c49d3.webp','2 · Carrossel de atalhos','Cards brancos e ícones turquesa. A ativação entra no carrossel de atalhos.'],['/assets/img/84cb3f17abb3.webp','3 · Cards coloridos','Cards coloridos. A ativação também ganha um card destacado.']];
 const WORDS=[['amigável*','confortável','criativo','divertido','inovador','objetivo'],['amigável','confortável','criativo*','desafiador','divertido','eficiente','familiar','inovador','objetivo*','organizado','sofisticado*'],['amigável*','claro','confortável','consistente','criativo','divertido','eficiente*','inovador','organizado*']];
 const WNOTE=['A versão com menos palavras escolhidas.','O carrossel foi elogiado por todos os participantes.','Os cards coloridos tiveram a reação mais positiva.'];
 const setW=i=>{const ul=document.getElementById('altW');ul.innerHTML=WORDS[i].map(w=>`<li class="${w.endsWith('*')?'on':''}">${w.replace('*','')}</li>`).join('');document.getElementById('altN').textContent=WNOTE[i];};setW(0);
