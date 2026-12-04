@@ -105,6 +105,21 @@ main[tabindex="-1"]:focus{outline:none}
 .tldr__go{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font:700 15px/1.4 Archivo,sans-serif;color:var(--fg);text-decoration:underline;text-underline-offset:4px}
 .tldr__go:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
 @media(max-width:900px){.tldr__g{grid-template-columns:1fr;gap:16px}}
+.zoom{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;overflow:visible}
+.zoom::backdrop{background:rgba(9,9,9,.86)}
+.zoom img{display:block;max-width:min(94vw,1400px);max-height:88vh;width:auto;height:auto;border-radius:8px}
+.zoom p{margin:12px 0 0;color:#f4f1db;font:400 14px Archivo,sans-serif;max-width:none}
+.zoom__x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:999px;border:3px solid #858585;background:#1c2027;color:#f4f1db;font:700 22px/1 Archivo,sans-serif;cursor:pointer}
+.zbtn{position:absolute;right:8px;bottom:8px;z-index:3;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(16,18,22,.82);color:#f4f1db;cursor:zoom-in;opacity:.85;transition:opacity .15s}
+.zbtn:hover,.zbtn:focus-visible{opacity:1}
+.zbtn .ic{width:20px;height:20px;vertical-align:0}
+.zbtn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.zimg{cursor:zoom-in}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.jump__t{font:600 13px/1.4 Archivo,sans-serif;color:var(--muted);margin-right:4px}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;color:var(--fg);font:600 14px/1 Archivo,sans-serif;text-decoration:none}
+.jump a:hover{border-color:var(--fg)}
+.jump a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cm-menu a{white-space:nowrap;flex:none}
 @media(max-width:390px){.cm-top__in{gap:8px}.cm-menu{gap:10px}}
@@ -937,6 +952,11 @@ table,tbody,tr,td{display:block}thead{display:none}td{padding:6px 0;border:0}tr{
 .prop{display:grid;gap:4px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--fg) 6%,transparent);box-shadow:inset 4px 0 0 var(--case);font-size:15px;line-height:1.45}
 .prop small{font:700 13px Archivo,sans-serif;color:var(--accent-text)}
 .chg2.on .hx{opacity:1;transform:none}
+.hx[data-n]::after{content:attr(data-n);position:absolute;top:-13px;left:-13px;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--ink);font:700 14px/26px Archivo,sans-serif;text-align:center;box-shadow:0 2px 0 #090909}
+.cf-txt .notes li{position:relative}
+.notes .nb{position:absolute;left:-13px;top:0;width:22px;height:22px;border-radius:50%;background:var(--c);color:var(--ink);font:700 12px/22px Archivo,sans-serif;text-align:center}
+.cf-txt .notes li{padding-left:22px}
+
 .rec.mini{padding:20px 22px!important;padding-right:clamp(24px,26%,160px)!important;margin:0}
 .rec.mini .s{font-size:clamp(24px,2.6vw,32px)}
 .rec.mini::after{font-size:clamp(120px,12vw,180px)}
@@ -1099,6 +1119,8 @@ p{margin:0;max-width:68ch}
 .hl em{position:absolute;left:0;bottom:calc(100% + 6px);white-space:nowrap;background:var(--c);color:var(--ink);font:700 12px/1 Archivo,sans-serif;font-style:normal;padding:6px 8px;border-radius:999px}
 .hl.down em{bottom:auto;top:calc(100% + 6px)}
 .hl.on{opacity:1;transform:none}
+.seg.marks{margin:4px 0 0;justify-self:start}
+#bA[aria-pressed=true]{background:var(--pink);color:var(--ink)}#bB[aria-pressed=true]{background:var(--lime);color:var(--ink)}
 #hlA{--c:var(--pink);left:3.6%;top:26.2%;width:26%;height:8.8%}
 #hlB{--c:var(--lime);left:3.6%;top:78.6%;width:30%;height:13%}
 .notes ul{margin:0;padding:0;display:grid;gap:20px}
@@ -1406,8 +1428,8 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
       <p class="intro">Conecto pesquisa com usuários, regras de negócio e UX/UI para transformar problemas complexos em jornadas claras.</p>
       <div class="acts">
         <a class="btn primary" href="assets/Carlos-Menezes-Curriculo-Product-Designer.pdf" download="Carlos-Menezes-Curriculo-Product-Designer.pdf">Baixar currículo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20H19V18H5M19 9H15V3H9V9H5L12 16L19 9Z"/></svg></a>
-        <a class="tlink" href="#experiencia">Ver o percurso <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4H13V16L18.5 10.5L19.92 11.92L12 19.84L4.08 11.92L5.50 10.5L11 16V4Z"/></svg></a>
       </div>
+      <nav class="jump" aria-label="Nesta página"><span class="jump__t">Ir para</span><a href="#experiencia">Experiência</a><a href="#competencias">Competências</a><a href="#formacao">Formação</a><a href="#recomendacoes">Recomendações</a></nav>
     </div>
     <figure class="plate" id="plate">
       <div class="photo" id="photo"><img width="1000" height="1334" loading="eager" fetchpriority="high" decoding="async" src="assets/img/a40bc87aeab6.webp" alt="Carlos Menezes, de camiseta verde, em frente a um letreiro de neon com o logo do Figma"></div>
@@ -1594,8 +1616,8 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 </div>
 <div>
 <div role="region" class="pscroll" tabindex="0" aria-label="Tela da proposta; role para ver a home inteira"><img width="750" height="2354" loading="lazy" decoding="async" id="altImg" src="assets/img/b29fa9eacd75.webp" alt="Proposta 1, card em destaque"></div>
-<div style="margin-top:16px"><div class="seg tabs" role="group" aria-label="Proposta exibida" id="alts"><button aria-pressed="true" data-i="0">1</button><button aria-pressed="false" data-i="1">2</button><button aria-pressed="false" data-i="2">3</button></div></div>
-<p style="margin-top:12px"><b id="altT">1 · Card em destaque</b><br><span class="cap" id="altC">Cards brancos e ícones coloridos. A ativação ganha um card destacado. Role dentro da tela, para cima ou para baixo, para ver a home inteira.</span></p><ul class="vw" id="altW" aria-label="Palavras escolhidas pelos participantes"></ul><p class="cap" id="altN" style="margin-top:8px"></p><p class="cap" style="margin-top:4px">Em destaque, palavras escolhidas por mais de um participante.</p>
+<div style="margin-top:16px"><div class="seg tabs" role="group" aria-label="Proposta exibida" id="alts"><button aria-pressed="true" data-i="0" aria-label="Proposta 1: card em destaque">1</button><button aria-pressed="false" data-i="1" aria-label="Proposta 2: carrossel de atalhos">2</button><button aria-pressed="false" data-i="2" aria-label="Proposta 3: cards coloridos">3</button></div></div>
+<p style="margin-top:12px"><b id="altT">1 · Card em destaque</b><br><span class="cap" id="altC">Cards brancos e ícones coloridos. A ativação ganha um card destacado. Role dentro da tela, para cima ou para baixo, para ver a home inteira.</span></p><ul class="vw" id="altW" aria-label="Palavras escolhidas pelos participantes"></ul><p class="cap" id="altN" style="margin-top:8px"></p><p class="cap" style="margin-top:4px">Com ✓ e em destaque, palavras escolhidas por mais de um participante.</p>
 </div>
 </div></section>
 
@@ -1728,13 +1750,13 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 <p>O resgate tinha sido registrado. O problema era encontrá-lo. Propus duas mudanças: uma na saída da confirmação e outra na forma como a lista de operações abria.</p></div>
 <button class="btn primary" id="tdF" aria-pressed="false">Mostrar os pontos de atrito</button></div>
 <div class="chg2" id="tdChg">
-<figure class="panel cf"><div class="cf-shot"><img width="600" height="1299" loading="lazy" decoding="async" class="tdimg " src="assets/img/c228838b13ce.webp" alt="Confirmação do agendamento"><div class="hx" style="--c:var(--pink);left:4%;top:57.4%;width:92%;height:7.1%"></div><div class="hx" style="--c:var(--lime);left:8.3%;top:90.9%;width:83.3%;height:4.9%"></div></div>
+<figure class="panel cf"><div class="cf-shot"><img width="600" height="1299" loading="lazy" decoding="async" class="tdimg " src="assets/img/c228838b13ce.webp" alt="Confirmação do agendamento"><div class="hx" data-n="1" aria-hidden="true" style="--c:var(--pink);left:4%;top:57.4%;width:92%;height:7.1%"></div><div class="hx" data-n="2" aria-hidden="true" style="--c:var(--lime);left:8.3%;top:90.9%;width:83.3%;height:4.9%"></div></div>
 <div class="cf-txt"><span class="pill" style="background:#b9bdc6;justify-self:start">Confirmação</span>
-<div class="notes"><ul><li style="--c:var(--pink)"><b>Orientação sem caminho</b><span class="mut">“Acompanhe seu agendamento em Consultas” indicava o lugar, mas não levava até ele.</span></li><li style="--c:var(--lime)"><b>Único botão: “Fechar”</b><span class="mut">A ação disponível devolvia o investidor ao início, longe da consulta.</span></li></ul></div>
+<div class="notes"><ul><li style="--c:var(--pink)"><span class="nb" aria-hidden="true">1</span><b>Orientação sem caminho</b><span class="mut">“Acompanhe seu agendamento em Consultas” indicava o lugar, mas não levava até ele.</span></li><li style="--c:var(--lime)"><span class="nb" aria-hidden="true">2</span><b>Único botão: “Fechar”</b><span class="mut">A ação disponível devolvia o investidor ao início, longe da consulta.</span></li></ul></div>
 <div class="prop"><small>Mudança proposta</small><b>Um atalho para a consulta</b><span class="mut">Ao confirmar o agendamento, um atalho levaria direto à operação em Consulta.</span></div></div></figure>
-<figure class="panel cf"><div class="cf-shot"><img width="600" height="1299" loading="lazy" decoding="async" class="tdimg " src="assets/img/aded59896146.webp" alt="Lista inicial de operações"><div class="hx" style="--c:var(--pink);left:8%;top:20.8%;width:84%;height:39.7%"></div><div class="hx" style="--c:var(--lime);left:89.3%;top:6.2%;width:10%;height:4.6%"></div></div>
+<figure class="panel cf"><div class="cf-shot"><img width="600" height="1299" loading="lazy" decoding="async" class="tdimg " src="assets/img/aded59896146.webp" alt="Lista inicial de operações"><div class="hx" data-n="1" aria-hidden="true" style="--c:var(--pink);left:8%;top:20.8%;width:84%;height:39.7%"></div><div class="hx" data-n="2" aria-hidden="true" style="--c:var(--lime);left:89.3%;top:6.2%;width:10%;height:4.6%"></div></div>
 <div class="cf-txt"><span class="pill" style="background:#b9bdc6;justify-self:start">Lista de operações</span>
-<div class="notes"><ul><li style="--c:var(--pink)"><b>Lista inicial</b><span class="mut">A aba “Operações” abria com investimentos. O resgate não estava ali.</span></li><li style="--c:var(--lime)"><b>Filtro como passagem obrigatória</b><span class="mut">O ícone no canto era o único caminho até o resgate.</span></li></ul></div>
+<div class="notes"><ul><li style="--c:var(--pink)"><span class="nb" aria-hidden="true">1</span><b>Lista inicial</b><span class="mut">A aba “Operações” abria com investimentos. O resgate não estava ali.</span></li><li style="--c:var(--lime)"><span class="nb" aria-hidden="true">2</span><b>Filtro como passagem obrigatória</b><span class="mut">O ícone no canto era o único caminho até o resgate.</span></li></ul></div>
 <div class="prop"><small>Mudança proposta</small><b>Resgates junto dos investimentos</b><span class="mut">Os resgates já apareceriam na lista. O filtro passaria a refinar a busca depois de o investidor ver suas movimentações.</span></div></div></figure>
 </div>
 <p class="mut" style="margin-top:24px">As duas mudanças são recomendações da avaliação. O trabalho de interface e engenharia para implementá-las ficou fora deste projeto. Não há registro de teste ou métrica posterior dessa tarefa.</p>
@@ -1854,7 +1876,7 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 <div class="phone sc" id="ph"><div class="in"><img width="360" height="1114" loading="lazy" decoding="async" src="assets/img/3313a877670e.webp" alt="Tela inicial testada, com o carrossel de Minha conta e os botões do rodapé"><div class="hl" id="hlA"><em>Atalho testado</em></div><div class="hl down" id="hlB" style="--c:var(--lime)"><em>Rodapé</em></div></div></div>
 <div class="txt notes"><h3 class="disp3">O atalho, não</h3>
 <p class="mut">Na tela testada, o atalho ficava em um carrossel dentro de “Minha conta”, junto de ações como Pix e transferência. Onde você procuraria as vantagens do cartão?</p>
-<button class="btn primary" id="bR">Revelar o atalho</button>
+<div class="seg marks" role="group" aria-label="Marcações na tela testada"><button type="button" id="bA" aria-pressed="false" aria-controls="ph">Atalho testado</button><button type="button" id="bB" aria-pressed="false" aria-controls="ph">Rodapé</button></div>
 <ul>
 <li id="nA" style="--c:var(--pink)"><b>Carrossel de “Minha conta”</b><span class="mut">O atalho dividia espaço com ações da conta. Uma hipótese era que esse agrupamento levasse a pessoa a procurar recursos do cartão em outro lugar.</span></li>
 <li id="nB" style="--c:var(--lime)"><b>Rodapé da tela inicial</b><span class="mut">Os botões do rodapé tinham mais destaque visual. Recomendei manter o acesso ao portal ali.</span></li>
@@ -2143,7 +2165,7 @@ const ro=new ResizeObserver(draw);ro.observe(jc);pick(3);
 const ALT=[['assets/img/b29fa9eacd75.webp','1 · Card em destaque','Cards brancos e ícones coloridos. A ativação ganha um card destacado.'],['assets/img/3fdaae3c49d3.webp','2 · Carrossel de atalhos','Cards brancos e ícones turquesa. A ativação entra no carrossel de atalhos.'],['assets/img/84cb3f17abb3.webp','3 · Cards coloridos','Cards coloridos. A ativação também ganha um card destacado.']];
 const WORDS=[['amigável*','confortável','criativo','divertido','inovador','objetivo'],['amigável','confortável','criativo*','desafiador','divertido','eficiente','familiar','inovador','objetivo*','organizado','sofisticado*'],['amigável*','claro','confortável','consistente','criativo','divertido','eficiente*','inovador','organizado*']];
 const WNOTE=['A versão com menos palavras escolhidas.','O carrossel foi elogiado por todos os participantes.','Os cards coloridos tiveram a reação mais positiva.'];
-const setW=i=>{const ul=document.getElementById('altW');ul.innerHTML=WORDS[i].map(w=>`<li class="${w.endsWith('*')?'on':''}">${w.replace('*','')}</li>`).join('');document.getElementById('altN').textContent=WNOTE[i];};setW(0);
+const setW=i=>{const ul=document.getElementById('altW');ul.innerHTML=WORDS[i].map(w=>w.endsWith('*')?`<li class="on"><span aria-hidden="true">✓ </span>${w.replace('*','')}<span class="sr-only">, escolhida por mais de um participante</span></li>`:`<li>${w}</li>`).join('');document.getElementById('altN').textContent=WNOTE[i];};setW(0);
 const alts=$('#alts'),ai=$('#altImg'),sc=ai.parentElement;
 alts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;alts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  ai.src=ALT[i][0];ai.alt='Proposta '+ALT[i][1];$('#altT').textContent=ALT[i][1];$('#altC').textContent=ALT[i][2]+' Role dentro da tela, para cima ou para baixo, para ver a home inteira.';setW(i);});
@@ -2192,12 +2214,10 @@ vT.onclick=()=>setV('t');vP.onclick=()=>setV('p');setV('t');
 const cmp=$('#cmp'),rg=cmp.querySelector('input');
 rg.oninput=()=>{cmp.style.setProperty('--p',rg.value+'%');const v=+rg.value;rg.setAttribute('aria-valuetext',v>=100?'Só a tela de antes':v<=0?'Só a tela de depois':v+'% da tela de antes visível');};
 
-const ph=$('#ph'),hlA=$('#hlA'),hlB=$('#hlB'),bR=$('#bR'),nA=$('#nA'),nB=$('#nB'),nC=$('#nC');let s=0;
-const lab=['Revelar o atalho','Mostrar o rodapé','Esconder marcações'];
-const setS=k=>{s=k;hlA.classList.toggle('on',k>=1);hlB.classList.toggle('on',k===2);bR.textContent=lab[k];
-nA.style.opacity=k===0||k>=1?1:.4;nB.style.opacity=k===0||k===2?1:.4;nC.style.opacity=k===0?1:.4;
-if(k===1)ph.scrollTo({top:0});if(k===2)ph.scrollTo({top:ph.scrollHeight});};
-bR.onclick=()=>setS((s+1)%3);setS(0);
+const ph=$('#ph'),hlA=$('#hlA'),hlB=$('#hlB'),bA=$('#bA'),bB=$('#bB');
+// cada botão liga e desliga a própria marcação; o estado fica no botão (aria-pressed)
+const mark=(b,hl,end)=>{b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);hl.classList.toggle('on',on);if(on)ph.scrollTo({top:end?ph.scrollHeight:0});};};
+mark(bA,hlA,false);mark(bB,hlB,true);
 
 const air=$('#air'),aT=$('#aT'),aP=$('#aP');
 const setA=v=>{air.dataset.v=v;aT.setAttribute('aria-pressed',v==='t');aP.setAttribute('aria-pressed',v==='p');aT.classList.toggle('o',v==='t');aP.classList.toggle('o',v==='p');};

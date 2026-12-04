@@ -94,6 +94,31 @@ document.addEventListener('click', e => {
 
 { const st = savedTheme(); if (st) applyTheme(st); else { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; paintToggles(); } }
 afterMount();
+// ampliador nas capturas usadas como evidência nos cases
+if (CASES.includes(cur)) {
+  let dz = document.querySelector('dialog.zoom');
+  if (!dz) {
+    dz = document.createElement('dialog'); dz.className = 'zoom'; dz.setAttribute('aria-label', 'Imagem ampliada');
+    dz.innerHTML = '<button class="zoom__x" type="button" aria-label="Fechar">×</button><img alt=""><p class="zoom__c"></p>';
+    document.body.appendChild(dz);
+    dz.querySelector('.zoom__x').addEventListener('click', () => dz.close());
+    dz.addEventListener('click', e => { if (e.target === dz) dz.close(); });
+  }
+  const zi = dz.querySelector('img'), zc = dz.querySelector('.zoom__c');
+  const open = i => { zi.src = i.currentSrc || i.src; zi.alt = i.alt; zc.textContent = i.alt; dz.showModal(); };
+  document.querySelectorAll('.shot > img, .shot .frame img, .shot2 img, .cf-shot img, .pw .frame img, .mom .frame img').forEach(i => {
+    if (i.closest('[data-zoom], .pscroll, .phone.sc, button, [role=region][tabindex]:not(.scr3):not(.ins3)') || !i.alt || i.classList.contains('m')) return;
+    if (+i.getAttribute('height') > 2.9 * +i.getAttribute('width')) return; // telas longas já rolam no próprio quadro
+    const box = i.parentElement;
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'zbtn'; b.setAttribute('aria-label', 'Ampliar: ' + i.alt); b.title = 'Ampliar';
+    b.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Zm.5-7H9v2H7v1h2v2h1v-2h2V9h-2V7Z"/></svg>';
+    b.addEventListener('click', e => { e.stopPropagation(); open(i); });
+    i.classList.add('zimg'); i.addEventListener('click', () => open(i));
+    box.appendChild(b);
+  });
+}
 if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView({block: 'start'})); }
 }
 """

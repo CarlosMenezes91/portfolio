@@ -108,6 +108,21 @@ main[tabindex="-1"]:focus{outline:none}
 .tldr__go{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font:700 15px/1.4 Archivo,sans-serif;color:var(--fg);text-decoration:underline;text-underline-offset:4px}
 .tldr__go:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
 @media(max-width:900px){.tldr__g{grid-template-columns:1fr;gap:16px}}
+.zoom{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;overflow:visible}
+.zoom::backdrop{background:rgba(9,9,9,.86)}
+.zoom img{display:block;max-width:min(94vw,1400px);max-height:88vh;width:auto;height:auto;border-radius:8px}
+.zoom p{margin:12px 0 0;color:#f4f1db;font:400 14px Archivo,sans-serif;max-width:none}
+.zoom__x{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:999px;border:3px solid #858585;background:#1c2027;color:#f4f1db;font:700 22px/1 Archivo,sans-serif;cursor:pointer}
+.zbtn{position:absolute;right:8px;bottom:8px;z-index:3;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(16,18,22,.82);color:#f4f1db;cursor:zoom-in;opacity:.85;transition:opacity .15s}
+.zbtn:hover,.zbtn:focus-visible{opacity:1}
+.zbtn .ic{width:20px;height:20px;vertical-align:0}
+.zbtn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.zimg{cursor:zoom-in}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.jump__t{font:600 13px/1.4 Archivo,sans-serif;color:var(--muted);margin-right:4px}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;color:var(--fg);font:600 14px/1 Archivo,sans-serif;text-decoration:none}
+.jump a:hover{border-color:var(--fg)}
+.jump a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cm-menu a{white-space:nowrap;flex:none}
 @media(max-width:390px){.cm-top__in{gap:8px}.cm-menu{gap:10px}}
@@ -284,6 +299,11 @@ table,tbody,tr,td{display:block}thead{display:none}td{padding:6px 0;border:0}tr{
 .prop{display:grid;gap:4px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--fg) 6%,transparent);box-shadow:inset 4px 0 0 var(--case);font-size:15px;line-height:1.45}
 .prop small{font:700 13px Archivo,sans-serif;color:var(--accent-text)}
 .chg2.on .hx{opacity:1;transform:none}
+.hx[data-n]::after{content:attr(data-n);position:absolute;top:-13px;left:-13px;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--ink);font:700 14px/26px Archivo,sans-serif;text-align:center;box-shadow:0 2px 0 #090909}
+.cf-txt .notes li{position:relative}
+.notes .nb{position:absolute;left:-13px;top:0;width:22px;height:22px;border-radius:50%;background:var(--c);color:var(--ink);font:700 12px/22px Archivo,sans-serif;text-align:center}
+.cf-txt .notes li{padding-left:22px}
+
 .rec.mini{padding:20px 22px!important;padding-right:clamp(24px,26%,160px)!important;margin:0}
 .rec.mini .s{font-size:clamp(24px,2.6vw,32px)}
 .rec.mini::after{font-size:clamp(120px,12vw,180px)}
@@ -482,13 +502,13 @@ td[data-l]::before{content:attr(data-l);display:block;font:600 12px/1.3 Archivo,
 <p>O resgate tinha sido registrado. O problema era encontrá-lo. Propus duas mudanças: uma na saída da confirmação e outra na forma como a lista de operações abria.</p></div>
 <button class="btn primary" id="tdF" aria-pressed="false">Mostrar os pontos de atrito</button></div>
 <div class="chg2" id="tdChg">
-<figure class="panel cf"><div class="cf-shot"><img width="600" height="1299" loading="lazy" decoding="async" class="tdimg " src="/assets/img/c228838b13ce.webp" alt="Confirmação do agendamento"><div class="hx" style="--c:var(--pink);left:4%;top:57.4%;width:92%;height:7.1%"></div><div class="hx" style="--c:var(--lime);left:8.3%;top:90.9%;width:83.3%;height:4.9%"></div></div>
+<figure class="panel cf"><div class="cf-shot"><img width="600" height="1299" loading="lazy" decoding="async" class="tdimg " src="/assets/img/c228838b13ce.webp" alt="Confirmação do agendamento"><div class="hx" data-n="1" aria-hidden="true" style="--c:var(--pink);left:4%;top:57.4%;width:92%;height:7.1%"></div><div class="hx" data-n="2" aria-hidden="true" style="--c:var(--lime);left:8.3%;top:90.9%;width:83.3%;height:4.9%"></div></div>
 <div class="cf-txt"><span class="pill" style="background:#b9bdc6;justify-self:start">Confirmação</span>
-<div class="notes"><ul><li style="--c:var(--pink)"><b>Orientação sem caminho</b><span class="mut">“Acompanhe seu agendamento em Consultas” indicava o lugar, mas não levava até ele.</span></li><li style="--c:var(--lime)"><b>Único botão: “Fechar”</b><span class="mut">A ação disponível devolvia o investidor ao início, longe da consulta.</span></li></ul></div>
+<div class="notes"><ul><li style="--c:var(--pink)"><span class="nb" aria-hidden="true">1</span><b>Orientação sem caminho</b><span class="mut">“Acompanhe seu agendamento em Consultas” indicava o lugar, mas não levava até ele.</span></li><li style="--c:var(--lime)"><span class="nb" aria-hidden="true">2</span><b>Único botão: “Fechar”</b><span class="mut">A ação disponível devolvia o investidor ao início, longe da consulta.</span></li></ul></div>
 <div class="prop"><small>Mudança proposta</small><b>Um atalho para a consulta</b><span class="mut">Ao confirmar o agendamento, um atalho levaria direto à operação em Consulta.</span></div></div></figure>
-<figure class="panel cf"><div class="cf-shot"><img width="600" height="1299" loading="lazy" decoding="async" class="tdimg " src="/assets/img/aded59896146.webp" alt="Lista inicial de operações"><div class="hx" style="--c:var(--pink);left:8%;top:20.8%;width:84%;height:39.7%"></div><div class="hx" style="--c:var(--lime);left:89.3%;top:6.2%;width:10%;height:4.6%"></div></div>
+<figure class="panel cf"><div class="cf-shot"><img width="600" height="1299" loading="lazy" decoding="async" class="tdimg " src="/assets/img/aded59896146.webp" alt="Lista inicial de operações"><div class="hx" data-n="1" aria-hidden="true" style="--c:var(--pink);left:8%;top:20.8%;width:84%;height:39.7%"></div><div class="hx" data-n="2" aria-hidden="true" style="--c:var(--lime);left:89.3%;top:6.2%;width:10%;height:4.6%"></div></div>
 <div class="cf-txt"><span class="pill" style="background:#b9bdc6;justify-self:start">Lista de operações</span>
-<div class="notes"><ul><li style="--c:var(--pink)"><b>Lista inicial</b><span class="mut">A aba “Operações” abria com investimentos. O resgate não estava ali.</span></li><li style="--c:var(--lime)"><b>Filtro como passagem obrigatória</b><span class="mut">O ícone no canto era o único caminho até o resgate.</span></li></ul></div>
+<div class="notes"><ul><li style="--c:var(--pink)"><span class="nb" aria-hidden="true">1</span><b>Lista inicial</b><span class="mut">A aba “Operações” abria com investimentos. O resgate não estava ali.</span></li><li style="--c:var(--lime)"><span class="nb" aria-hidden="true">2</span><b>Filtro como passagem obrigatória</b><span class="mut">O ícone no canto era o único caminho até o resgate.</span></li></ul></div>
 <div class="prop"><small>Mudança proposta</small><b>Resgates junto dos investimentos</b><span class="mut">Os resgates já apareceriam na lista. O filtro passaria a refinar a busca depois de o investidor ver suas movimentações.</span></div></div></figure>
 </div>
 <p class="mut" style="margin-top:24px">As duas mudanças são recomendações da avaliação. O trabalho de interface e engenharia para implementá-las ficou fora deste projeto. Não há registro de teste ou métrica posterior dessa tarefa.</p>
@@ -605,6 +625,31 @@ document.addEventListener('click', e => {
 
 { const st = savedTheme(); if (st) applyTheme(st); else { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; paintToggles(); } }
 afterMount();
+// ampliador nas capturas usadas como evidência nos cases
+if (CASES.includes(cur)) {
+  let dz = document.querySelector('dialog.zoom');
+  if (!dz) {
+    dz = document.createElement('dialog'); dz.className = 'zoom'; dz.setAttribute('aria-label', 'Imagem ampliada');
+    dz.innerHTML = '<button class="zoom__x" type="button" aria-label="Fechar">×</button><img alt=""><p class="zoom__c"></p>';
+    document.body.appendChild(dz);
+    dz.querySelector('.zoom__x').addEventListener('click', () => dz.close());
+    dz.addEventListener('click', e => { if (e.target === dz) dz.close(); });
+  }
+  const zi = dz.querySelector('img'), zc = dz.querySelector('.zoom__c');
+  const open = i => { zi.src = i.currentSrc || i.src; zi.alt = i.alt; zc.textContent = i.alt; dz.showModal(); };
+  document.querySelectorAll('.shot > img, .shot .frame img, .shot2 img, .cf-shot img, .pw .frame img, .mom .frame img').forEach(i => {
+    if (i.closest('[data-zoom], .pscroll, .phone.sc, button, [role=region][tabindex]:not(.scr3):not(.ins3)') || !i.alt || i.classList.contains('m')) return;
+    if (+i.getAttribute('height') > 2.9 * +i.getAttribute('width')) return; // telas longas já rolam no próprio quadro
+    const box = i.parentElement;
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'zbtn'; b.setAttribute('aria-label', 'Ampliar: ' + i.alt); b.title = 'Ampliar';
+    b.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Zm.5-7H9v2H7v1h2v2h1v-2h2V9h-2V7Z"/></svg>';
+    b.addEventListener('click', e => { e.stopPropagation(); open(i); });
+    i.classList.add('zimg'); i.addEventListener('click', () => open(i));
+    box.appendChild(b);
+  });
+}
 if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) requestAnimationFrame(() => el.scrollIntoView({block: 'start'})); }
 }
 </script>
