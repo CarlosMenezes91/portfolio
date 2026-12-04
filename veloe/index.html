@@ -100,6 +100,14 @@ main[tabindex="-1"]:focus{outline:none}
 @media(max-width:1100px){.swipe-hint{display:block}}
 [role=region][tabindex="0"]:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.phone.sc{scroll-behavior:auto}}
+.tldr{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:16px}
+.tldr__t{font:700 13px/1.4 Archivo,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text)}
+.tldr__g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;max-width:960px}
+.tldr__g h3{margin:0 0 6px;font:700 15px/1.4 Archivo,sans-serif}
+.tldr__g p{margin:0;font:400 16px/1.55 Archivo,sans-serif;max-width:none}
+.tldr__go{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font:700 15px/1.4 Archivo,sans-serif;color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+.tldr__go:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+@media(max-width:900px){.tldr__g{grid-template-columns:1fr;gap:16px}}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cm-menu a{white-space:nowrap;flex:none}
 @media(max-width:390px){.cm-top__in{gap:8px}.cm-menu{gap:10px}}
@@ -378,6 +386,14 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 <div><dt>Métodos</dt><dd><ul class="mlist"><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.54 23H7C5.9 23 5 22.11 5 21V3C5 1.89 5.89 1 7 1H17C18.1 1 19 1.89 19 3V13C18.3 13 17.63 13.13 17 13.35V5H7V19H13C13 20.54 13.58 21.94 14.54 23ZM17.75 22.16L15 19.16L16.16 18L17.75 19.59L21.34 16L22.5 17.410L17.75 22.16Z"/></svg></span>Teste de usabilidade</li><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.04 13.13C21.18 13.13 21.31 13.19 21.42 13.3L22.7 14.58C22.92 14.79 22.92 15.14 22.7 15.35L21.7 16.35L19.65 14.3L20.65 13.3C20.76 13.19 20.9 13.13 21.04 13.13ZM19.07 14.88L21.12 16.93L15.06 23H13V20.94L19.07 14.88ZM3 7V5H5V4C5 2.89 5.9 2 7 2H13V9L15.5 7.5L18 9V2H19C20.05 2 21 2.95 21 4V10L11 20V22H7C5.95 22 5 21.050 5 20V19H3V17H5V13H3V11H5V7H3ZM5 7H7V5H5V7ZM5 11V13H7V11H5ZM5 17V19H7V17H5Z"/></svg></span>Diário de uso</li><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1C7 1 3 5 3 10V17C3 17.7956 3.31607 18.5587 3.87868 19.1213C4.44129 19.6839 5.20435 20 6 20H9V12H5V10C5 8.14348 5.7375 6.36301 7.05025 5.05025C8.36301 3.7375 10.1435 3 12 3C13.8565 3 15.637 3.7375 16.9497 5.05025C18.2625 6.36301 19 8.14348 19 10V12H15V20H19V21H12V23H18C18.7956 23 19.5587 22.6839 20.1213 22.1213C20.6839 21.5587 21 20.7956 21 20V10C21 5 16.97 1 12 1Z"/></svg></span>Escuta de chamadas</li><li><span class="plate sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 9C12.79 9 13.55 9.31 14.12 9.87C14.68 10.44 15 11.20 15 12C15 12.79 14.68 13.55 14.12 14.12C13.55 14.68 12.79 15 12 15C11.20 15 10.44 14.68 9.87 14.12C9.31 13.55 9 12.79 9 12C9 11.20 9.31 10.44 9.87 9.87C10.44 9.31 11.20 9 12 9ZM12 4.5C17 4.5 21.27 7.61 23 12C21.27 16.39 17 19.5 12 19.5C7 19.5 2.73 16.39 1 12C2.73 7.61 7 4.5 12 4.5ZM3.18 12C4.83 15.36 8.24 17.5 12 17.5C15.76 17.5 19.17 15.36 20.82 12C19.17 8.64 15.76 6.5 12 6.5C8.24 6.5 4.83 8.64 3.18 12Z"/></svg></span>Teste de percepção</li></ul></dd></div>
 <div><dt>Habilidades</dt><dd>Pesquisa com usuários e arquitetura da informação</dd></div>
 </dl>
+<section class="tldr" aria-labelledby="tldr-t">
+<h2 class="tldr__t" id="tldr-t">Em resumo</h2>
+<div class="tldr__g">
+<div><h3>O que descobri</h3><p>As pessoas procuravam a ativação em “Minha conta”, não no card “Meus produtos”. Cruzando teste, diário de uso e escuta de chamadas, apareceram três situações: não sabiam que precisavam ativar, não achavam a função ou a opção estava escondida por uma regra do app.</p></div>
+<div><h3>O que recomendei</h3><p>Chamar a ação de “Ativar adesivo” em todos os canais e nomear a tarefa na home, com um atalho e um aviso de chegada do adesivo.</p></div>
+</div>
+<a class="tldr__go" href="#decisao">Ver a decisão final <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16V4z"/></svg></a>
+</section>
 <figure style="margin:0;display:grid;gap:12px">
 <div class="stagebox"><img width="750" height="1575" loading="lazy" decoding="async" src="/assets/img/7b85806097da.webp" alt="Proposta de home com o atalho Ativar adesivo"><img width="375" height="667" loading="eager" decoding="async" src="/assets/img/0a5f3fec6e8f.webp" alt="Aviso Seu adesivo chegou com o botão Ativar agora"></div>
 <figcaption class="cap">Proposta de home com o atalho “Ativar adesivo” e o aviso de chegada do adesivo</figcaption>
