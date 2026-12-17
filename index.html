@@ -229,7 +229,6 @@ a{color:inherit}
 .case:last-child{border-bottom:1px solid var(--cm-line-control)}
 .cover{position:relative;aspect-ratio:16/10;border-radius:var(--cm-radius-media);border:3px solid var(--cm-edge);overflow:hidden;display:flex;align-items:flex-end;padding:24px;transition:transform .2s,box-shadow .2s;container-type:inline-size}
 .case:hover .cover{transform:translateY(-4px);box-shadow:0 4px 0 var(--cm-edge)}
-.cover b{font-family:var(--display);font-weight:400;font-size:22cqw;line-height:.85;letter-spacing:-.01em}
 .cover i{position:absolute;right:4%;top:-6%;font-family:var(--display);font-style:normal;font-size:60cqw;line-height:1;opacity:.9}
 .c-veloe{background:var(--cm-azul);color:var(--cm-on-neon)}.c-veloe i{color:var(--cm-rosa)}
 .c-b3{background:var(--cm-lima);color:var(--cm-on-neon)}.c-b3 i{color:var(--cm-rosa)}
@@ -273,19 +272,16 @@ a{color:inherit}
 .sort button:focus-visible{outline:3px solid var(--cm-focus);outline-offset:2px}
 .cases{display:grid}
 .cover{display:block;padding:0}
-.cover b{position:absolute;left:20px;bottom:16px;z-index:2;font-size:17cqw}
 .cover i{position:absolute;left:20px;right:auto;top:10px;z-index:2;font-size:24cqw;line-height:.8}
-.cover .shot{position:absolute;right:7%;top:11%;width:33%;border-radius:14px;overflow:hidden;border:3px solid var(--cm-on-neon);box-shadow:0 8px 0 var(--cm-on-neon);transform:rotate(6deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:1;background:#fff}
-.cover .shot img{display:block;width:100%}
-.case:hover .cover .shot{transform:rotate(2deg) translateY(-10px)}
+.cover .mock{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:1}
+.case:hover .cover .mock{transform:scale(1.03)}
 .tags li{font-weight:600}
-.c-b3 b{font-size:14.5cqw}
 main{overflow-x:clip}
 .out{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;font-size:15px;font-weight:600}
 .out span{font:700 12px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--cm-accent-text)}
 .meta.role{color:var(--cm-muted)}
 @media(max-width:760px){.sec-head .side{justify-items:start}}
-@media(prefers-reduced-motion:reduce){.cover .shot{transition:none}}
+@media(prefers-reduced-motion:reduce){.cover .mock{transition:none}}
 
 /* alvos de toque no topo */
 .cm-sig{min-height:44px;display:inline-flex;align-items:center}
@@ -346,7 +342,7 @@ main{overflow-x:clip}
 <div class="sec-head"><h2 id="h-cases" class="disp">Cases</h2><div class="side"><div class="sort" role="group" aria-label="Ordem dos cases"><button type="button" data-o="asc" aria-pressed="true">Mais antigo primeiro</button><button type="button" data-o="desc" aria-pressed="false">Mais recente primeiro</button></div></div></div>
 <div class="cases" id="caselist">
 <article class="case" data-sort="2021-01">
-<div class="cover c-veloe" aria-hidden="true"><b>Veloe</b><i>*</i><span class="shot"><img width="750" height="1575" loading="eager" decoding="async" src="/assets/img/7b85806097da.webp" alt=""></span></div>
+<div class="cover c-veloe" aria-hidden="true"><i>*</i><img class="mock" width="1584" height="990" loading="eager" decoding="async" src="/assets/img/764278d4ac09.webp" srcset="/assets/img/1fb5b1912220.webp 800w, /assets/img/764278d4ac09.webp 1584w" sizes="(max-width:760px) 100vw, 50vw" alt=""></div>
 <div class="info">
 <div class="top"><span class="meta n">01</span><span class="meta yr">2021</span></div>
 <h3 class="disp"><a href="/veloe/" data-go="veloe"><span class="sr-only">Veloe. </span>Onde estava a ativação do adesivo?</a></h3>
@@ -359,7 +355,7 @@ main{overflow-x:clip}
 </article>
 
 <article class="case" data-sort="2022-08">
-<div class="cover c-digio" aria-hidden="true"><b>Digio<br>One</b><i>*</i><span class="shot"><img width="360" height="1814" loading="eager" decoding="async" src="/assets/img/a7af6085ba02.webp" alt=""></span></div>
+<div class="cover c-digio" aria-hidden="true"><i>*</i><img class="mock" width="1584" height="990" loading="eager" decoding="async" src="/assets/img/fce69e48494a.webp" srcset="/assets/img/6632f3461145.webp 800w, /assets/img/fce69e48494a.webp 1584w" sizes="(max-width:760px) 100vw, 50vw" alt=""></div>
 <div class="info">
 <div class="top"><span class="meta n">02</span><span class="meta yr">2022</span></div>
 <h3 class="disp"><a href="/digioone/" data-go="digioone"><span class="sr-only">Digio One. </span>O valor precisa ser compreendido.</a></h3>
@@ -372,7 +368,7 @@ main{overflow-x:clip}
 </article>
 
 <article class="case" data-sort="2024-01">
-<div class="cover c-b3" aria-hidden="true"><b>Tesouro<br>Direto</b><i>*</i><span class="shot"><img width="600" height="1299" loading="eager" decoding="async" src="/assets/img/aded59896146.webp" alt=""></span></div>
+<div class="cover c-b3" aria-hidden="true"><i>*</i><img class="mock" width="1584" height="990" loading="eager" decoding="async" src="/assets/img/ee40ca5f0391.webp" srcset="/assets/img/b0cc1b41f41b.webp 800w, /assets/img/ee40ca5f0391.webp 1584w" sizes="(max-width:760px) 100vw, 50vw" alt=""></div>
 <div class="info">
 <div class="top"><span class="meta n">03</span><span class="meta yr">2024</span></div>
 <h3 class="disp"><a href="/tesouro/" data-go="tesouro"><span class="sr-only">Tesouro Direto. </span>O que justificava manter o app?</a></h3>

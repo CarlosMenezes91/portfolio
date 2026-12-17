@@ -39,6 +39,8 @@ def absolutize(html: str) -> str:
     html = html.replace("url(assets/", "url(/assets/")
     # caminhos dentro de scripts e atributos de dados (ex.: 'assets/img/x.webp')
     html = re.sub(r"""(['"`(=])assets/""", r"\1/assets/", html)
+    # demais candidatos de srcset (depois da vírgula)
+    html = re.sub(r'srcset="[^"]*"', lambda m: m.group(0).replace(", assets/", ", /assets/"), html)
     return html
 
 
