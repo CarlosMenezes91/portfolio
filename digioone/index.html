@@ -52,6 +52,11 @@ try{var t=localStorage.getItem('cm-theme');document.documentElement.dataset.them
 --cm-highlight:var(--cm-rosa);--cm-accent-text:var(--cm-rosa-escuro);--cm-route:var(--cm-azul-escuro);--cm-focus:var(--cm-azul-escuro);
 --cm-lime-text:var(--cm-lima-escuro);--cm-blue-text:var(--cm-azul-escuro);
 --cm-success:#216341;--cm-warning:#805600;--cm-error:#a12b32;--cm-info:var(--cm-azul-escuro)}
+/* Tema claro: marcas finas em lima (gráficos, legendas, faixas) usam a variante escura para manter 3:1 sobre névoa e painel */
+:root[data-theme=light] .pie path[fill="var(--cm-lima)"]{fill:var(--cm-lime-text)}
+:root[data-theme=light] .leg li[style*="--cm-lima"] i,:root[data-theme=light] .alegend span[style*="--cm-lima"]::before{background:var(--cm-lime-text)}
+:root[data-theme=light] .notes li[style*="--cm-lima"]{border-left-color:var(--cm-lime-text)}
+:root[data-theme=light] .area[style*="--cm-lima"] .fc{border-top-color:var(--cm-lime-text)}
 /* Modos Neon (Figma: Metropolis / Tokens, modos Neon Lima, Neon Rosa e Neon Azul). Aplique a classe no bloco: a cor vira o fundo e o conteúdo passa a carvão. Sem gráficos sobre rosa e azul. */
 .cm-neon-lima,.cm-neon-rosa,.cm-neon-azul{color-scheme:light;
 --cm-fg:var(--cm-carvao);--cm-panel:var(--cm-nevoa);--cm-muted:var(--cm-carvao-80);--cm-line-control:var(--cm-carvao);--cm-line-subtle:var(--cm-carvao-65);
@@ -65,7 +70,7 @@ background:var(--cm-bg);color:var(--cm-fg)}
 .cm-neon-azul{--cm-bg:var(--cm-azul);--cm-highlight:var(--cm-lima);--cm-station-on-current:var(--cm-azul)}
 /* Botão: cápsula com volume; foco indicado pelo volume na cor de foco */
 .btn{--v:6px;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 24px;border-radius:var(--cm-radius-full);border:3px solid var(--cm-edge);background:var(--cm-panel);color:var(--cm-fg);font:600 16px/1.4 Archivo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 var(--v) 0 var(--cm-edge);transform:translateY(calc(6px - var(--v)));transition:box-shadow var(--cm-ms),transform var(--cm-ms)}
-.btn.primary{background:var(--cm-lima);color:var(--cm-on-neon)}
+.btn.primary{background:var(--cm-action-bg);color:var(--cm-on-neon)}
 .btn:hover{--v:4px}.btn:active{--v:0px}
 .btn:focus-visible{outline:none;box-shadow:0 var(--v) 0 var(--cm-focus);border-color:var(--cm-focus)}
 .btn svg{width:18px;height:18px}
@@ -138,8 +143,10 @@ main[tabindex="-1"]:focus{outline:none}
 .cm-menu a{white-space:nowrap;flex:none}
 @media(max-width:390px){.cm-top__in{gap:8px}.cm-menu{gap:12px}}
 @media(max-width:359px){.cm-top__in{flex-wrap:wrap;row-gap:0;min-height:0;padding-block:4px}.cm-menu{flex:1 1 100%;justify-content:space-between}}
+@media(min-width:360px) and (max-width:400px){.cm-top .cm-top__in{gap:12px}.cm-top .cm-menu{gap:8px;flex:1 1 auto;justify-content:space-between}.cm-top .cm-menu a{padding-inline:0}}
 .ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em}
 .btn .ic{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){.btn{transform:none!important}.st>.stn.pop{transform:none!important}}
 </style>
 <style data-page="digio">
 /* VOICE: portfólio de Carlos, editorial e direto, primeira pessoa
@@ -298,7 +305,7 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 .prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;margin-top:48px}
 .prof .num{font:400 clamp(72px,9vw,112px)/.9 Anton,Impact,sans-serif;color:var(--case-text)}
 .prof p{margin:0}
-.bk{font-weight:700;color:var(--cm-fg);background:linear-gradient(transparent 58%,color-mix(in srgb,var(--case) 45%,transparent) 58%);padding:0 2px}
+.bk{font-weight:700;color:var(--cm-fg)}
 /* 02 */
 .moms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .mom{margin:0;padding:24px;display:grid;gap:16px;align-content:start}
@@ -478,7 +485,7 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 <p class="cap">Arraste para comparar antes e depois da troca.</p></div>
 </div>
 <div class="row2">
-<div class="phone sc" id="ph"><div class="in"><img width="360" height="1114" loading="lazy" decoding="async" src="/assets/img/3313a877670e.webp" alt="Tela inicial testada, com o carrossel de Minha conta e os botões do rodapé"><div class="hl" id="hlA"><em>Atalho testado</em></div><div class="hl down" id="hlB" style="--c:var(--cm-lima)"><em>Rodapé</em></div></div></div>
+<div class="phone sc" id="ph" tabindex="0" role="region" aria-label="Tela inicial do Digio. Role para comparar o atalho e o rodapé."><div class="in"><img width="360" height="1114" loading="lazy" decoding="async" src="/assets/img/3313a877670e.webp" alt="Tela inicial testada, com o carrossel de Minha conta e os botões do rodapé"><div class="hl" id="hlA"><em>Atalho testado</em></div><div class="hl down" id="hlB" style="--c:var(--cm-lima)"><em>Rodapé</em></div></div></div>
 <div class="txt notes"><h3 class="disp3">O atalho, não</h3>
 <p class="mut">Na tela testada, o atalho ficava em um carrossel dentro de “Minha conta”, junto de ações como Pix e transferência. Onde você procuraria as vantagens do cartão?</p>
 <div class="seg marks" role="group" aria-label="Marcações na tela testada"><button type="button" id="bA" aria-pressed="false" aria-controls="ph">Atalho testado</button><button type="button" id="bB" aria-pressed="false" aria-controls="ph">Rodapé</button></div>
@@ -553,7 +560,6 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 <div class="sh vol"><h3>Vantagens em assinaturas</h3>
 <div class="v t"><span class="chip g">Testado</span><span>Grade de 2 por 2: os quatro serviços ocupavam um bloco inteiro.</span><div class="subs g" aria-hidden="true"><span>Amazon Prime<small>3 meses grátis</small></span><span>Bloomberg<small>3 meses grátis</small></span><span>Prime Rappi<small>3 meses grátis</small></span><span>Skybox<small>36 meses grátis</small></span></div></div>
 <div class="v d"><span class="chip">No MVP</span><span>Os mesmos serviços em <mark>carrossel</mark>, em uma linha só.</span><div class="subs c" aria-hidden="true"><div><span>Amazon Prime<small>3 meses grátis</small></span><span>Bloomberg<small>3 meses grátis</small></span><span>Prime Rappi<small>3 meses grátis</small></span><span>Skybox<small>36 meses grátis</small></span></div></div></div></div></div>
-</div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -629,7 +635,13 @@ function afterMount() {
 
 document.addEventListener('click', e => {
   const top = e.target.closest('[data-top]');
-  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: SM()}); return; }
+  if (top) {
+    e.preventDefault();
+    document.querySelector('.cm-sig')?.focus({preventScroll: true});
+    history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({top: 0, behavior: SM()});
+    return;
+  }
   const cp = e.target.closest('[data-copy]');
   if (cp && cp.closest('.cm-contact')) {
     const out = cp.closest('.cm-contact').querySelector('.cm-copied');
@@ -646,7 +658,7 @@ document.addEventListener('click', e => {
   if ((name || 'home') !== cur) return; // outra página: o link segue o endereço real
   e.preventDefault();
   const el = anchor && document.getElementById(anchor);
-  if (el) { el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
+  if (el) { el.focus({preventScroll: true}); el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
   else window.scrollTo({top: 0, behavior: SM()});
 }, true);
 

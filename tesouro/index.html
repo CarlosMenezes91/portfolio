@@ -52,6 +52,11 @@ try{var t=localStorage.getItem('cm-theme');document.documentElement.dataset.them
 --cm-highlight:var(--cm-rosa);--cm-accent-text:var(--cm-rosa-escuro);--cm-route:var(--cm-azul-escuro);--cm-focus:var(--cm-azul-escuro);
 --cm-lime-text:var(--cm-lima-escuro);--cm-blue-text:var(--cm-azul-escuro);
 --cm-success:#216341;--cm-warning:#805600;--cm-error:#a12b32;--cm-info:var(--cm-azul-escuro)}
+/* Tema claro: marcas finas em lima (gráficos, legendas, faixas) usam a variante escura para manter 3:1 sobre névoa e painel */
+:root[data-theme=light] .pie path[fill="var(--cm-lima)"]{fill:var(--cm-lime-text)}
+:root[data-theme=light] .leg li[style*="--cm-lima"] i,:root[data-theme=light] .alegend span[style*="--cm-lima"]::before{background:var(--cm-lime-text)}
+:root[data-theme=light] .notes li[style*="--cm-lima"]{border-left-color:var(--cm-lime-text)}
+:root[data-theme=light] .area[style*="--cm-lima"] .fc{border-top-color:var(--cm-lime-text)}
 /* Modos Neon (Figma: Metropolis / Tokens, modos Neon Lima, Neon Rosa e Neon Azul). Aplique a classe no bloco: a cor vira o fundo e o conteúdo passa a carvão. Sem gráficos sobre rosa e azul. */
 .cm-neon-lima,.cm-neon-rosa,.cm-neon-azul{color-scheme:light;
 --cm-fg:var(--cm-carvao);--cm-panel:var(--cm-nevoa);--cm-muted:var(--cm-carvao-80);--cm-line-control:var(--cm-carvao);--cm-line-subtle:var(--cm-carvao-65);
@@ -65,7 +70,7 @@ background:var(--cm-bg);color:var(--cm-fg)}
 .cm-neon-azul{--cm-bg:var(--cm-azul);--cm-highlight:var(--cm-lima);--cm-station-on-current:var(--cm-azul)}
 /* Botão: cápsula com volume; foco indicado pelo volume na cor de foco */
 .btn{--v:6px;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 24px;border-radius:var(--cm-radius-full);border:3px solid var(--cm-edge);background:var(--cm-panel);color:var(--cm-fg);font:600 16px/1.4 Archivo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 var(--v) 0 var(--cm-edge);transform:translateY(calc(6px - var(--v)));transition:box-shadow var(--cm-ms),transform var(--cm-ms)}
-.btn.primary{background:var(--cm-lima);color:var(--cm-on-neon)}
+.btn.primary{background:var(--cm-action-bg);color:var(--cm-on-neon)}
 .btn:hover{--v:4px}.btn:active{--v:0px}
 .btn:focus-visible{outline:none;box-shadow:0 var(--v) 0 var(--cm-focus);border-color:var(--cm-focus)}
 .btn svg{width:18px;height:18px}
@@ -138,8 +143,10 @@ main[tabindex="-1"]:focus{outline:none}
 .cm-menu a{white-space:nowrap;flex:none}
 @media(max-width:390px){.cm-top__in{gap:8px}.cm-menu{gap:12px}}
 @media(max-width:359px){.cm-top__in{flex-wrap:wrap;row-gap:0;min-height:0;padding-block:4px}.cm-menu{flex:1 1 100%;justify-content:space-between}}
+@media(min-width:360px) and (max-width:400px){.cm-top .cm-top__in{gap:12px}.cm-top .cm-menu{gap:8px;flex:1 1 auto;justify-content:space-between}.cm-top .cm-menu a{padding-inline:0}}
 .ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em}
 .btn .ic{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){.btn{transform:none!important}.st>.stn.pop{transform:none!important}}
 </style>
 <style data-page="tesouro">
 /* VOICE: portfólio de Carlos, editorial e direto, primeira pessoa
@@ -268,7 +275,7 @@ table,tbody,tr,td{display:block}thead{display:none}td{padding:8px 0;border:0}tr{
 .path .frame{height:auto}
 .stagebox .tdimg{width:clamp(130px,22vw,300px);border-radius:16px;box-shadow:0 24px 48px rgba(16,18,22,.35);align-self:flex-start}
 .scr .tdimg{border-radius:12px}
-.smap{height:min(560px,calc(100vh - 240px));overflow-y:auto;border-radius:12px;background:var(--cm-bg);scrollbar-width:thin}
+.smap{height:clamp(240px,100vh - 240px,560px);overflow-y:auto;border-radius:12px;background:var(--cm-bg);scrollbar-width:thin}
 .smap img{display:block;width:100%;height:auto}
 .smap:focus-visible{outline:3px solid var(--cm-focus);outline-offset:3px}
 .td-bars .bar[style] i{background:var(--bc)}
@@ -289,7 +296,7 @@ table,tbody,tr,td{display:block}thead{display:none}td{padding:8px 0;border:0}tr{
 .scr{position:relative}
 .ins{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center}
 .ins .head{margin-bottom:0}.ins .seg{margin:24px 0 16px}
-.ins3{--sh:min(460px,calc(100vh - 300px));display:flex;justify-content:flex-end;gap:16px;align-items:flex-start}
+.ins3{--sh:clamp(288px,100vh - 300px,460px);display:flex;justify-content:flex-end;gap:16px;align-items:flex-start}
 .ins3 figure{margin:0;display:flex;flex-direction:column;gap:12px;flex:none;transition:opacity .3s}
 .ins3 figcaption{width:0;min-width:100%;font-size:14px;line-height:1.4}
 .shot2{position:relative;height:var(--sh);aspect-ratio:828/1792;border-radius:12px;box-shadow:0 0 0 4px var(--c,transparent),0 14px 32px -18px #000;transition:box-shadow .3s}
@@ -384,6 +391,8 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 .dibb p{font-size:16px;line-height:1.5}
 /* benchmark */
 .bm td,.bm th{text-align:left}
+@media(max-width:1100px){.panel.disc{grid-template-columns:minmax(0,1fr)}.panel.disc .smap{max-width:300px}}
+:root[data-theme=light] .td-bars .bar[style] i{background:var(--cm-lime-text)}
 .bm td:not(:first-child){white-space:nowrap}
 .yes,.no,.foot{display:inline-flex;align-items:center;gap:8px;font-weight:700}
 .yes::before,.no::before,.foot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
@@ -613,7 +622,13 @@ function afterMount() {
 
 document.addEventListener('click', e => {
   const top = e.target.closest('[data-top]');
-  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: SM()}); return; }
+  if (top) {
+    e.preventDefault();
+    document.querySelector('.cm-sig')?.focus({preventScroll: true});
+    history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({top: 0, behavior: SM()});
+    return;
+  }
   const cp = e.target.closest('[data-copy]');
   if (cp && cp.closest('.cm-contact')) {
     const out = cp.closest('.cm-contact').querySelector('.cm-copied');
@@ -630,7 +645,7 @@ document.addEventListener('click', e => {
   if ((name || 'home') !== cur) return; // outra página: o link segue o endereço real
   e.preventDefault();
   const el = anchor && document.getElementById(anchor);
-  if (el) { el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
+  if (el) { el.focus({preventScroll: true}); el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
   else window.scrollTo({top: 0, behavior: SM()});
 }, true);
 
