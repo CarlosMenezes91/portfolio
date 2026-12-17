@@ -464,9 +464,9 @@ section{padding-block:clamp(64px,8vw,112px)}
 .alegend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:var(--cm-radius-sm);margin-right:8px;vertical-align:-1px;background:var(--c)}
 /* experiência: linha vertical com estações */
 .route{padding:0 0 0 96px}
-.route::before{left:18px;top:24px;bottom:auto;height:var(--lh,100%);width:12px}
-.route .train{left:18px;top:24px;width:12px;transition:none}
-.route .knob{position:absolute;left:24px;top:24px;width:26px;height:26px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--cm-azul);border:3px solid var(--cm-on-neon);box-shadow:0 0 0 6px color-mix(in srgb,var(--cm-azul) 28%,transparent);z-index:0;pointer-events:none}
+.route::before{left:26px;top:24px;bottom:auto;height:var(--lh,100%);width:12px}
+.route .train{left:26px;top:24px;width:12px;transition:none}
+.route .knob{position:absolute;left:31px;top:24px;width:26px;height:26px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--cm-azul);border:3px solid var(--cm-on-neon);box-shadow:0 0 0 6px color-mix(in srgb,var(--cm-azul) 28%,transparent);z-index:0;pointer-events:none}
 .st{display:block;padding:0 0 96px;border-top:0;opacity:1;transform:none}
 .st:last-child{padding-bottom:0}
 .st::before{display:none}
@@ -513,13 +513,13 @@ section{padding-block:clamp(64px,8vw,112px)}
 @media(prefers-reduced-motion:reduce){.gpanel .tags li{animation:none;opacity:1;transform:none}}
 @media(max-width:900px){
   .areas{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .flow{padding-left:64px}.flow::before,.flow::after{left:18px;top:24px;bottom:24px;width:12px;height:auto;right:auto}.flow::after{height:0}.flow.go::after{height:calc(100% - 48px)}.flow li{padding-top:0;min-height:48px}.flow .stn{left:-72px}
+  .flow{padding-left:64px}.flow::before,.flow::after{left:10px;top:24px;bottom:24px;width:12px;height:auto;right:auto}.flow::after{height:0}.flow.go::after{height:calc(100% - 48px)}.flow li{padding-top:0;min-height:48px}.flow .stn{left:-72px}
   .line2{grid-template-columns:minmax(0,1fr);padding:0 0 0 64px;gap:24px}
-  .line2::before{left:18px;top:24px;bottom:24px;width:12px;height:auto;right:auto}
+  .line2::before{left:10px;top:24px;bottom:24px;width:12px;height:auto;right:auto}
   .line2 li{padding:0;min-height:48px}.line2 .stn{left:-72px;top:0}
 }
 @media(max-width:600px){
-  .route{padding-left:64px}.route::before,.route .train{left:18px}.route .knob{left:24px}.st>.stn{left:-72px}
+  .route{padding-left:64px}.route::before,.route .train{left:10px}.route .knob{left:15px}.st>.stn{left:-72px}
   .area{height:150px}
 }
 @media(prefers-reduced-motion:reduce){.flow .stn{background:var(--cm-azul);color:var(--cm-on-neon);border-color:var(--cm-on-neon)}.area button{transition:none}}
@@ -533,11 +533,11 @@ section{padding-block:clamp(64px,8vw,112px)}
 @media(max-width:600px){.fc b{font-size:16px}.fc,.bc{padding:16px}.bc .d{font-size:12px}}
 
 .st:not(.pre):nth-last-child(1 of :not(.pre)){padding-bottom:96px}
-.route::after{content:"";position:absolute;left:18px;top:var(--pt,0);height:var(--ph,0);width:12px;box-sizing:border-box;border-left:3px dashed var(--cm-edge);border-right:3px dashed var(--cm-edge)}
+.route::after{content:"";position:absolute;left:30.5px;top:var(--pt,0);height:var(--ph,0);width:3px;background:repeating-linear-gradient(to bottom,var(--cm-edge) 0 9px,transparent 9px 15px);z-index:0}
 .st.pre .stn{background:var(--cm-bg);border-style:dashed;box-shadow:none;color:var(--cm-muted)}
 .st.pre .emp{color:var(--cm-muted)}
 .st.pre:last-child{padding-bottom:0}
-@media(max-width:600px){.route::after{left:18px}}
+@media(max-width:600px){.route::after{left:14.5px}}
 </style>
 <style data-page="veloe" media="not all">
 /* VOICE: portfólio de Carlos, editorial e direto, primeira pessoa
