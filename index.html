@@ -49,7 +49,7 @@ if(/^#\/home/.test(location.hash)){var a=location.hash.replace(/^#\/home#?/,'');
 --cm-lime-text:var(--cm-lima);--cm-blue-text:var(--cm-azul);
 --cm-success:#8ae1ad;--cm-warning:#ffd16a;--cm-error:#ff999d;--cm-info:var(--cm-azul);
 --cm-carvao-80:rgb(16 18 22 / .8);--cm-carvao-65:rgb(16 18 22 / .65);
---cm-radius-sm:4px;--cm-radius-media:8px;--cm-radius-full:999px;
+--cm-radius-sm:4px;--cm-radius-media:8px;--cm-radius-full:999px;/* exceção: molduras e telas de celular dos cases mantêm 12 a 16 px */
 --cm-station-current:var(--cm-azul);--cm-station-on-current:var(--cm-carvao);--cm-station-edge:#858585;
 --cm-ms:160ms;--cm-max:1136px;--cm-gutter:max(5vw,16px)}
 :root[data-theme=light]{color-scheme:light;
@@ -275,7 +275,7 @@ a{color:inherit}
 .cover{display:block;padding:0}
 .cover b{position:absolute;left:20px;bottom:16px;z-index:2;font-size:17cqw}
 .cover i{position:absolute;left:20px;right:auto;top:10px;z-index:2;font-size:24cqw;line-height:.8}
-.cover .shot{position:absolute;right:7%;top:11%;width:33%;border-radius:var(--cm-radius-media);overflow:hidden;border:3px solid var(--cm-on-neon);box-shadow:0 8px 0 var(--cm-on-neon);transform:rotate(6deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:1;background:#fff}
+.cover .shot{position:absolute;right:7%;top:11%;width:33%;border-radius:14px;overflow:hidden;border:3px solid var(--cm-on-neon);box-shadow:0 8px 0 var(--cm-on-neon);transform:rotate(6deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:1;background:#fff}
 .cover .shot img{display:block;width:100%}
 .case:hover .cover .shot{transform:rotate(2deg) translateY(-10px)}
 .tags li{font-weight:600}
