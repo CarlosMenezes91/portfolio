@@ -83,12 +83,6 @@ background:var(--cm-bg);color:var(--cm-fg)}
 @media(max-width:600px){.cm-sig{font-size:17px}.cm-menu{gap:16px;font-size:15px}.cm-top__in{min-height:64px}}
 @media(max-width:360px){.cm-menu{gap:12px;font-size:14px}}
 /* Índice de capítulos dos cases */
-.cm-index{max-width:var(--cm-max);margin:0 auto clamp(64px,7vw,96px);padding:0 var(--cm-gutter);box-sizing:content-box}
-.cm-index ol{list-style:none;margin:0;padding:24px 32px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 24px;background:var(--cm-panel);border-radius:var(--cm-radius-media)}
-.cm-index a{display:grid;gap:4px;color:var(--cm-fg);text-decoration:none;font:700 14px/1.4 Archivo,sans-serif}
-.cm-index a span{color:var(--cm-accent-text)}
-.cm-index a:hover{color:var(--cm-accent-text)}
-@media(max-width:860px){.cm-index ol{grid-template-columns:repeat(2,minmax(0,1fr));padding:24px}}
 /* Contato padrão: sempre escuro */
 .cm-contact{--cm-bg:#101216;--cm-fg:#eef0f4;--cm-panel:#1c2027;--cm-muted:#b9bdc6;--cm-line-control:#8a909b;--cm-edge:#858585;--cm-focus:#a9bcff;--cm-highlight:#dcff00;--cm-accent-text:#ff7bc2;--cm-line-subtle:#2e343d;color-scheme:dark;background:var(--cm-bg);color:var(--cm-fg);padding-top:clamp(64px,8vw,112px)}
 .cm-contact__in{max-width:var(--cm-max);margin:0 auto;padding:0 var(--cm-gutter);box-sizing:content-box}
@@ -365,7 +359,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 
 /* percurso de experiência */
 .route{position:relative;list-style:none;margin:0;padding:0 0 0 64px}
-.route::before,.route .train{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:4px;border-radius:var(--cm-radius-sm);background:var(--cm-line-subtle)}
+.route::before,.route .train{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:10px;border-radius:var(--cm-radius-sm);background:var(--cm-line-subtle)}
 .route .train{bottom:auto;height:0;background:var(--cm-azul);transition:height .2s linear}
 .st{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 48px;padding:32px 0 48px;border-top:1px solid var(--cm-line-subtle);opacity:.3;transform:translateY(16px);transition:opacity .6s,transform .6s}
 .st.seen{opacity:1;transform:none}
@@ -470,8 +464,8 @@ section{padding-block:clamp(64px,8vw,112px)}
 .alegend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:var(--cm-radius-sm);margin-right:8px;vertical-align:-1px;background:var(--c)}
 /* experiência: linha vertical com estações */
 .route{padding:0 0 0 96px}
-.route::before{left:22px;top:24px;bottom:auto;height:var(--lh,100%);width:4px}
-.route .train{left:22px;top:24px;width:4px;transition:none}
+.route::before{left:19px;top:24px;bottom:auto;height:var(--lh,100%);width:10px}
+.route .train{left:19px;top:24px;width:10px;transition:none}
 .route .knob{position:absolute;left:24px;top:24px;width:26px;height:26px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--cm-azul);border:3px solid var(--cm-on-neon);box-shadow:0 0 0 6px color-mix(in srgb,var(--cm-azul) 28%,transparent);z-index:0;pointer-events:none}
 .st{display:block;padding:0 0 96px;border-top:0;opacity:1;transform:none}
 .st:last-child{padding-bottom:0}
@@ -525,7 +519,7 @@ section{padding-block:clamp(64px,8vw,112px)}
   .line2 li{padding:0;min-height:48px}.line2 .stn{left:-72px;top:0}
 }
 @media(max-width:600px){
-  .route{padding-left:64px}.route::before,.route .train{left:22px}.route .knob{left:24px}.st>.stn{left:-72px}
+  .route{padding-left:64px}.route::before,.route .train{left:19px}.route .knob{left:24px}.st>.stn{left:-72px}
   .area{height:150px}
 }
 @media(prefers-reduced-motion:reduce){.flow .stn{background:var(--cm-azul);color:var(--cm-on-neon);border-color:var(--cm-on-neon)}.area button{transition:none}}
@@ -539,7 +533,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 @media(max-width:600px){.fc b{font-size:16px}.fc,.bc{padding:16px}.bc .d{font-size:12px}}
 
 .st:not(.pre):nth-last-child(1 of :not(.pre)){padding-bottom:96px}
-.route::after{content:"";position:absolute;left:22px;top:var(--pt,0);height:var(--ph,0);border-left:4px dashed var(--cm-line-control)}
+.route::after{content:"";position:absolute;left:19px;top:var(--pt,0);height:var(--ph,0);border-left:10px dashed var(--cm-line-control)}
 .st.pre .stn{background:var(--cm-bg);border-style:dashed;box-shadow:none;color:var(--cm-muted)}
 .st.pre .emp{color:var(--cm-muted)}
 .st.pre:last-child{padding-bottom:0}
