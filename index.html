@@ -57,6 +57,11 @@ if(/^#\/home/.test(location.hash)){var a=location.hash.replace(/^#\/home#?/,'');
 --cm-highlight:var(--cm-rosa);--cm-accent-text:var(--cm-rosa-escuro);--cm-route:var(--cm-azul-escuro);--cm-focus:var(--cm-azul-escuro);
 --cm-lime-text:var(--cm-lima-escuro);--cm-blue-text:var(--cm-azul-escuro);
 --cm-success:#216341;--cm-warning:#805600;--cm-error:#a12b32;--cm-info:var(--cm-azul-escuro)}
+/* Tema claro: marcas finas em lima (gráficos, legendas, faixas) usam a variante escura para manter 3:1 sobre névoa e painel */
+:root[data-theme=light] .pie path[fill="var(--cm-lima)"]{fill:var(--cm-lime-text)}
+:root[data-theme=light] .leg li[style*="--cm-lima"] i,:root[data-theme=light] .alegend span[style*="--cm-lima"]::before{background:var(--cm-lime-text)}
+:root[data-theme=light] .notes li[style*="--cm-lima"]{border-left-color:var(--cm-lime-text)}
+:root[data-theme=light] .area[style*="--cm-lima"] .fc{border-top-color:var(--cm-lime-text)}
 /* Modos Neon (Figma: Metropolis / Tokens, modos Neon Lima, Neon Rosa e Neon Azul). Aplique a classe no bloco: a cor vira o fundo e o conteúdo passa a carvão. Sem gráficos sobre rosa e azul. */
 .cm-neon-lima,.cm-neon-rosa,.cm-neon-azul{color-scheme:light;
 --cm-fg:var(--cm-carvao);--cm-panel:var(--cm-nevoa);--cm-muted:var(--cm-carvao-80);--cm-line-control:var(--cm-carvao);--cm-line-subtle:var(--cm-carvao-65);
@@ -70,7 +75,7 @@ background:var(--cm-bg);color:var(--cm-fg)}
 .cm-neon-azul{--cm-bg:var(--cm-azul);--cm-highlight:var(--cm-lima);--cm-station-on-current:var(--cm-azul)}
 /* Botão: cápsula com volume; foco indicado pelo volume na cor de foco */
 .btn{--v:6px;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 24px;border-radius:var(--cm-radius-full);border:3px solid var(--cm-edge);background:var(--cm-panel);color:var(--cm-fg);font:600 16px/1.4 Archivo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 var(--v) 0 var(--cm-edge);transform:translateY(calc(6px - var(--v)));transition:box-shadow var(--cm-ms),transform var(--cm-ms)}
-.btn.primary{background:var(--cm-lima);color:var(--cm-on-neon)}
+.btn.primary{background:var(--cm-action-bg);color:var(--cm-on-neon)}
 .btn:hover{--v:4px}.btn:active{--v:0px}
 .btn:focus-visible{outline:none;box-shadow:0 var(--v) 0 var(--cm-focus);border-color:var(--cm-focus)}
 .btn svg{width:18px;height:18px}
@@ -143,8 +148,10 @@ main[tabindex="-1"]:focus{outline:none}
 .cm-menu a{white-space:nowrap;flex:none}
 @media(max-width:390px){.cm-top__in{gap:8px}.cm-menu{gap:12px}}
 @media(max-width:359px){.cm-top__in{flex-wrap:wrap;row-gap:0;min-height:0;padding-block:4px}.cm-menu{flex:1 1 100%;justify-content:space-between}}
+@media(min-width:360px) and (max-width:400px){.cm-top .cm-top__in{gap:12px}.cm-top .cm-menu{gap:8px;flex:1 1 auto;justify-content:space-between}.cm-top .cm-menu a{padding-inline:0}}
 .ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em}
 .btn .ic{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){.btn{transform:none!important}.st>.stn.pop{transform:none!important}}
 </style>
 <style data-page="home">
 /* VOICE: confiante, direto, com humor de ofício
@@ -230,7 +237,6 @@ a{color:inherit}
 .info{display:flex;flex-direction:column;gap:16px}
 .top{display:flex;justify-content:space-between;gap:12px}
 .yr{color:var(--cm-accent-text)}
-.info h3{font-size:clamp(1.75rem,1rem + 2vw,3rem)}
 .info h3 a{text-decoration:none}
 .info h3 a::after{content:"";position:absolute;inset:0}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
@@ -336,14 +342,14 @@ main{overflow-x:clip}
 
 <div class="band brands" role="button" tabindex="0" aria-pressed="false" aria-label="Pausar faixas animadas" data-hint="❚❚ Pausar"><div class="track" id="brands"></div></div>
 
-<section id="cases" class="wrap" aria-labelledby="h-cases">
+<section tabindex="-1" id="cases" class="wrap" aria-labelledby="h-cases">
 <div class="sec-head"><h2 id="h-cases" class="disp">Cases</h2><div class="side"><div class="sort" role="group" aria-label="Ordem dos cases"><button type="button" data-o="asc" aria-pressed="true">Mais antigo primeiro</button><button type="button" data-o="desc" aria-pressed="false">Mais recente primeiro</button></div></div></div>
 <div class="cases" id="caselist">
 <article class="case" data-sort="2021-01">
 <div class="cover c-veloe" aria-hidden="true"><b>Veloe</b><i>*</i><span class="shot"><img width="750" height="1575" loading="eager" decoding="async" src="/assets/img/7b85806097da.webp" alt=""></span></div>
 <div class="info">
 <div class="top"><span class="meta n">01</span><span class="meta yr">2021</span></div>
-<h3 class="disp"><a href="/veloe/" data-go="veloe">Onde estava a ativação do adesivo?</a></h3>
+<h3 class="disp"><a href="/veloe/" data-go="veloe"><span class="sr-only">Veloe. </span>Onde estava a ativação do adesivo?</a></h3>
 <p class="sum">Clientes recorriam à central para ativar o adesivo. Investiguei onde esse caminho se perdia no app.</p>
 <p class="out"><span>Entrega</span>Atalho “Ativar adesivo” na home e aviso de chegada do adesivo.</p>
 <ul class="tags" aria-label="Competências"><li>UX Research</li><li>Testes de usabilidade</li><li>Arquitetura da informação</li></ul>
@@ -356,7 +362,7 @@ main{overflow-x:clip}
 <div class="cover c-digio" aria-hidden="true"><b>Digio<br>One</b><i>*</i><span class="shot"><img width="360" height="1814" loading="eager" decoding="async" src="/assets/img/a7af6085ba02.webp" alt=""></span></div>
 <div class="info">
 <div class="top"><span class="meta n">02</span><span class="meta yr">2022</span></div>
-<h3 class="disp"><a href="/digioone/" data-go="digioone">O valor precisa ser compreendido.</a></h3>
+<h3 class="disp"><a href="/digioone/" data-go="digioone"><span class="sr-only">Digio One. </span>O valor precisa ser compreendido.</a></h3>
 <p class="sum">O Digio lançaria um cartão Visa Signature para quem já era cliente. Testei se as pessoas entendiam o valor da oferta e onde consultariam os benefícios.</p>
 <p class="out"><span>Entrega</span>Ajustes de oferta e cobrança que seguiram para o MVP.</p>
 <ul class="tags" aria-label="Competências"><li>Testes de usabilidade</li><li>Atomic Research</li><li>Content Design</li></ul>
@@ -369,7 +375,7 @@ main{overflow-x:clip}
 <div class="cover c-b3" aria-hidden="true"><b>Tesouro<br>Direto</b><i>*</i><span class="shot"><img width="600" height="1299" loading="eager" decoding="async" src="/assets/img/aded59896146.webp" alt=""></span></div>
 <div class="info">
 <div class="top"><span class="meta n">03</span><span class="meta yr">2024</span></div>
-<h3 class="disp"><a href="/tesouro/" data-go="tesouro">O que justificava manter o app?</a></h3>
+<h3 class="disp"><a href="/tesouro/" data-go="tesouro"><span class="sr-only">Tesouro Direto. </span>O que justificava manter o app?</a></h3>
 <p class="sum">A B3 avaliava desativar o app do Tesouro Direto. Investiguei o que os investidores faziam por ele e o que perderiam sem esse canal.</p>
 <p class="out"><span>Entrega</span>Recomendação de manter o app, com prioridade para consulta e investimento.</p>
 <ul class="tags" aria-label="Competências"><li>Product Discovery</li><li>Benchmarking</li><li>Identificação de oportunidades</li></ul>
@@ -421,7 +427,11 @@ const setPause = on => { document.querySelector('main').classList.toggle('bands-
 let paused = false; try { paused = sessionStorage.getItem('cm-bands') === 'off'; } catch (e) {}
 setPause(paused);
 const togglePause = () => { paused = !paused; setPause(paused); try { sessionStorage.setItem('cm-bands', paused ? 'off' : 'on'); } catch (e) {} };
-bands.forEach(b => { b.addEventListener('click', togglePause); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePause(); } }); });
+const rm = matchMedia('(prefers-reduced-motion: reduce)');
+// com movimento reduzido as faixas já ficam paradas: sem ação de pausa para anunciar
+const syncMotion = () => { bands.forEach(b => { if (rm.matches) { ['role','tabindex','aria-pressed','aria-label'].forEach(a => b.removeAttribute(a)); } else { b.setAttribute('role','button'); b.tabIndex = 0; } }); if (!rm.matches) setPause(paused); };
+bands.forEach(b => { b.addEventListener('click', () => { if (!rm.matches) togglePause(); }); b.addEventListener('keydown', e => { if (rm.matches) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePause(); } }); });
+syncMotion(); rm.addEventListener('change', syncMotion);
 }
 </script>
 <script>
@@ -457,7 +467,13 @@ function afterMount() {
 
 document.addEventListener('click', e => {
   const top = e.target.closest('[data-top]');
-  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: SM()}); return; }
+  if (top) {
+    e.preventDefault();
+    document.querySelector('.cm-sig')?.focus({preventScroll: true});
+    history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({top: 0, behavior: SM()});
+    return;
+  }
   const cp = e.target.closest('[data-copy]');
   if (cp && cp.closest('.cm-contact')) {
     const out = cp.closest('.cm-contact').querySelector('.cm-copied');
@@ -474,7 +490,7 @@ document.addEventListener('click', e => {
   if ((name || 'home') !== cur) return; // outra página: o link segue o endereço real
   e.preventDefault();
   const el = anchor && document.getElementById(anchor);
-  if (el) { el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
+  if (el) { el.focus({preventScroll: true}); el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
   else window.scrollTo({top: 0, behavior: SM()});
 }, true);
 

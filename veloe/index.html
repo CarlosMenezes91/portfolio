@@ -52,6 +52,11 @@ try{var t=localStorage.getItem('cm-theme');document.documentElement.dataset.them
 --cm-highlight:var(--cm-rosa);--cm-accent-text:var(--cm-rosa-escuro);--cm-route:var(--cm-azul-escuro);--cm-focus:var(--cm-azul-escuro);
 --cm-lime-text:var(--cm-lima-escuro);--cm-blue-text:var(--cm-azul-escuro);
 --cm-success:#216341;--cm-warning:#805600;--cm-error:#a12b32;--cm-info:var(--cm-azul-escuro)}
+/* Tema claro: marcas finas em lima (gráficos, legendas, faixas) usam a variante escura para manter 3:1 sobre névoa e painel */
+:root[data-theme=light] .pie path[fill="var(--cm-lima)"]{fill:var(--cm-lime-text)}
+:root[data-theme=light] .leg li[style*="--cm-lima"] i,:root[data-theme=light] .alegend span[style*="--cm-lima"]::before{background:var(--cm-lime-text)}
+:root[data-theme=light] .notes li[style*="--cm-lima"]{border-left-color:var(--cm-lime-text)}
+:root[data-theme=light] .area[style*="--cm-lima"] .fc{border-top-color:var(--cm-lime-text)}
 /* Modos Neon (Figma: Metropolis / Tokens, modos Neon Lima, Neon Rosa e Neon Azul). Aplique a classe no bloco: a cor vira o fundo e o conteúdo passa a carvão. Sem gráficos sobre rosa e azul. */
 .cm-neon-lima,.cm-neon-rosa,.cm-neon-azul{color-scheme:light;
 --cm-fg:var(--cm-carvao);--cm-panel:var(--cm-nevoa);--cm-muted:var(--cm-carvao-80);--cm-line-control:var(--cm-carvao);--cm-line-subtle:var(--cm-carvao-65);
@@ -65,7 +70,7 @@ background:var(--cm-bg);color:var(--cm-fg)}
 .cm-neon-azul{--cm-bg:var(--cm-azul);--cm-highlight:var(--cm-lima);--cm-station-on-current:var(--cm-azul)}
 /* Botão: cápsula com volume; foco indicado pelo volume na cor de foco */
 .btn{--v:6px;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 24px;border-radius:var(--cm-radius-full);border:3px solid var(--cm-edge);background:var(--cm-panel);color:var(--cm-fg);font:600 16px/1.4 Archivo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 var(--v) 0 var(--cm-edge);transform:translateY(calc(6px - var(--v)));transition:box-shadow var(--cm-ms),transform var(--cm-ms)}
-.btn.primary{background:var(--cm-lima);color:var(--cm-on-neon)}
+.btn.primary{background:var(--cm-action-bg);color:var(--cm-on-neon)}
 .btn:hover{--v:4px}.btn:active{--v:0px}
 .btn:focus-visible{outline:none;box-shadow:0 var(--v) 0 var(--cm-focus);border-color:var(--cm-focus)}
 .btn svg{width:18px;height:18px}
@@ -138,8 +143,10 @@ main[tabindex="-1"]:focus{outline:none}
 .cm-menu a{white-space:nowrap;flex:none}
 @media(max-width:390px){.cm-top__in{gap:8px}.cm-menu{gap:12px}}
 @media(max-width:359px){.cm-top__in{flex-wrap:wrap;row-gap:0;min-height:0;padding-block:4px}.cm-menu{flex:1 1 100%;justify-content:space-between}}
+@media(min-width:360px) and (max-width:400px){.cm-top .cm-top__in{gap:12px}.cm-top .cm-menu{gap:8px;flex:1 1 auto;justify-content:space-between}.cm-top .cm-menu a{padding-inline:0}}
 .ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em}
 .btn .ic{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){.btn{transform:none!important}.st>.stn.pop{transform:none!important}}
 </style>
 <style data-page="veloe">
 /* VOICE: portfólio de Carlos, editorial e direto, primeira pessoa
@@ -284,7 +291,7 @@ table,tbody,tr,td{display:block}thead{display:none}td{padding:8px 0;border:0}tr{
 .steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin:0;padding:0;list-style:none;font:600 14px/1.3 Archivo,sans-serif}
 .steps li{padding:8px 12px;border-radius:var(--cm-radius-full);background:var(--cm-panel)}
 .steps li.sep{padding:0;background:none;color:var(--cm-muted)}
-.scr3{--sh:min(440px,calc(100vh - 300px));display:flex;justify-content:flex-end;gap:16px;align-items:flex-start}
+.scr3{--sh:clamp(288px,100vh - 300px,440px);display:flex;justify-content:flex-end;gap:16px;align-items:flex-start}
 .scr3 figure{margin:0;display:flex;flex-direction:column;gap:12px;flex:none;transition:opacity .3s}
 .scr3 .shot{position:relative;height:var(--sh);border-radius:12px;overflow:hidden;box-shadow:0 14px 32px -18px #000}
 .scr3 .shot img{height:100%;width:auto;max-width:none}
@@ -533,7 +540,8 @@ h1{font-size:clamp(40px,5.6vw,72px);max-width:20ch}
 <li style="--c:var(--cm-rosa)"><b>Aviso “Seu adesivo chegou!”</b><span class="mut">Um segundo ponto de entrada, com o botão “Ativar agora”, para quem acabava de receber a tag.</span></li>
 </ul><button class="btn primary" id="bm" aria-pressed="false" style="margin-top:24px;justify-self:start">Mostrar o aviso de chegada</button></div>
 </div>
-<div class="dec-ph">
+<p class="cap swipe-hint" aria-hidden="true">Deslize para o lado para ver as 2 telas →</p>
+<div class="dec-ph" role="region" tabindex="0" aria-label="Home anterior e home proposta, lado a lado">
 <figure><span class="pill" style="background:#b9bdc6">Antes</span><div class="shot"><img width="750" height="1575" loading="lazy" decoding="async" src="/assets/img/59c07e2e3c73.webp" alt="Home anterior com o cabeçalho retraído"></div></figure>
 <figure><span class="pill" style="background:var(--cm-lima)">Proposta</span><div class="shot" id="ph"><img width="750" height="1575" loading="lazy" decoding="async" src="/assets/img/7b85806097da.webp" alt="Home proposta com o atalho Ativar adesivo"><div class="ov"></div><img width="375" height="420" loading="lazy" decoding="async" class="m" src="/assets/img/6e1fd7e44494.webp" alt="Aviso Seu adesivo chegou, com o botão Ativar agora"></div></figure>
 </div>
@@ -665,7 +673,13 @@ function afterMount() {
 
 document.addEventListener('click', e => {
   const top = e.target.closest('[data-top]');
-  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: SM()}); return; }
+  if (top) {
+    e.preventDefault();
+    document.querySelector('.cm-sig')?.focus({preventScroll: true});
+    history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({top: 0, behavior: SM()});
+    return;
+  }
   const cp = e.target.closest('[data-copy]');
   if (cp && cp.closest('.cm-contact')) {
     const out = cp.closest('.cm-contact').querySelector('.cm-copied');
@@ -682,7 +696,7 @@ document.addEventListener('click', e => {
   if ((name || 'home') !== cur) return; // outra página: o link segue o endereço real
   e.preventDefault();
   const el = anchor && document.getElementById(anchor);
-  if (el) { el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
+  if (el) { el.focus({preventScroll: true}); el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
   else window.scrollTo({top: 0, behavior: SM()});
 }, true);
 

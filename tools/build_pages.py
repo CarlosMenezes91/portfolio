@@ -71,7 +71,13 @@ function afterMount() {
 
 document.addEventListener('click', e => {
   const top = e.target.closest('[data-top]');
-  if (top) { e.preventDefault(); window.scrollTo({top: 0, behavior: SM()}); return; }
+  if (top) {
+    e.preventDefault();
+    document.querySelector('.cm-sig')?.focus({preventScroll: true});
+    history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo({top: 0, behavior: SM()});
+    return;
+  }
   const cp = e.target.closest('[data-copy]');
   if (cp && cp.closest('.cm-contact')) {
     const out = cp.closest('.cm-contact').querySelector('.cm-copied');
@@ -88,7 +94,7 @@ document.addEventListener('click', e => {
   if ((name || 'home') !== cur) return; // outra página: o link segue o endereço real
   e.preventDefault();
   const el = anchor && document.getElementById(anchor);
-  if (el) { el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
+  if (el) { el.focus({preventScroll: true}); el.scrollIntoView({behavior: SM(), block: 'start'}); history.replaceState(null, '', '#' + anchor); }
   else window.scrollTo({top: 0, behavior: SM()});
 }, true);
 
